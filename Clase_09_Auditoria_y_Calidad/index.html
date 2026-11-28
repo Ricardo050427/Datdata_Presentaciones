@@ -1,0 +1,3692 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clase 09: Auditoría y control de calidad | Datdata</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            /* === MODO CLARO (POR DEFECTO - ALABASTRO & VINO DATDATA) === */
+            --bg-deep: #fbf9f6;
+            --bg-surface: #f4efe9;
+            --slide-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(253, 249, 246, 0.95) 45%, rgba(248, 240, 235, 0.92) 100%);
+            --card-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(254, 251, 249, 0.95) 50%, rgba(250, 242, 236, 0.92) 100%);
+            --card-bg-hover: linear-gradient(135deg, #ffffff 0%, rgba(255, 250, 246, 0.98) 50%, rgba(252, 240, 233, 0.95) 100%);
+            --card-border: rgba(136, 19, 55, 0.14);
+            --card-border-hover: rgba(136, 19, 55, 0.45);
+            --card-shadow: 0 4px 20px rgba(136, 19, 55, 0.05);
+            --card-shadow-hover: 0 14px 32px rgba(136, 19, 55, 0.10);
+
+            --deck-shadow: 0 30px 70px -15px rgba(76, 5, 25, 0.09), 0 0 50px -10px rgba(136, 19, 55, 0.05);
+
+            --wine-base: #881337;
+            --wine-dark: #4c0519;
+            --wine-bright: #be123c;
+            --wine-light: #9f1239;
+            --wine-soft: rgba(136, 19, 55, 0.08);
+            --wine-glow: rgba(136, 19, 55, 0.14);
+            --wine-glow-strong: rgba(136, 19, 55, 0.26);
+
+            --accent-gold: #b45309;
+            --accent-gold-bg: rgba(217, 119, 6, 0.1);
+            --accent-gold-border: rgba(217, 119, 6, 0.3);
+
+            --accent-emerald: #047857;
+            --accent-emerald-bg: rgba(5, 150, 105, 0.1);
+            --accent-emerald-border: rgba(5, 150, 105, 0.3);
+
+            --accent-purple: #6d28d9;
+            --accent-purple-bg: rgba(109, 40, 217, 0.1);
+            --accent-purple-border: rgba(109, 40, 217, 0.3);
+
+            --accent-cyan: #0369a1;
+            --accent-cyan-bg: rgba(2, 132, 199, 0.1);
+            --accent-cyan-border: rgba(2, 132, 199, 0.3);
+
+            --accent-danger: #dc2626;
+            --accent-danger-bg: rgba(220, 38, 38, 0.1);
+            --accent-danger-border: rgba(220, 38, 38, 0.3);
+
+            --text-main: #0f172a;
+            --text-heading: #1e1115;
+            --text-sub: #334155;
+            --text-muted: #52525b;
+            --text-dim: #71717a;
+            --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+
+            /* Hover & Spotlight */
+            --spotlight-size: 750px;
+            --spotlight-core-opacity: 0.11;
+            --spotlight-color: #881337;
+
+            --nav-bg: rgba(255, 255, 255, 0.95);
+            --nav-border: rgba(136, 19, 55, 0.2);
+            --nav-shadow: 0 10px 30px rgba(136, 19, 55, 0.12);
+            --code-box-bg: #18090e;
+            --code-box-border: rgba(136, 19, 55, 0.4);
+            --tag-card-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(254, 251, 249, 0.95) 50%, rgba(250, 242, 236, 0.92) 100%);
+            --tag-card-border: rgba(136, 19, 55, 0.15);
+            --tag-card-shadow: 0 4px 14px rgba(136, 19, 55, 0.06);
+            --toggle-bg: linear-gradient(135deg, #f7f1ea 0%, #f1e9e0 100%);
+
+            /* Color de Claude: el coral para dibujos, el tono oscuro para texto legible */
+            --claude-coral: #D97757;
+            --claude-ink: #9a3f1c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-image:
+                radial-gradient(circle at 6% 8%, rgba(136, 19, 55, 0.08) 0%, transparent 42%),
+                radial-gradient(circle at 94% 92%, rgba(180, 83, 9, 0.06) 0%, transparent 46%),
+                linear-gradient(135deg, #fdf8f9 0%, #fbf9f6 45%, #f5ece4 100%);
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        /* Cursor Spotlight */
+        .cursor-spotlight {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--spotlight-size);
+            height: var(--spotlight-size);
+            border-radius: 50%;
+            background: radial-gradient(circle,
+                    rgba(136, 19, 55, var(--spotlight-core-opacity)) 0%,
+                    rgba(190, 18, 60, calc(var(--spotlight-core-opacity) * 0.5)) 40%,
+                    transparent 72%);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 50;
+            transition: opacity 0.3s ease;
+            filter: blur(28px);
+            opacity: 0;
+        }
+
+        /* Top Progress Bar */
+        .progress-bar-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 5px;
+            background: var(--wine-soft);
+            z-index: 1000;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--wine-dark), var(--wine-base), var(--wine-bright));
+            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 0 12px var(--wine-glow);
+        }
+
+        /* LIENZO FIJO 1280×720 (16:9). Todo se diseña en estos píxeles lógicos
+           y el script lo escala con `zoom` para llenar la ventana: a 1920×1080
+           el factor es 1.5, así que 16px lógicos se ven como 24px en pantalla.
+           Lo que ves es exactamente lo que ve la audiencia al compartir pantalla. */
+        .deck {
+            position: relative;
+            width: 1280px;
+            height: 720px;
+            flex-shrink: 0;
+            z-index: 10;
+        }
+
+        /* SLIDE CONTRACT */
+        .slide {
+            position: absolute;
+            inset: 10px;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.97) translateY(14px);
+            transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 0.45s;
+            padding: 22px 40px 26px;
+            border-radius: 24px;
+            background: var(--slide-bg);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1px solid var(--card-border);
+            box-shadow: var(--deck-shadow);
+            overflow: hidden;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--wine-base), transparent);
+            opacity: 0.8;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) translateY(0);
+            z-index: 10;
+        }
+
+        /* Staggered Animations */
+
+        .slide.active .slide-header,
+        .slide.active h1,
+        .slide.active h2,
+        .slide.active .slide-subtitle,
+        .slide.active .card {
+            animation: slideElemFadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .slide.active .card:nth-child(1) { animation-delay: 0.05s; }
+        .slide.active .card:nth-child(2) { animation-delay: 0.10s; }
+        .slide.active .card:nth-child(3) { animation-delay: 0.15s; }
+        .slide.active .card:nth-child(4) { animation-delay: 0.20s; }
+
+        @keyframes slideElemFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Slide Header */
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-brand img {
+            height: 24px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .header-brand-title {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        .badge-group {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 11px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            background: var(--wine-soft);
+            color: var(--wine-base);
+            border: 1px solid rgba(136, 19, 55, 0.2);
+            box-shadow: 0 2px 6px rgba(136, 19, 55, 0.04);
+            transition: all 0.25s ease;
+        }
+
+        .badge.gold {
+            background: var(--accent-gold-bg);
+            color: var(--accent-gold);
+            border-color: var(--accent-gold-border);
+        }
+
+        .badge.emerald {
+            background: var(--accent-emerald-bg);
+            color: var(--accent-emerald);
+            border-color: var(--accent-emerald-border);
+        }
+
+        .badge.purple {
+            background: var(--accent-purple-bg);
+            color: var(--accent-purple);
+            border-color: var(--accent-purple-border);
+        }
+
+        .badge.cyan {
+            background: var(--accent-cyan-bg);
+            color: var(--accent-cyan);
+            border-color: var(--accent-cyan-border);
+        }
+
+        /* Slide Content Area */
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 0;
+            gap: 1rem;
+        }
+
+        /* Typography — tamaños en píxeles lógicos del lienzo (×1.5 en pantalla 1080p).
+           Mínimo legible al compartir pantalla: 0.84rem (≈20px reales). */
+        h1 {
+            font-size: 3.25rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.035em;
+            color: var(--text-heading);
+        }
+
+        h2 {
+            font-size: 2.625rem;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            color: var(--text-heading);
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-heading);
+        }
+
+        .wine-gradient {
+            background: linear-gradient(135deg, var(--text-heading) 20%, var(--wine-base) 70%, var(--wine-bright) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .slide-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-sub);
+            max-width: 1040px;
+            line-height: 1.45;
+            margin-top: 0.4rem;
+            font-weight: 450;
+        }
+
+        /* Layout Grids */
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 1.5rem 1.6rem;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--card-border-hover);
+            box-shadow: var(--card-shadow-hover);
+            background: var(--card-bg-hover);
+        }
+
+        /* Tag Cards */
+        .tag-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .tag-card {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border: 1px solid var(--tag-card-border);
+            background: var(--tag-card-bg);
+            box-shadow: var(--tag-card-shadow);
+            color: var(--text-main);
+        }
+
+        .tag-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .flow-dash {
+            stroke-dasharray: 6 6;
+            animation: flowAnimation 1.4s linear infinite;
+        }
+
+        @keyframes flowAnimation {
+            from { stroke-dashoffset: 24; }
+            to { stroke-dashoffset: 0; }
+        }
+
+/* Interactive Simulator & Stepper */
+
+        /* Número de diapositiva (en la cabecera, junto al tipo Teoría / Práctica) */
+        .slide-number {
+            font-family: var(--font-mono);
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--wine-base);
+            background: var(--wine-soft);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        /* Navigation Dock — oculto por defecto para que no tape contenido en la
+           transmisión; aparece al acercar el ratón al borde inferior. */
+        .nav-dock {
+            position: fixed;
+            bottom: 16px;
+            background: var(--nav-bg);
+            border: 1px solid var(--nav-border);
+            box-shadow: var(--nav-shadow);
+            border-radius: 999px;
+            padding: 6px 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            z-index: 100;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            opacity: 0;
+            transform: translateY(14px);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        body.dock-visible .nav-dock {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--wine-soft);
+            color: var(--wine-base);
+            transform: scale(1.1);
+        }
+
+        .nav-counter {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-sub);
+            letter-spacing: 0.05em;
+        }
+
+        .nav-divider {
+            width: 1px;
+            height: 18px;
+            background: var(--card-border);
+        }
+
+        /* Overview Modal ('O' Key) */
+        .overview-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 1, 4, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            padding: 40px clamp(20px, 4vw, 60px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .overview-modal.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .overview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            color: #ffffff;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            overflow-y: auto;
+            padding-bottom: 30px;
+        }
+
+        .overview-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            color: #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .overview-card:hover {
+            background: rgba(244, 63, 94, 0.18);
+            border-color: #f43f5e;
+            transform: translateY(-3px);
+        }
+
+        .overview-card .num {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: #fb7185;
+            font-weight: 700;
+        }
+
+        .overview-card .name {
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .overview-card .type {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #94a3b8;
+        }
+
+        /* ===================================================================
+           ILUSTRACIONES — estilo común
+           Escenas planas con los colores de la marca, trazos gruesos y pocas
+           palabras. Los viewBox de los SVG miden lo mismo que su caja en el
+           lienzo, así que font-size dentro del SVG = píxeles lógicos (mín. 14).
+           =================================================================== */
+
+        .rule-callout {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 18px;
+            border-left: 4px solid var(--accent-gold);
+            background: var(--accent-gold-bg);
+            border-radius: 0 12px 12px 0;
+            font-size: 1.05rem;
+            line-height: 1.4;
+            color: var(--text-sub);
+        }
+
+        .rule-callout strong {
+            color: var(--accent-gold);
+        }
+
+        /* Código en línea dentro de hallazgos y respuestas del chat */
+
+        /* Portada */
+        .cover-grid {
+            display: grid;
+            grid-template-columns: 1fr 470px;
+            gap: 36px;
+            align-items: center;
+        }
+
+        .cover-art {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .cover-art svg {
+            width: 470px;
+            height: 412px;
+            display: block;
+        }
+
+        .cover-art figcaption {
+            font-size: 1.05rem;
+            color: var(--text-sub);
+            text-align: center;
+        }
+
+        .cover-art figcaption strong {
+            color: var(--wine-base);
+        }
+
+        /* Antes / ahora */
+
+        /* ¿Qué es un MCP? */
+
+        .mcp-pieces {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .mcp-piece {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .mcp-piece strong {
+            display: block;
+            font-size: 1.1rem;
+            color: var(--text-heading);
+        }
+
+        .mcp-piece span:not(.mcp-piece-icon) {
+            display: block;
+            font-size: 0.95rem;
+            line-height: 1.35;
+            color: var(--text-muted);
+        }
+
+        .mcp-piece-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .mcp-piece-icon.cyan { background: var(--accent-cyan-bg); color: var(--accent-cyan); }
+        .mcp-piece-icon.wine { background: var(--wine-soft); color: var(--wine-base); }
+        .mcp-piece-icon.emerald { background: var(--accent-emerald-bg); color: var(--accent-emerald); }
+
+/* Modos de trabajo */
+
+        /* Simulador del handshake */
+
+        /* Consultas en lenguaje natural */
+
+        /* Auditoría */
+
+        .pin {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .pin.gold { background: var(--accent-gold); }
+        .pin.purple { background: var(--accent-purple); }
+
+        /* Solución de problemas */
+
+/* Instalación con una frase */
+
+        .prompt-copy {
+            background: var(--wine-soft);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 10px 16px 14px;
+        }
+
+        .prompt-copy-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.84rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+        }
+
+        .copy-prompt-btn {
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0;
+            text-transform: none;
+            padding: 5px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--wine-base);
+            background: #ffffff;
+            color: var(--wine-base);
+            cursor: pointer;
+        }
+
+        .copy-prompt-btn:hover { background: var(--wine-base); color: #ffffff; }
+        .copy-prompt-btn.copiado { background: var(--accent-emerald-bg); border-color: var(--accent-emerald); color: var(--accent-emerald); }
+
+        .prompt-copy-text {
+            font-family: var(--font-mono);
+            font-size: 1.05rem;
+            font-weight: 600;
+            line-height: 1.45;
+            color: var(--text-heading);
+            overflow-wrap: anywhere;
+        }
+
+        /* Verificación en la caja de herramientas */
+
+        .pin.cyan { background: var(--accent-cyan); }
+
+        /* Cierre */
+        .closing-grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .closing-main {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .closing-art {
+            width: 260px;
+            height: 130px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .closing-title {
+            font-size: 5rem;
+            line-height: 1.05;
+        }
+
+        .linkedin-card {
+            align-items: center;
+            gap: 14px;
+            padding: 22px 24px;
+        }
+
+        .linkedin-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            align-self: stretch;
+        }
+
+        .linkedin-head strong {
+            display: block;
+            font-size: 1.3rem;
+            color: var(--text-heading);
+        }
+
+        .linkedin-head span {
+            display: block;
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+
+        .qr {
+            width: 250px;
+            height: 250px;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .linkedin-url {
+            font-size: 0.86rem;
+            line-height: 1.4;
+            color: var(--text-sub);
+            text-align: center;
+        }
+
+        .next-class {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 18px;
+            border-left: 4px solid var(--accent-purple);
+            background: var(--accent-purple-bg);
+            border-radius: 0 12px 12px 0;
+            font-size: 1.05rem;
+            color: var(--text-sub);
+        }
+
+        /* ===================== CLASE 02 ===================== */
+
+        /* Agenda */
+        .agenda {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 12px;
+        }
+
+        .agenda li {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 14px 14px 16px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-top: 4px solid var(--accent-gold);
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .agenda strong {
+            font-size: 1.05rem;
+            line-height: 1.25;
+            color: var(--text-heading);
+            flex: 1;
+        }
+
+        .agenda-num {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--accent-gold);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .how-title {
+            margin-bottom: 10px;
+            color: var(--text-sub);
+        }
+
+        .how-grid { grid-template-columns: repeat(4, 1fr); }
+        .mcp-piece-icon.gold { background: var(--accent-gold-bg); color: var(--accent-gold); }
+
+        /* Talleres */
+        .taller-grid {
+            display: grid;
+            grid-template-columns: 1fr 470px;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .taller-main,
+        .taller-side {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .prompt-copy-text { font-size: 1rem; line-height: 1.5; }
+
+        .stuck {
+            padding: 10px 14px;
+            border-left: 4px solid var(--accent-gold);
+            background: var(--accent-gold-bg);
+            border-radius: 0 12px 12px 0;
+            font-size: 0.98rem;
+            line-height: 1.45;
+            color: var(--text-sub);
+        }
+
+        .stuck strong { color: var(--accent-gold); }
+
+        .check-card {
+            padding: 14px 18px 16px;
+            background: var(--accent-emerald-bg);
+            border: 1px solid var(--accent-emerald-border);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .check-title {
+            font-family: var(--font-mono);
+            font-size: 0.86rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--accent-emerald);
+        }
+
+        .check-note {
+            font-size: 1rem;
+            line-height: 1.45;
+            color: var(--text-sub);
+        }
+
+        code {
+            font-family: var(--font-mono);
+            font-size: 0.92em;
+            font-weight: 600;
+            color: var(--wine-base);
+        }
+
+        .value-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1rem;
+        }
+
+        .value-table td {
+            padding: 5px 4px;
+            border-bottom: 1px solid var(--accent-emerald-border);
+            color: var(--text-sub);
+            font-weight: 600;
+        }
+
+        .value-table td:nth-child(even) {
+            text-align: right;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            color: var(--text-heading);
+            padding-right: 14px;
+        }
+
+        .value-table tr:last-child td { border-bottom: none; }
+        .value-table.big { font-size: 1.12rem; }
+        .value-table.big td { padding: 8px 4px; }
+
+        /* Taller 0: pasos */
+        .steps-card { padding: 18px 22px; gap: 12px; }
+
+        .step-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .step-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .step-list strong,
+        .anatomy-item strong {
+            display: block;
+            font-size: 1.08rem;
+            color: var(--text-heading);
+        }
+
+        .step-list span:not(.step-n),
+        .anatomy-item span:not(.pin) {
+            display: block;
+            font-size: 0.98rem;
+            line-height: 1.4;
+            color: var(--text-muted);
+        }
+
+        .step-n {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--wine-base);
+            color: #ffffff;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Taller 0: tarjeta que gira entre CSV y Claude */
+
+        /* La entrada anima el contenedor: en las caras pisaría el giro */
+
+        /* El título deja sitio al selector */
+
+        /* Destello suave del icono al activar Claude */
+
+        @keyframes destello {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.3) rotate(20deg); }
+        }
+
+        /* La cara CSV es más corta: reparte sus pasos en la altura de la tarjeta */
+
+        /* Pines numerados: también admiten texto corto como «1→*» */
+        .pin { min-width: 32px; width: auto; padding: 0 7px; border-radius: 16px; }
+        .pin.wine { background: var(--wine-base); }
+        .pin.emerald { background: var(--accent-emerald); }
+
+        /* Esquema estrella */
+
+        /* Taller 2: hallazgos y correcciones */
+
+        /* Taller 3: calendario */
+
+        /* Anatomía de una medida */
+
+        .anatomy-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .anatomy-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        /* Inteligencia de tiempo */
+
+        /* Taller 6: tabla de control y revelado */
+
+        .reveal-btn {
+            align-self: flex-start;
+            font-size: 1rem;
+            font-weight: 700;
+            padding: 8px 22px;
+            border-radius: 10px;
+            border: none;
+            background: var(--wine-base);
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        .reveal-btn:hover { background: var(--wine-bright); }
+
+        /* Prompt, MCP y skill */
+
+        .role-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 4px;
+        }
+
+        .role-icon.cyan { background: var(--accent-cyan-bg); color: var(--accent-cyan); }
+        .role-icon.wine { background: var(--wine-soft); color: var(--wine-base); }
+        .role-icon.emerald { background: var(--accent-emerald-bg); color: var(--accent-emerald); }
+
+        /* Cómo pedirle DAX a la IA */
+
+        /* Qué es una skill */
+
+        [hidden] { display: none !important; }
+
+        /* Juego: ¿Prompt, MCP o skill? */
+
+        /* ===================== CLASE 03 ===================== */
+
+        /* Agenda de seis talleres */
+        .agenda.seis { grid-template-columns: repeat(6, 1fr); }
+
+        .agenda-gain {
+            font-size: 0.92rem;
+            line-height: 1.35;
+            color: var(--text-muted);
+        }
+
+        .how-grid.tres { grid-template-columns: repeat(3, 1fr); }
+        .mcp-piece-icon.gold { background: var(--accent-gold-bg); color: var(--accent-gold); }
+
+        /* Maquetas de Power BI: tarjeta KPI en HTML (paleta por defecto de la skill) */
+        .kpi-mock {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 14px 18px;
+            background: #ffffff;
+            border: 1.5px solid #e0d6f5;
+            border-radius: 14px;
+            box-shadow: 0 2px 10px rgba(102, 51, 153, 0.08);
+        }
+
+        .k-lbl {
+            font-size: 0.86rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #9B59B6;
+        }
+
+        .k-val {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.1;
+            color: #3D0080;
+        }
+
+        .k-badge {
+            align-self: flex-start;
+            padding: 3px 11px;
+            border-radius: 20px;
+            font-size: 0.92rem;
+            font-weight: 800;
+        }
+
+        .k-badge.up { background: #e6f9f0; color: #1a7a4a; }
+        .k-badge.down { background: #fce8ec; color: #c0142d; }
+
+        .kpi-pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .kpi-pair .k-val { font-size: 1.6rem; }
+
+        /* Tarjeta nativa de Power BI */
+        .native-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            padding: 18px 10px;
+            background: #ffffff;
+            border: 1px solid #e1dfdd;
+            border-radius: 4px;
+            font-family: 'Segoe UI', var(--font-sans);
+        }
+
+        .n-val { font-size: 1.85rem; font-weight: 600; color: #252423; }
+        .n-lbl { font-size: 0.95rem; color: #605e5c; }
+
+        /* Nativo vs. personalizado */
+        .vs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .vs-col { gap: 12px; padding: 18px 22px 20px; }
+
+        .vs-tag {
+            font-family: var(--font-mono);
+            font-size: 0.86rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+        }
+
+        .vs-tag.custom { color: var(--wine-base); }
+
+        .vs-mock {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 14px;
+            align-items: center;
+            padding: 12px;
+            background: #faf9fc;
+            border: 1px solid #ece7f3;
+            border-radius: 14px;
+        }
+
+        .vs-mock svg { width: 100%; height: 130px; display: block; }
+        .vs-mock .k-val { font-size: 1.6rem; }
+
+        .vs-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .vs-list li {
+            display: flex;
+            gap: 10px;
+            font-size: 1.05rem;
+            line-height: 1.35;
+            color: var(--text-sub);
+        }
+
+        .vs-ok, .vs-no { font-weight: 800; width: 16px; flex-shrink: 0; }
+        .vs-ok { color: var(--accent-emerald); }
+        .vs-no { color: var(--accent-danger); }
+
+        /* Dos caminos para entregar un visual */
+        .route-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .route-card { gap: 12px; padding: 18px 22px 20px; }
+        .route-card h3 { font-size: 1.5rem; }
+
+        .route-tag {
+            font-family: var(--font-mono);
+            font-size: 0.86rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+        }
+
+        .route-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .route-step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 9px 14px;
+            background: #ffffff;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            font-size: 1.05rem;
+            color: var(--text-sub);
+        }
+
+        .route-who {
+            min-width: 82px;
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .route-who.ia { background: var(--wine-soft); color: var(--wine-base); }
+        .route-who.mcp { background: var(--accent-cyan-bg); color: var(--accent-cyan); }
+        .route-who.pbi { background: var(--accent-purple-bg); color: var(--accent-purple); }
+        .route-who.tu { background: var(--accent-gold-bg); color: var(--accent-gold); }
+
+        .route-foot {
+            padding: 9px 14px;
+            border-radius: 0 12px 12px 0;
+            font-size: 1rem;
+            color: var(--text-sub);
+        }
+
+        .route-foot.good { background: var(--accent-emerald-bg); border-left: 4px solid var(--accent-emerald); }
+        .route-foot.good strong { color: var(--accent-emerald); }
+        .route-foot.warn { background: var(--accent-gold-bg); border-left: 4px solid var(--accent-gold); }
+        .route-foot.warn strong { color: var(--accent-gold); }
+
+        .skill-chip {
+            align-self: flex-start;
+            padding: 5px 12px;
+            border-radius: 8px;
+            background: var(--wine-soft);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--wine-base);
+        }
+
+        /* Juego de dos opciones */
+
+        /* Talleres */
+        .tip {
+            padding: 9px 14px;
+            border-left: 4px solid var(--accent-purple);
+            background: var(--accent-purple-bg);
+            border-radius: 0 12px 12px 0;
+            font-size: 0.98rem;
+            line-height: 1.45;
+            color: var(--text-sub);
+        }
+
+        .tip strong { color: var(--accent-purple); }
+        .check-note strong { color: var(--text-heading); }
+
+        .t3-chart { width: 100%; height: 180px; display: block; }
+
+        .nw { white-space: nowrap; }
+        .filtro-table td { font-size: 0.98rem; }
+        .filtro-table td:first-child { width: 128px; color: var(--text-heading); font-weight: 800; line-height: 1.3; }
+        .filtro-table td:nth-child(even) { font-family: var(--font-sans); font-weight: 700; padding-right: 4px; white-space: nowrap; }
+
+        .notar-table td:first-child { color: var(--text-heading); font-weight: 800; width: 90px; }
+        .notar-table td:nth-child(even) { text-align: left; font-family: var(--font-sans); font-weight: 600; color: var(--text-sub); }
+
+        /* Capas de Deneb */
+        .anat-grid {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .anat-chart { padding: 10px 14px; }
+        .anat-chart svg { width: 100%; height: 300px; display: block; }
+
+        /* Tú eres sus ojos */
+        .eyes-strip svg { width: 100%; height: 156px; display: block; }
+
+        /* Antes de entregar */
+        .limits-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .limit-card {
+            flex-direction: row;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 18px 22px;
+        }
+
+        .limit-card .role-icon { margin-bottom: 0; flex-shrink: 0; }
+        .role-icon.cyan { background: var(--accent-cyan-bg); color: var(--accent-cyan); }
+        .role-icon.gold { background: var(--accent-gold-bg); color: var(--accent-gold); }
+        .limit-card h3 { font-size: 1.2rem; margin-bottom: 4px; }
+
+        .limit-card p {
+            font-size: 1.02rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+        }
+
+        /* ===== Juego: la prueba de los 5 segundos ===== */
+        .j5-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        @keyframes j5Salta {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.18) rotate(-3deg); }
+            100% { transform: scale(1); }
+        }
+
+        .j5-stage {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 200px;
+            gap: 20px;
+            height: 448px;
+            padding: 20px 22px;
+            background: #ffffff;
+            border: 2px solid var(--card-border);
+            border-radius: 24px;
+            box-shadow: var(--card-shadow-hover);
+            overflow: hidden;
+        }
+
+        .j5-stage::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 85% 20%, rgba(136, 19, 55, 0.07), transparent 45%);
+            pointer-events: none;
+        }
+
+        .j5-stage.urgente { animation: j5Late 0.5s ease-in-out infinite alternate; }
+
+        @keyframes j5Late {
+            from { box-shadow: var(--card-shadow-hover); border-color: var(--card-border); }
+            to { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0.12), var(--card-shadow-hover); border-color: rgba(220, 38, 38, 0.5); }
+        }
+
+        .j5-main {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-width: 0;
+        }
+
+        .j5-side {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            border-left: 2px dashed #f1e7ea;
+            padding-left: 18px;
+        }
+
+        /* Anillo de cuenta regresiva */
+        .j5-ring { position: relative; width: 160px; height: 160px; }
+        .j5-ring svg { width: 160px; height: 160px; transform: rotate(-90deg); }
+        .j5-ring-bg { fill: none; stroke: #f4ecef; stroke-width: 12; }
+
+        .j5-ring-fg {
+            fill: none;
+            stroke: var(--wine-base);
+            stroke-width: 12;
+            stroke-linecap: round;
+            stroke-dasharray: 414.69;
+            stroke-dashoffset: 0;
+        }
+
+        .j5-ring.urgente .j5-ring-fg { stroke: var(--accent-danger); }
+
+        .j5-num {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--text-heading);
+        }
+
+        .j5-ring.urgente .j5-num { color: var(--accent-danger); }
+        .j5-ring.bien .j5-ring-fg { stroke: var(--accent-emerald); }
+        .j5-ring.bien .j5-num { color: var(--accent-emerald); }
+        .j5-ring.mal .j5-ring-fg { stroke: var(--accent-danger); }
+        .j5-ring.mal .j5-num { color: var(--accent-danger); }
+        .j5-ring.bien, .j5-ring.mal { animation: j5Salta 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .j5-num.tic { animation: j5Tic 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+        @keyframes j5Tic {
+            0% { transform: scale(1.5); opacity: 0.4; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .j5-tag {
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            background: var(--wine-soft);
+            color: var(--wine-base);
+            text-align: center;
+        }
+
+        .j5-tag.nativo { background: rgba(17, 141, 255, 0.1); color: #0b6bcb; }
+        .j5-tag.personalizado { background: rgba(106, 13, 173, 0.1); color: #6A0DAD; }
+
+        .j5-dots { display: flex; gap: 8px; }
+        .j5-ronda { font-family: var(--font-mono); font-size: 0.86rem; font-weight: 700; color: var(--text-dim); }
+        .j5-tag { white-space: nowrap; }
+
+        .j5-dots i {
+            width: 12px;
+            height: 12px;
+            border-radius: 6px;
+            background: #eadfe3;
+            transition: width 0.35s ease, background 0.35s ease;
+        }
+
+        .j5-dots i.actual { width: 30px; background: var(--wine-base); }
+        .j5-dots i.hecho.nativo { background: #118DFF; }
+        .j5-dots i.hecho.personalizado { background: #6A0DAD; }
+
+        /* Intro */
+        .j5-intro { display: flex; flex-direction: column; gap: 22px; animation: j5Sube 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        .j5-intro h3 { font-size: 2.3rem; line-height: 1.15; letter-spacing: -0.02em; }
+
+        .j5-pasos { display: flex; gap: 14px; }
+
+        .j5-paso {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            border-radius: 14px;
+            background: var(--wine-soft);
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-sub);
+            animation: j5Sube 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .j5-paso:nth-child(2) { animation-delay: 0.1s; }
+        .j5-paso:nth-child(3) { animation-delay: 0.2s; }
+
+        .j5-paso b {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--wine-base);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .j5-btn {
+            align-self: flex-start;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--wine-dark), var(--wine-base) 55%, var(--wine-bright));
+            color: #ffffff;
+            font-size: 1.3rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 10px 26px var(--wine-glow-strong);
+            transition: transform 0.2s ease;
+        }
+
+        .j5-btn:hover { transform: translateY(-3px) scale(1.03); }
+        .j5-btn.pulso { animation: j5Pulso 1.6s ease-in-out infinite; }
+        .j5-btn kbd { font-family: var(--font-mono); font-size: 0.85rem; padding: 2px 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.2); }
+
+        @keyframes j5Pulso {
+            0%, 100% { box-shadow: 0 10px 26px var(--wine-glow-strong), 0 0 0 0 rgba(190, 18, 60, 0.35); }
+            50% { box-shadow: 0 10px 26px var(--wine-glow-strong), 0 0 0 14px rgba(190, 18, 60, 0); }
+        }
+
+        @keyframes j5Sube {
+            from { opacity: 0; transform: translateY(26px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Visuales (caja fija 760 × 330) */
+        .j5-vis {
+            width: 760px;
+            height: 330px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+        }
+
+        .j5-vis > svg { width: 760px; height: 330px; display: block; }
+        .j5-ver { align-self: center; border-radius: 16px; overflow: hidden; border: 1px solid #ece7f3; box-shadow: 0 18px 40px rgba(76, 5, 25, 0.12); animation: j5Entra 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+        @keyframes j5Entra {
+            from { opacity: 0; transform: scale(0.82) rotate(-1.5deg); filter: blur(10px); }
+            to { opacity: 1; transform: scale(1) rotate(0); filter: blur(0); }
+        }
+
+        .j5-native-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 40px 70px;
+            border: 1px solid #e1dfdd;
+            border-radius: 4px;
+            font-family: 'Segoe UI', var(--font-sans);
+        }
+
+        .j5-nv { font-size: 4.4rem; font-weight: 600; color: #252423; line-height: 1.1; }
+        .j5-nl { font-size: 1.3rem; color: #605e5c; }
+
+        .j5-kpi {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 30px 46px;
+            background: #ffffff;
+            border: 2px solid #e0d6f5;
+            border-radius: 22px;
+            box-shadow: 0 10px 30px rgba(102, 51, 153, 0.14);
+        }
+
+        .j5-kpi .k-lbl { font-size: 1.1rem; }
+        .j5-kpi .k-val { font-size: 4.4rem; }
+        .j5-kpi .k-badge { font-size: 1.25rem; padding: 6px 16px; }
+
+        .j5-table {
+            width: 560px;
+            border-collapse: collapse;
+            font-family: 'Segoe UI', var(--font-sans);
+            font-size: 1rem;
+            color: #252423;
+        }
+
+        .j5-table th, .j5-table td { padding: 4px 10px; text-align: right; }
+        .j5-table th:first-child, .j5-table td:first-child { text-align: left; }
+        .j5-table th { font-weight: 700; border-bottom: 2px solid #c8c6c4; }
+        .j5-table tbody td { border-bottom: 1px solid #edebe9; }
+        .j5-table tfoot td { font-weight: 700; border-top: 2px solid #c8c6c4; }
+
+        /* Cortina */
+        .j5-curtain {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(110deg, var(--wine-dark), var(--wine-base) 50%, var(--wine-bright));
+            transform: translateX(-102%);
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .j5-curtain span {
+            font-size: 4.2rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+        }
+
+        .j5-curtain.corre { animation: j5Cortina 1s cubic-bezier(0.77, 0, 0.18, 1) both; }
+
+        @keyframes j5Cortina {
+            0% { transform: translateX(-102%); }
+            40%, 60% { transform: translateX(0); }
+            100% { transform: translateX(102%); }
+        }
+
+        /* Pregunta y respuesta */
+        .j5-q {
+            font-size: 2.1rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: var(--text-heading);
+            animation: j5Sube 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .j5-opts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 22px;
+        }
+
+        .j5-opt {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 76px;
+            padding: 12px 18px;
+            border-radius: 18px;
+            border: 2px solid var(--card-border);
+            background: #ffffff;
+            box-shadow: var(--card-shadow);
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-heading);
+            text-align: left;
+            cursor: pointer;
+            animation: j5Sube 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+            transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.3s ease;
+        }
+
+        .j5-opt:nth-child(1) { animation-delay: 0.12s; }
+        .j5-opt:nth-child(2) { animation-delay: 0.22s; }
+        .j5-opt:nth-child(3) { animation-delay: 0.32s; }
+        .j5-opt:hover:not(:disabled) { transform: translateY(-4px); border-color: var(--wine-base); background: var(--wine-soft); }
+        .j5-opt:disabled { cursor: default; }
+
+        .j5-opt kbd {
+            flex-shrink: 0;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--wine-soft);
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            color: var(--wine-base);
+        }
+
+        .j5-opt.ok { background: var(--accent-emerald-bg); border-color: var(--accent-emerald); box-shadow: 0 0 0 5px var(--accent-emerald-border); animation: j5Brilla 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .j5-opt.ok kbd { background: var(--accent-emerald); color: #ffffff; }
+        .j5-opt.mal { background: var(--accent-danger-bg); border-color: var(--accent-danger); animation: j5Tiembla 0.5s ease; }
+        .j5-opt.apagada { opacity: 0.35; }
+
+        @keyframes j5Brilla {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.07); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes j5Tiembla {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-10px); }
+            40% { transform: translateX(9px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(4px); }
+        }
+
+        .j5-confeti {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 10px;
+            height: 14px;
+            border-radius: 3px;
+            pointer-events: none;
+            animation: j5Confeti 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes j5Confeti {
+            from { transform: translate(-50%, -50%) rotate(0); opacity: 1; }
+            to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)); opacity: 0; }
+        }
+
+        .j5-resp-q { font-size: 1.35rem; animation: none; }
+        .j5-resp .j5-opts { margin-top: 12px; }
+        .j5-resp .j5-opt { min-height: 60px; font-size: 1.1rem; animation: none; }
+
+        .j5-explica {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 20px;
+            align-items: center;
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 18px;
+            background: var(--accent-gold-bg);
+            border-left: 5px solid var(--accent-gold);
+            animation: j5Sube 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+        }
+
+        .j5-thumb {
+            width: 380px;
+            height: 165px;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid #ece7f3;
+            background: #ffffff;
+        }
+
+        .j5-thumb .j5-vis { transform: scale(0.5); transform-origin: top left; }
+
+        .j5-explica-txt { display: flex; flex-direction: column; gap: 12px; }
+        .j5-explica p { font-size: 1.08rem; line-height: 1.45; color: var(--text-sub); }
+        .j5-explica p strong { color: var(--accent-gold); }
+        .j5-explica .j5-btn { font-size: 1.05rem; padding: 10px 22px; }
+
+        /* Final: cada nativo junto a su versión personalizada */
+        .j5-stage.final { grid-template-columns: 1fr; }
+        .j5-stage.final .j5-side { display: none; }
+
+        .j5-comp { display: flex; flex-direction: column; gap: 12px; height: 100%; }
+
+        .j5-comp-head {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            animation: j5Sube 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .j5-comp-head h3 { font-size: 1.75rem; letter-spacing: -0.02em; }
+        .j5-comp-hint { flex: 1; font-size: 1rem; font-weight: 600; color: var(--text-dim); }
+        .j5-comp-head .j5-btn { font-size: 1rem; padding: 9px 20px; }
+
+        .j5-pares {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .j5-par {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 8px 12px;
+            border-radius: 18px;
+            cursor: pointer;
+            transition: transform 0.25s ease, background 0.25s ease;
+            animation: j5Sube 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation-delay: calc(var(--d) * 0.12s + 0.1s);
+        }
+
+        .j5-par:hover { transform: translateY(-5px); background: var(--wine-soft); }
+        .j5-par:hover .j5-mini.personalizado { box-shadow: 0 0 0 4px rgba(106, 13, 173, 0.25), 0 14px 30px rgba(106, 13, 173, 0.18); }
+
+        .j5-par-q {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--text-heading);
+            text-align: center;
+        }
+
+        .j5-mini {
+            position: relative;
+            width: 320px;
+            height: 139px;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #ffffff;
+            border: 1px solid #e7e2ee;
+            box-shadow: 0 4px 14px rgba(76, 5, 25, 0.06);
+            transition: box-shadow 0.25s ease;
+        }
+
+        .j5-mini .j5-vis { transform: scale(0.421); transform-origin: top left; }
+
+        .j5-fila { display: flex; gap: 6px; align-items: stretch; }
+
+        .j5-vtag {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            color: #ffffff;
+        }
+
+        .j5-vtag.nativo { background: #118DFF; }
+        .j5-vtag.personalizado { background: #6A0DAD; }
+        .j5-fila:has(.personalizado) { animation: j5Revela 0.75s cubic-bezier(0.34, 1.4, 0.64, 1) both; animation-delay: calc(var(--d) * 0.12s + 0.55s); }
+        .j5-mini.personalizado { border-color: rgba(106, 13, 173, 0.3); }
+
+        @keyframes j5Revela {
+            0% { opacity: 0; transform: translateY(34px) scale(0.86); }
+            60% { opacity: 1; box-shadow: 0 0 0 8px rgba(106, 13, 173, 0.22); }
+            100% { opacity: 1; transform: translateY(0) scale(1); box-shadow: 0 4px 14px rgba(76, 5, 25, 0.06); }
+        }
+
+        .j5-mtag {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            z-index: 1;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .j5-mtag.nativo { background: #118DFF; }
+        .j5-mtag.personalizado { background: #6A0DAD; }
+
+        /* Par en grande */
+        .j5-zoom {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding: 20px 24px;
+            background: #ffffff;
+            border-radius: 22px;
+            animation: j5Entra 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .j5-zoom-head { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+        .j5-zoom-head h3 { font-size: 1.6rem; letter-spacing: -0.02em; }
+        .j5-zoom-head .j5-btn { font-size: 1rem; padding: 9px 20px; }
+
+        .j5-zoom-par { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+
+        .j5-zoom-col { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+        .j5-zoom-col .j5-mtag { position: static; font-size: 0.95rem; padding: 4px 14px; }
+
+        .j5-big {
+            width: 502px;
+            height: 218px;
+            overflow: hidden;
+            border-radius: 14px;
+            background: #ffffff;
+            border: 1px solid #e7e2ee;
+            box-shadow: 0 12px 30px rgba(76, 5, 25, 0.1);
+        }
+
+        .j5-big .j5-vis { transform: scale(0.6605); transform-origin: top left; }
+        .j5-zoom-col:last-child .j5-big { animation: j5Revela 0.75s cubic-bezier(0.34, 1.4, 0.64, 1) 0.2s both; }
+
+        .j5-zoom-nota {
+            font-size: 1.1rem;
+            line-height: 1.45;
+            color: var(--text-sub);
+            text-align: center;
+        }
+
+        .j5-zoom-nota strong { color: var(--wine-base); }
+
+        @media (prefers-reduced-motion: reduce) {
+            .j5-stage *, .j5-stage { animation-duration: 0.01s !important; transition-duration: 0.01s !important; }
+        }
+
+        /* ===== El filtro universal por dentro ===== */
+        .ft-grid {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 22px;
+            align-items: center;
+        }
+
+        .ft-mock { padding: 10px 14px; }
+        .ft-mock svg { width: 100%; height: 248px; display: block; }
+        .ft-mock:hover { transform: none; }
+
+        .slide.active .ft-drop { animation: ftAbre 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) 0.45s both; transform-origin: 252px 72px; }
+
+        @keyframes ftAbre {
+            from { opacity: 0; transform: translateY(-10px) scaleY(0.6); }
+            to { opacity: 1; transform: translateY(0) scaleY(1); }
+        }
+
+        .ft-grid .anatomy-item span:not(.pin) { font-size: 0.95rem; }
+
+        .llm-card { gap: 10px; padding: 14px 20px 16px; }
+        .llm-card:hover { transform: none; }
+
+        .llm-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .llm-head h3 { font-size: 1.25rem; }
+
+        .llm-flow {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+            gap: 10px;
+            align-items: stretch;
+        }
+
+        .llm-step {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 10px 12px;
+            background: #ffffff;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+        }
+
+        .llm-step .route-who { align-self: flex-start; min-width: 0; padding: 2px 10px; }
+        .llm-step strong { font-size: 1rem; color: var(--text-heading); }
+        .llm-step > span:last-child { font-size: 0.9rem; line-height: 1.35; color: var(--text-muted); }
+
+        .llm-arrow {
+            align-self: center;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--wine-base);
+        }
+
+        /* ===================== CLASE 04 ===================== */
+        .agenda.cinco { grid-template-columns: repeat(5, 1fr); }
+
+        /* ¿Nativo o personalizado? */
+        .nv-grid { grid-template-columns: 1fr 1fr; }
+        .nv-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+        .nv-list li { display: flex; flex-direction: column; gap: 2px; padding-left: 14px; border-left: 3px solid var(--card-border); }
+        .nv-grid .cv-col:last-child .nv-list li { border-left-color: var(--wine-base); }
+        .nv-list strong { font-size: 1.1rem; color: var(--text-heading); }
+        .nv-list span { font-size: 1rem; line-height: 1.4; color: var(--text-muted); }
+
+        /* PBIX contra PBIP */
+        .code-vs { display: grid; grid-template-columns: 1fr 1.25fr; gap: 22px; }
+        .cv-col { gap: 12px; padding: 18px 22px 20px; }
+        .cv-box { width: 100%; height: 170px; display: block; }
+        .cv-text { font-size: 1.05rem; line-height: 1.45; color: var(--text-sub); }
+        .cv-text strong { color: var(--text-heading); }
+
+        .ft-tree {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 12px 14px;
+            background: #faf9fc;
+            border: 1px solid #ece7f3;
+            border-radius: 14px;
+        }
+
+        .ft-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 4px 8px 4px calc(8px + var(--n) * 22px);
+            border-radius: 8px;
+            font-family: var(--font-mono);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-heading);
+        }
+
+        .ft-note { font-family: var(--font-sans); font-size: 0.9rem; font-weight: 600; color: var(--text-dim); }
+        .ft-row.hot { background: var(--wine-soft); color: var(--wine-base); }
+        .ft-row.hot .ft-note { color: var(--wine-base); }
+
+        /* Tubería de la orden maestra */
+        .pipe { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; position: relative; }
+
+        .pipe-step {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 16px 16px 18px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .pipe-step:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            right: -12px;
+            top: 18px;
+            z-index: 2;
+            font-weight: 800;
+            color: var(--wine-base);
+        }
+
+        .pipe-n {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--wine-base);
+            color: #ffffff;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pipe-step .route-who { align-self: flex-start; min-width: 0; padding: 2px 10px; }
+        .pipe-step strong { font-size: 1.08rem; color: var(--text-heading); }
+        .pipe-step > span:last-child { font-size: 0.95rem; line-height: 1.4; color: var(--text-muted); }
+
+        .slide.active .pipe-step { animation: slideElemFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        .slide.active .pipe-step:nth-child(2) { animation-delay: 0.08s; }
+        .slide.active .pipe-step:nth-child(3) { animation-delay: 0.16s; }
+        .slide.active .pipe-step:nth-child(4) { animation-delay: 0.24s; }
+        .slide.active .pipe-step:nth-child(5) { animation-delay: 0.32s; }
+
+        .pipe-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+        .pipe-note {
+            padding: 12px 16px;
+            border-radius: 0 12px 12px 0;
+            font-size: 1.02rem;
+            line-height: 1.45;
+            color: var(--text-sub);
+        }
+
+        .pipe-note.warn { background: var(--accent-gold-bg); border-left: 4px solid var(--accent-gold); }
+        .pipe-note.warn strong { color: var(--accent-gold); }
+        .pipe-note.good { background: var(--accent-emerald-bg); border-left: 4px solid var(--accent-emerald); }
+        .pipe-note.good strong { color: var(--accent-emerald); }
+
+        /* El prompt del analista director */
+        .dir-grid { display: grid; grid-template-columns: 1fr 330px; gap: 22px; align-items: center; }
+        .dir-prompt { gap: 10px; padding: 18px 22px; }
+
+        .dir-text {
+            font-family: var(--font-mono);
+            font-size: 1.04rem;
+            font-weight: 600;
+            line-height: 1.85;
+            color: var(--text-heading);
+        }
+
+        mark { padding: 2px 4px; border-radius: 5px; color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+        mark.m1, .dot.m1 { background: rgba(180, 83, 9, 0.18); }
+        mark.m2, .dot.m2 { background: rgba(109, 40, 217, 0.16); }
+        mark.m3, .dot.m3 { background: rgba(3, 105, 161, 0.16); }
+        mark.m4, .dot.m4 { background: rgba(4, 120, 87, 0.17); }
+
+        .dir-pieces { display: flex; flex-direction: column; gap: 12px; }
+        .dir-piece { display: flex; align-items: flex-start; gap: 12px; }
+        .dir-piece strong { display: block; font-size: 1.12rem; color: var(--text-heading); }
+        .dir-piece span:not(.dot) { display: block; font-size: 0.98rem; line-height: 1.4; color: var(--text-muted); }
+
+        .dot { width: 18px; height: 18px; border-radius: 5px; flex-shrink: 0; margin-top: 3px; }
+        .dot.m1 { box-shadow: inset 0 0 0 2px #b45309; }
+        .dot.m2 { box-shadow: inset 0 0 0 2px #6d28d9; }
+        .dot.m3 { box-shadow: inset 0 0 0 2px #0369a1; }
+        .dot.m4 { box-shadow: inset 0 0 0 2px #047857; }
+
+        .check-big { font-family: var(--font-mono); font-size: 1.5rem; font-weight: 800; color: var(--accent-emerald); }
+        .filtro-table td:first-child { width: 200px; }
+
+        /* Taller 1 con captura */
+        .t1-grid { grid-template-columns: 1fr 520px; }
+        .shot { width: 100%; display: block; border-radius: 10px; border: 1px solid var(--accent-emerald-border); background: #ffffff; }
+
+        /* Lo que la IA decide sola */
+        .dec-grid { display: grid; grid-template-columns: 1fr 330px; gap: 22px; align-items: stretch; }
+
+        .dec-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            font-size: 1.05rem;
+        }
+
+        .dec-table th { background: var(--wine-dark); color: #ffffff; text-align: left; padding: 10px 16px; font-size: 0.95rem; }
+        .dec-table td { padding: 10px 16px; border-bottom: 1px solid #f1e7ea; color: var(--text-sub); }
+        .dec-table td:first-child { font-weight: 800; color: var(--text-heading); }
+        .dec-table tr:last-child td { border-bottom: none; }
+
+        .cls-chip { padding: 3px 10px; border-radius: 8px; background: var(--accent-purple-bg); color: var(--accent-purple); font-size: 0.9rem; font-weight: 700; white-space: nowrap; }
+
+        .dec-side { gap: 10px; padding: 20px 22px; }
+        .dec-side p { font-size: 1.05rem; line-height: 1.5; color: var(--text-sub); }
+        .dec-side strong { color: var(--text-heading); }
+
+        /* ===== Pídele más a la IA ===== */
+        .ideas-content { gap: 8px; justify-content: flex-start; padding-top: 4px; }
+        .ideas-top { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .ideas-bottom { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+        .idea-demo, .idea { gap: 7px; padding: 10px 13px; }
+        .idea-demo:hover, .idea:hover { transform: none; }
+
+        .idea-head { display: flex; align-items: center; gap: 8px; }
+        .idea-head h3 { margin-right: auto; }
+        .idea-head h3 { font-size: 1.08rem; }
+
+        .idea-chip { flex-shrink: 0; padding: 3px 10px; border-radius: 999px; font-size: 0.84rem; font-weight: 800; white-space: nowrap; }
+        .idea-chip.ok { background: var(--accent-emerald-bg); color: var(--accent-emerald); }
+        .idea-chip.warn { background: var(--accent-gold-bg); color: var(--accent-gold); }
+
+        .prompt-copy.mini { display: block; padding: 7px 8px 7px 11px; margin-top: auto; }
+        .prompt-copy.mini .prompt-copy-text { font-size: 0.78rem; line-height: 1.36; }
+        .prompt-copy.mini .copy-prompt-btn { float: right; margin: 0 0 4px 8px; padding: 3px 11px; font-size: 0.82rem; }
+
+        /* Tooltip en vivo */
+        .tt-wrap { position: relative; height: 116px; }
+        .tt-svg { width: 100%; height: 116px; display: block; }
+        .tt-pt { cursor: pointer; }
+        .tt-pt circle { transition: r 0.15s ease; }
+        .tt-pt.on circle { r: 8; }
+
+        .tt-box {
+            position: absolute;
+            top: 0;
+            min-width: 168px;
+            padding: 8px 12px;
+            background: #ffffff;
+            border: 1px solid #f3c7a8;
+            border-radius: 10px;
+            box-shadow: 0 10px 24px rgba(76, 5, 25, 0.16);
+            font-size: 0.86rem;
+            line-height: 1.45;
+            color: var(--text-sub);
+            pointer-events: none;
+            transition: left 0.18s ease, top 0.18s ease;
+        }
+
+        .tt-box b { display: block; font-size: 0.95rem; color: var(--text-heading); }
+        .tt-box .up { color: var(--accent-emerald); font-weight: 800; }
+        .tt-box .down { color: var(--accent-danger); font-weight: 800; }
+
+        /* Tarjeta con botones y desplegable */
+        .kd-wrap { display: grid; grid-template-columns: 1fr 190px; gap: 12px; align-items: start; height: 116px; }
+
+        .kd-card {
+            padding: 9px 14px;
+            background: #ffffff;
+            border: 1.5px solid #fbd5bd;
+            border-top: 4px solid #E8590C;
+            border-radius: 12px;
+        }
+
+        .kd-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .kd-lbl { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #71717a; }
+        .kd-seg { display: inline-flex; padding: 2px; border-radius: 999px; background: #fdf0e8; }
+
+        .kd-btn {
+            padding: 3px 10px;
+            border: none;
+            border-radius: 999px;
+            background: transparent;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: #9a3412;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .kd-btn.activo { background: #E8590C; color: #ffffff; }
+        .kd-val { margin: 4px 0 4px; font-size: 1.75rem; font-weight: 800; line-height: 1; color: #c2410c; }
+        .kd-val.cambia { animation: kdCambia 0.35s ease; }
+
+        @keyframes kdCambia {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .kd-badge { display: inline-block; padding: 2px 10px; border-radius: 20px; background: #e6f9f0; color: #1a7a4a; font-size: 0.84rem; font-weight: 800; }
+
+        .kd-det { border: 1.5px solid #fbd5bd; border-radius: 12px; background: #ffffff; }
+        .kd-det summary { padding: 8px 12px; font-size: 0.88rem; font-weight: 800; color: #c2410c; cursor: pointer; list-style: none; }
+        .kd-det summary::-webkit-details-marker { display: none; }
+        .kd-det summary::after { content: ' ▾'; }
+        .kd-det[open] summary::after { content: ' ▴'; }
+        .kd-rows { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding: 0 12px 10px; font-size: 0.86rem; color: var(--text-sub); animation: kdCambia 0.3s ease; }
+        .kd-rows b { color: var(--text-heading); }
+
+        /* Detalle al pasar el ratón */
+        .hv-card { position: relative; height: 50px; border-radius: 12px; background: #ffffff; border: 1.5px solid #fbd5bd; overflow: hidden; cursor: default; }
+        .hv-front, .hv-back { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 14px; transition: transform 0.35s cubic-bezier(0.34, 1.3, 0.64, 1), opacity 0.3s ease; }
+        .hv-front { justify-content: space-between; }
+        .hv-front b { font-size: 1.6rem; color: #c2410c; }
+        .hv-back { justify-content: space-between; gap: 8px; background: #fff7ed; transform: translateY(100%); opacity: 0; font-size: 0.84rem; color: var(--text-sub); }
+        .hv-back span { display: flex; flex-direction: column; }
+        .hv-back b { font-size: 1rem; color: #c2410c; }
+        .hv-card:hover .hv-front, .hv-card:focus .hv-front { transform: translateY(-100%); opacity: 0; }
+        .hv-card:hover .hv-back, .hv-card:focus .hv-back { transform: translateY(0); opacity: 1; }
+
+        /* Frase dinámica */
+        .fr-txt { display: block; min-height: 50px; padding: 8px 14px; border-radius: 12px; background: #fff7ed; border-left: 4px solid #E8590C; font-size: 0.95rem; line-height: 1.4; color: var(--text-sub); }
+        .fr-txt b { color: #c2410c; }
+
+        /* ===== Así se ve un visual.json ===== */
+        .vj-grid { display: grid; grid-template-columns: 1fr 390px; gap: 20px; align-items: stretch; }
+
+        .vj-code { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: #fbfaf8; border: 1px solid #ece4e6; box-shadow: var(--card-shadow); }
+        .vj-bar { display: flex; justify-content: space-between; gap: 12px; padding: 8px 14px; background: #f3eef0; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; color: var(--text-dim); }
+        .vj-lines { color: var(--wine-base); white-space: nowrap; }
+
+        .vj-code pre {
+            margin: 0;
+            padding: 12px 6px;
+            font-family: var(--font-mono);
+            font-size: 0.88rem;
+            line-height: 1.5;
+            color: #52525b;
+            white-space: pre;
+            overflow: hidden;
+        }
+
+        .jk { color: #7c3aed; }
+        .js { color: #b45309; }
+        .jn { color: #0369a1; }
+        .jz { display: inline-block; width: calc(100% - 4px); margin-left: -4px; padding-left: 4px; border-left: 4px solid transparent; border-radius: 0 6px 6px 0; }
+        .jz.z1 { background: rgba(3, 105, 161, 0.08); border-left-color: #0369a1; }
+        .jz.z2 { background: rgba(4, 120, 87, 0.08); border-left-color: #047857; }
+        .jz.z3 { background: rgba(180, 83, 9, 0.08); border-left-color: #b45309; }
+
+        .sw { border-radius: 4px; transition: background 0.3s ease; }
+        .sw.cambio { background: #bbf7d0; color: #166534; animation: vjFlash 0.7s ease; }
+        @keyframes vjFlash { 0% { background: #fde68a; } 100% { background: #bbf7d0; } }
+
+        .vj-side { display: flex; flex-direction: column; gap: 8px; }
+        .vj-ley { display: flex; align-items: flex-start; gap: 10px; }
+        .vj-ley strong { display: block; font-size: 1.02rem; color: var(--text-heading); }
+        .vj-ley span:not(.vj-n) { display: block; font-size: 0.92rem; line-height: 1.3; color: var(--text-muted); }
+        .vj-n { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; color: #ffffff; }
+        .vj-ley.z1 .vj-n { background: #0369a1; }
+        .vj-ley.z2 .vj-n { background: #047857; }
+        .vj-ley.z3 .vj-n { background: #b45309; }
+
+        .vj-demo { margin-top: auto; display: flex; flex-direction: column; gap: 9px; padding: 11px 13px; border-radius: 14px; background: var(--wine-soft); }
+
+        .vj-tabs { display: flex; gap: 6px; }
+
+        .vj-tab {
+            flex: 1;
+            padding: 5px 6px;
+            border: 1.5px solid #e8c9d2;
+            border-radius: 999px;
+            background: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--wine-base);
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .vj-tab.activo { background: var(--wine-base); border-color: var(--wine-base); color: #ffffff; }
+        .vj-prompt { min-height: 2.9em; font-family: var(--font-mono); font-size: 0.86rem; font-weight: 600; line-height: 1.45; color: var(--text-heading); }
+        .vj-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 76px; }
+
+        .vj-card {
+            width: 136px;
+            height: 72px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1px;
+            background: #ffffff;
+            border: 1px solid #ebe7e5;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(140, 156, 168, 0.25);
+            transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .vj-card b { font-family: 'Segoe UI', var(--font-sans); font-size: 1.5rem; font-weight: 600; line-height: 1.1; color: #1F2933; transition: color 0.4s ease, font-size 0.4s ease; }
+        .vj-card span { font-size: 0.78rem; color: #6B7A86; white-space: nowrap; }
+        .vj-card.ancha { width: 240px; }
+        .vj-card.grande b { font-size: 1.95rem; font-weight: 800; }
+        .vj-card.cambia { animation: kdCambia 0.4s ease; }
+        .vj-btn { flex-shrink: 0; }
+
+        /* ===================== CLASE 09 ===================== */
+        .t2-grid { grid-template-columns: 1fr 500px; }
+        .agenda.cuatro { grid-template-columns: repeat(4, 1fr); }
+        .co-n { display: grid; place-items: center; flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--wine-base); font-size: 0.95rem; font-weight: 800; color: #ffffff; }
+        .pv-t { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-dim); }
+        .ok { --c: #2F9E44; } .wa { --c: #E8A100; } .ko { --c: #E03131; } .in { --c: #1C7ED6; }
+
+        /* Liga del cierre */
+        .liga-btn { display: grid; place-items: center; width: 52px; height: 52px; margin-top: 10px; border: 1.5px solid var(--wine-base); border-radius: 14px; background: var(--wine-soft); font: inherit; font-size: 1.6rem; font-weight: 800; color: var(--wine-base); cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
+        .liga-btn:hover { background: var(--wine-base); color: #ffffff; }
+        .liga-btn.copiado { border-color: var(--accent-emerald); background: var(--accent-emerald-bg); color: var(--accent-emerald); }
+
+        /* Taller 1: resumen de salud */
+        .sa-res { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 12px; background: #ffffff; border: 1px solid var(--accent-emerald-border); }
+        .sa-nota { display: grid; place-items: center; flex-shrink: 0; width: 74px; height: 74px; border-radius: 50%; border: 6px solid #F2B705; }
+        .sa-nota b { margin-top: 6px; font-size: 1.8rem; line-height: 1; color: #27272a; }
+        .sa-nota small { margin-top: -14px; font-size: 0.68rem; color: var(--text-dim); }
+        .sa-cont { display: flex; flex-wrap: wrap; gap: 6px; }
+        .sa-cont span { padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--c) 12%, #ffffff); font-size: 0.85rem; font-weight: 800; color: var(--c); }
+        .sa-cont em { width: 100%; font-style: normal; font-size: 0.9rem; color: var(--text-sub); }
+        .sa-lista { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+        .sa-lista li { display: flex; align-items: center; gap: 9px; padding: 7px 10px; border-radius: 10px; background: #ffffff; border: 1px solid var(--card-border); font-size: 0.9rem; line-height: 1.3; color: #3f3f46; }
+        .sa-lista i, .au-it i { display: grid; place-items: center; flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--c); font-style: normal; font-size: 0.75rem; font-weight: 800; color: #ffffff; }
+
+        /* Peso del modelo */
+        .pe-grid { display: grid; grid-template-columns: 1fr 420px; gap: 18px; align-items: start; }
+        .pe-barras { gap: 5px; padding: 14px 16px; }
+        .pe-tot { display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 0.85rem; color: var(--text-dim); }
+        .pe-tot b { color: #27272a; }
+        .pe-col { display: grid; grid-template-columns: 130px 1fr 70px; align-items: center; gap: 10px; padding: 6px 8px; border: 1.5px solid transparent; border-radius: 9px; background: none; font: inherit; text-align: left; cursor: pointer; }
+        .pe-col:hover { background: #fafafa; }
+        .pe-col.activo { border-color: #e11d48; background: #fff1f2; }
+        .pe-n { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: #27272a; }
+        .pe-bar { height: 16px; border-radius: 4px; background: #f4f4f5; overflow: hidden; }
+        .pe-bar i { display: block; height: 100%; border-radius: 4px; background: var(--c); }
+        .pe-col b { font-size: 0.88rem; text-align: right; color: #3f3f46; }
+        .pe-lado { display: flex; flex-direction: column; gap: 12px; }
+        .pe-det { padding: 16px 20px; }
+        .pe-ficha { display: flex; flex-direction: column; gap: 10px; }
+        .pe-ficha .pv-t { color: #9a3412; text-transform: none; letter-spacing: 0; font-size: 0.95rem; }
+        .pe-cifras { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .pe-cifras div { display: flex; flex-direction: column; padding: 8px 12px; border-radius: 10px; background: #fafafa; }
+        .pe-cifras b { font-size: 1.6rem; line-height: 1.1; color: #27272a; }
+        .pe-cifras small { font-size: 0.8rem; color: var(--text-dim); }
+        .pe-ficha p { margin: 0; font-size: 1rem; line-height: 1.4; color: #3f3f46; }
+        .pe-ver { align-self: flex-start; padding: 4px 14px; border-radius: 999px; background: var(--c); font-size: 0.9rem; font-weight: 800; color: #ffffff; }
+        .pe-regla { padding: 12px 14px; border-radius: 12px; background: #fff7f2; border: 1.5px dashed #f3c4a8; font-size: 0.92rem; line-height: 1.4; color: #3f3f46; }
+        .pe-regla b { display: block; margin-bottom: 2px; color: #9a3412; }
+
+        /* Qué revisa el auditor */
+        .au-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .au-zona { display: flex; flex-direction: column; gap: 7px; }
+        .au-it { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1.5px solid var(--card-border); border-radius: 10px; background: #ffffff; font: inherit; font-size: 0.98rem; font-weight: 700; text-align: left; color: #27272a; cursor: pointer; }
+        .au-it:hover { background: #fafafa; }
+        .au-it.activo { border-color: #e11d48; background: #fff1f2; }
+        .au-det { display: flex; flex-direction: column; gap: 3px; min-height: 74px; padding: 12px 16px; border-radius: 12px; background: #ffffff; border: 1px solid var(--card-border); font-size: 1rem; line-height: 1.4; color: #3f3f46; }
+        .au-det-t { font-size: 0.85rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #9a3412; }
+
+        /* Juego · ¿La IA o tú? */
+        .at-cuenta { font-family: var(--font-mono); font-size: 0.9rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-dim); }
+        .at-puntos { display: flex; gap: 6px; margin-top: auto; }
+        .at-puntos i { flex: 1; height: 6px; border-radius: 3px; background: #e4e4e7; }
+        .at-puntos i.si { background: #2F9E44; } .at-puntos i.no { background: #E03131; }
+        .at-nota { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; padding: 12px 18px; border-radius: 14px; background: #ffffff; border: 1px solid var(--card-border); }
+        .at-cal { display: grid; place-items: center; flex-shrink: 0; width: 64px; height: 64px; border-radius: 50%; font-size: 1.9rem; font-weight: 800; color: #ffffff; }
+        .at-cal.alto { background: #2F9E44; } .at-cal.medio { background: #F2B705; color: #3f2d00; } .at-cal.bajo { background: #E03131; }
+        .at-nota div { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+        .at-nota strong { font-size: 1.25rem; color: #27272a; }
+        .at-nota div span { font-size: 0.92rem; color: var(--text-sub); }
+        .at-otra { padding: 8px 16px; border: 1.5px solid var(--wine-base); border-radius: 10px; background: #ffffff; font: inherit; font-size: 0.95rem; font-weight: 800; color: var(--wine-base); cursor: pointer; }
+        .ia-ronda[hidden], .ia-final[hidden] { display: none; }
+        .ia-ronda { display: grid; grid-template-columns: 1fr 380px; gap: 22px; align-items: stretch; }
+        .ia-tarea { min-height: 300px; display: flex; flex-direction: column; gap: 10px; padding: 26px 30px; border-radius: 18px; background: #ffffff; border: 1px solid var(--card-border); }
+        .ia-tarea strong { font-size: 2rem; line-height: 1.2; color: #27272a; }
+        .ia-tarea > span:not(.at-cuenta) { font-size: 1.15rem; line-height: 1.4; color: var(--text-sub); }
+        .ia-tarea.entra strong { animation: iaEntra 0.35s ease; }
+        @keyframes iaEntra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+        .ia-res { display: flex; flex-direction: column; gap: 4px; margin-top: auto; padding: 14px 16px; border-radius: 12px; }
+        .ia-res.si { background: #E6F6EA; } .ia-res.no { background: #FCE8E8; }
+        .ia-res b { font-size: 1.15rem; } .ia-res.si b { color: #237A37; } .ia-res.no b { color: #C0262D; }
+        .ia-res span { font-size: 1.02rem; line-height: 1.4; color: #27272a; }
+        .ia-lado { display: flex; flex-direction: column; gap: 10px; }
+        .ia-btn { display: grid; grid-template-columns: 44px 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center; padding: 16px 18px; border: 2px solid var(--card-border); border-radius: 14px; background: #ffffff; font: inherit; text-align: left; cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease; }
+        .ia-btn .ia-ic { grid-row: 1 / 3; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; font-size: 1.3rem; color: #ffffff; }
+        .ia-btn.ia .ia-ic { background: #D97757; } .ia-btn.tu .ia-ic { background: var(--wine-base); }
+        .ia-btn b { font-size: 1.3rem; color: #27272a; }
+        .ia-btn small { font-size: 0.88rem; color: var(--text-dim); }
+        .ia-btn:hover:not(:disabled) { border-color: #E8590C; background: #fff7f2; }
+        .ia-btn:disabled { cursor: default; opacity: 0.45; }
+        .ia-btn.elegido { opacity: 1; border-color: #27272a; }
+        .ia-sig { padding: 12px; border: none; border-radius: 12px; background: var(--wine-base); font: inherit; font-size: 1.05rem; font-weight: 800; color: #ffffff; cursor: pointer; }
+        .ia-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .ia-col { display: flex; flex-direction: column; gap: 8px; padding: 14px 18px; border-radius: 14px; background: #ffffff; border: 1px solid var(--card-border); border-top: 4px solid #D97757; }
+        .ia-col.tu { border-top-color: var(--wine-base); }
+        .ia-col ul { display: flex; flex-direction: column; gap: 5px; margin: 0; padding-left: 18px; font-size: 0.95rem; line-height: 1.35; color: #3f3f46; }
+
+        /* Botiquín */
+        .bq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+        .bq-lista { display: flex; flex-direction: column; gap: 7px; }
+        .bq-it { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1.5px solid var(--card-border); border-radius: 12px; background: #ffffff; font: inherit; text-align: left; cursor: pointer; }
+        .bq-it strong { font-size: 1rem; color: #27272a; }
+        .bq-it.activo { border-color: #e11d48; background: #fff1f2; }
+        .bq-det { padding: 18px 22px; }
+        .bq-ficha { display: flex; flex-direction: column; gap: 10px; }
+        .bq-ficha .pv-t { color: #9a3412; text-transform: none; letter-spacing: 0; font-size: 1rem; }
+        .bq-b { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 10px; background: #fafafa; }
+        .bq-b b { font-size: 0.82rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-dim); }
+        .bq-b span { font-size: 1rem; line-height: 1.4; color: #27272a; }
+        .bq-ia { background: #1f1e1d; } .bq-ia b { color: #D97757; } .bq-ia span { font-family: var(--font-mono); font-size: 0.9rem; color: #e7e5e4; }
+
+        /* Analizador de rendimiento */
+        .rd-grid { display: grid; grid-template-columns: 1fr 420px; gap: 18px; align-items: start; }
+        .rd-panel { gap: 0; padding: 0; overflow: hidden; }
+        .rd-cab { display: flex; flex-direction: column; gap: 6px; padding: 8px 14px; background: #f3f2f1; border-bottom: 1px solid #e1dfdd; }
+        .rd-cab b { font-size: 0.95rem; color: #252423; }
+        .rd-cab span { display: flex; gap: 6px; }
+        .rd-cab em { padding: 3px 9px; border-radius: 4px; border: 1px solid #c8c6c4; background: #ffffff; font-style: normal; font-size: 0.75rem; color: #252423; }
+        .rd-cab em.on { border-color: #117865; background: #117865; color: #ffffff; }
+        .rd-th { display: flex; justify-content: space-between; padding: 6px 14px; border-bottom: 1px solid #e1dfdd; font-size: 0.75rem; font-weight: 700; color: #605e5c; }
+        .rd-fila { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 4px 14px; border: none; border-bottom: 1px solid #f3f2f1; background: #ffffff; font: inherit; text-align: left; cursor: default; }
+        .rd-fila span:first-child { display: flex; flex-direction: column; }
+        .rd-fila b { font-size: 0.9rem; color: #252423; }
+        .rd-fila small { font-size: 0.74rem; color: #605e5c; }
+        .rd-ms { flex-shrink: 0; padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--c) 14%, #ffffff); font-family: var(--font-mono); font-size: 0.85rem; font-weight: 800; color: var(--c); }
+        .rd-nota { margin: 0; padding: 8px 14px; font-size: 0.82rem; line-height: 1.35; color: var(--text-sub); }
+        .rd-lado { display: flex; flex-direction: column; gap: 8px; }
+        .rd-parte { display: flex; align-items: flex-start; gap: 10px; padding: 7px 12px; border-radius: 10px; background: #ffffff; border: 1px solid var(--card-border); }
+        .rd-parte i { flex-shrink: 0; width: 14px; height: 14px; margin-top: 4px; border-radius: 3px; }
+        .rd-parte.dax i { background: #117865; } .rd-parte.vis i { background: #E8590C; } .rd-parte.otro i { background: #a1a1aa; }
+        .rd-parte div { display: flex; flex-direction: column; gap: 2px; }
+        .rd-parte strong { font-size: 0.98rem; color: #27272a; }
+        .rd-parte span { font-size: 0.85rem; line-height: 1.3; color: var(--text-sub); }
+        .rd-umb { display: flex; flex-direction: column; gap: 4px; padding: 10px 14px; border-radius: 10px; background: #fff7f2; border: 1.5px dashed #f3c4a8; font-size: 0.88rem; color: #3f3f46; }
+        .rd-umb b { color: #9a3412; }
+        .rd-umb span { display: flex; align-items: center; gap: 8px; }
+        .rd-umb i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+
+        /* Taller 2 */
+        .ck-tabla { width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; background: #ffffff; border: 1px solid var(--accent-emerald-border); font-size: 0.92rem; }
+        .ck-tabla th, .ck-tabla td { padding: 7px 10px; text-align: right; border-bottom: 1px solid #f0eeec; }
+        .ck-tabla th:first-child, .ck-tabla td:first-child { text-align: left; }
+        .ck-tabla th { background: #fff7f2; font-size: 0.8rem; color: #9a3412; }
+        .ck-tabla td { font-weight: 700; color: #27272a; }
+        .ck-tabla td:last-child { color: #237A37; }
+        .ck-tabla td.nd { font-weight: 600; color: #a1a1aa; }
+
+        /* Certificación */
+        .ce-grid { display: grid; grid-template-columns: 1fr 340px; gap: 22px; align-items: center; }
+        .ce-lista { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .ce-it { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1.5px solid var(--card-border); border-radius: 12px; background: #ffffff; font: inherit; text-align: left; cursor: pointer; }
+        .ce-it div { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+        .ce-it strong { font-size: 0.98rem; color: #27272a; }
+        .ce-it span { font-size: 0.82rem; line-height: 1.3; color: var(--text-sub); }
+        .ce-it em { flex-shrink: 0; padding: 2px 8px; border-radius: 999px; background: #fdf0ea; font-style: normal; font-size: 0.72rem; font-weight: 800; color: #c2410c; }
+        .ce-it.tuya em { background: var(--wine-soft); color: var(--wine-base); }
+        .ce-box { flex-shrink: 0; display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 6px; border: 2px solid #d4d4d8; font-size: 0.8rem; font-weight: 800; color: #ffffff; }
+        .ce-it.hecho { border-color: #2F9E44; background: #f3fbf5; }
+        .ce-it.hecho .ce-box { border-color: #2F9E44; background: #2F9E44; }
+        .ce-it.hecho .ce-box::after { content: '✓'; }
+        .ce-sello { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 26px 20px; border-radius: 20px; background: #ffffff; border: 2px dashed #d4d4d8; text-align: center; transition: border-color 0.3s ease, background 0.3s ease; }
+        .ce-anillo { display: grid; place-items: center; width: 130px; height: 130px; border-radius: 50%; border: 10px solid #e4e4e7; transition: border-color 0.3s ease; }
+        .ce-anillo b { margin-top: 14px; font-size: 2.6rem; line-height: 1; color: #27272a; }
+        .ce-anillo small { margin-top: -26px; font-size: 0.85rem; color: var(--text-dim); }
+        .ce-sello strong { font-size: 1.4rem; color: #27272a; }
+        .ce-sello span { font-size: 0.95rem; line-height: 1.35; color: var(--text-sub); }
+        .ce-sello.listo { border-style: solid; border-color: #2F9E44; background: #f3fbf5; }
+        .ce-sello.listo .ce-anillo { border-color: #2F9E44; }
+        .ce-sello.listo strong { color: #237A37; }
+
+        /* Mapa de la metodología */
+        .agenda.cinco { grid-template-columns: repeat(5, 1fr); }
+        .mt-grid { display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start; }
+        .mt-pila { display: flex; flex-direction: column; gap: 7px; }
+        .mt-capa { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 12px 16px; border: 2px solid var(--card-border); border-radius: 12px; background: #ffffff; font: inherit; text-align: left; cursor: pointer; }
+        .mt-capa b { font-size: 1.15rem; color: #27272a; }
+        .mt-capa span { font-size: 0.88rem; color: var(--text-dim); }
+        .mt-capa:nth-child(1) { margin: 0 32px; } .mt-capa:nth-child(2) { margin: 0 24px; } .mt-capa:nth-child(3) { margin: 0 16px; } .mt-capa:nth-child(4) { margin: 0 8px; }
+        .mt-capa.activo { border-color: #E8590C; background: #E8590C; }
+        .mt-capa.activo b, .mt-capa.activo span { color: #ffffff; }
+        .mt-det { padding: 18px 22px; }
+        .mt-ficha { display: flex; flex-direction: column; gap: 10px; }
+        .mt-ficha .pv-t { color: #9a3412; }
+        .mt-ficha p { margin: 0; font-size: 1.08rem; line-height: 1.4; color: #27272a; }
+        .mt-donde { display: flex; gap: 10px; align-items: baseline; font-size: 0.95rem; color: #3f3f46; }
+        .mt-donde b { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-dim); }
+        .mt-deps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .mt-deps div { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 10px; background: #fff7f2; border: 1px solid #f3d5c3; }
+        .mt-deps small { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #c2410c; }
+        .mt-deps span { font-size: 0.95rem; line-height: 1.3; color: #27272a; }
+        .mt-igual { padding: 10px 12px; border-radius: 10px; background: #f4f4f5; font-size: 0.95rem; color: #3f3f46; }
+
+        /* Taller 3 */
+        .sk-arch { border-radius: 10px; overflow: hidden; background: #1f1e1d; border: 1px solid #3a3836; }
+        .sk-tab { padding: 7px 12px; background: #2d2b29; font-family: var(--font-mono); font-size: 0.78rem; color: #a8a29e; }
+        .sk-tab b { color: #e7e5e4; }
+        .sk-cuerpo { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; font-family: var(--font-mono); font-size: 0.76rem; line-height: 1.4; color: #d6d3d1; }
+        .sk-cuerpo b { color: #5eead4; font-weight: 400; }
+        .sk-lista { display: flex; flex-direction: column; gap: 4px; margin: 0; padding-left: 18px; font-size: 0.9rem; line-height: 1.3; color: #3f3f46; }
+
+        /* ¿Por qué la IA se vuelve tonta? */
+        .tn-grid { display: grid; grid-template-columns: 400px 1fr; gap: 20px; align-items: start; }
+        .tn-lista { display: flex; flex-direction: column; gap: 8px; }
+        .tn-it { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border: 1.5px solid var(--card-border); border-radius: 12px; background: #ffffff; font: inherit; text-align: left; cursor: pointer; }
+        .tn-it strong { font-size: 1.02rem; color: #27272a; }
+        .tn-it.activo { border-color: #e11d48; background: #fff1f2; }
+        .tn-lado { display: flex; flex-direction: column; gap: 12px; }
+        .tn-vent { gap: 8px; padding: 14px 18px; }
+        .tn-barra { display: flex; height: 34px; border-radius: 8px; overflow: hidden; background: #f4f4f5; }
+        .tn-barra i { display: block; height: 100%; transition: width 0.45s ease; }
+        .sis { background: #a1a1aa; } .reg { background: #0f766e; } .ski { background: #D97757; } .con { background: #881337; } .lib { background: #e4e4e7; }
+        .tn-ley { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.84rem; color: var(--text-sub); }
+        .tn-ley span { display: flex; align-items: center; gap: 5px; }
+        .tn-ley i { width: 12px; height: 12px; border-radius: 3px; }
+        .tn-det { padding: 14px 18px; }
+        .tn-ficha { display: flex; flex-direction: column; gap: 8px; }
+        .me-por, .me-sin { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 10px; }
+        .me-por { background: var(--accent-emerald-bg); }
+        .me-sin { background: #FCE8E8; }
+        .me-por b { font-size: 0.85rem; color: var(--accent-emerald); }
+        .me-sin b { font-size: 0.85rem; color: #C0262D; }
+        .me-por span, .me-sin span { font-size: 1rem; line-height: 1.35; color: #27272a; }
+
+        /* Entregable */
+        .en-grid { display: grid; grid-template-columns: 430px 1fr; gap: 18px; align-items: start; }
+        .en-cifras { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .en-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .en-fotos figure { display: flex; flex-direction: column; gap: 6px; margin: 0; }
+        .en-fotos figcaption { font-size: 0.88rem; line-height: 1.3; color: var(--text-sub); }
+        .en-fotos figcaption b { color: var(--c); }
+        .shot { width: 100%; display: block; border-radius: 10px; border: 1px solid #4A3B32; }
+        .en-c { gap: 2px; padding: 12px 16px; border-top: 4px solid #2F9E44; }
+        .en-c small { font-size: 0.82rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-dim); }
+        .en-a { font-size: 1rem; color: #a1a1aa; text-decoration: line-through; }
+        .en-c b { font-size: 1.45rem; line-height: 1.15; color: #237A37; }
+        .en-pie .step-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    </style>
+</head>
+
+<body>
+
+
+    <!-- Top Progress Bar -->
+    <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Cursor Spotlight -->
+    <div class="cursor-spotlight" id="spotlight"></div>
+
+    <main class="deck" id="deck">
+
+        <!-- ===================================================================
+             DECK CONTAINER (15 DIAPOSITIVAS • AUDITORÍA Y CONTROL DE CALIDAD)
+             =================================================================== -->
+
+        <!-- ===================================================================
+             SLIDE 01: [PORTADA] AUDITORÍA Y CONTROL DE CALIDAD
+             =================================================================== -->
+        <section class="slide active" data-slide="1" data-type="Portada">
+            <header class="slide-header">
+                <div class="header-brand">
+                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
+                    <span class="header-brand-title">Programa Oficial Datdata • 2026</span>
+                </div>
+                <div class="badge-group">
+                    <span class="badge">Clase 09 de 10</span>
+                </div>
+            </header>
+
+            <div class="slide-content">
+                <div class="cover-grid">
+                    <div>
+                        <span class="badge purple" style="margin-bottom: 0.9rem;">Fase 4 • Control de calidad</span>
+                        <h1>Auditoría y control de <span class="wine-gradient">calidad</span></h1>
+                        <p class="slide-subtitle">Tu reporte se ve bien. Hoy comprobamos que también esté bien: que pese lo justo, que cargue rápido y que cada cifra sea correcta.</p>
+                        <div class="tag-group" style="margin-top: 1.4rem;">
+                            <div class="tag-card"><span class="tag-indicator" style="background: var(--wine-base); box-shadow: 0 0 8px var(--wine-base);"></span><span>Diagnóstico de salud</span></div>
+                            <div class="tag-card"><span class="tag-indicator" style="background: var(--accent-cyan); box-shadow: 0 0 8px var(--accent-cyan);"></span><span>La IA y tú: el 80/20</span></div>
+                            <div class="tag-card"><span class="tag-indicator" style="background: var(--accent-emerald); box-shadow: 0 0 8px var(--accent-emerald);"></span><span>Certificado para entregar</span></div>
+                        </div>
+                    </div>
+                    <figure class="cover-art">
+                        <svg viewBox="0 0 470 412" fill="none" aria-hidden="true">
+                            <circle cx="236" cy="206" r="190" fill="rgba(136, 19, 55, 0.045)" />
+                            <rect x="96" y="44" width="270" height="330" rx="18" fill="#ffffff" stroke="#e4e4e7" stroke-width="2" />
+                            <rect x="186" y="30" width="90" height="30" rx="9" fill="#881337" />
+                            <text x="231" y="98" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="15" font-weight="800" letter-spacing="2" fill="#71717a">REPORTE DE SALUD</text>
+                            <circle cx="231" cy="168" r="48" stroke="#f4f4f5" stroke-width="12" />
+                            <circle cx="231" cy="168" r="48" stroke="#2F9E44" stroke-width="12" stroke-linecap="round" stroke-dasharray="271 302" transform="rotate(-90 231 168)" />
+                            <text x="231" y="182" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="40" font-weight="800" fill="#27272a">9</text>
+                            <circle cx="136" cy="236" r="11" fill="#2F9E44" /><text x="136" y="241" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="800" fill="#ffffff">✓</text><rect x="158" y="230" width="170" height="12" rx="6" fill="#f4f4f5" /><circle cx="136" cy="272" r="11" fill="#2F9E44" /><text x="136" y="277" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="800" fill="#ffffff">✓</text><rect x="158" y="266" width="170" height="12" rx="6" fill="#f4f4f5" /><circle cx="136" cy="308" r="11" fill="#2F9E44" /><text x="136" y="313" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="800" fill="#ffffff">✓</text><rect x="158" y="302" width="170" height="12" rx="6" fill="#f4f4f5" /><circle cx="136" cy="344" r="11" fill="#F2B705" /><text x="136" y="349" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="800" fill="#ffffff">!</text><rect x="158" y="338" width="120" height="12" rx="6" fill="#f4f4f5" />
+                            <path d="M432 40 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 Z" fill="#fda4af" />
+                            <circle cx="400" cy="352" r="30" fill="#D97757" stroke="#ffffff" stroke-width="4" />
+                            <path d="M400 336 l4 11 l11 4 l-11 4 l-4 11 l-4 -11 l-11 -4 l11 -4 Z" fill="#ffffff" />
+                        </svg>
+                        <figcaption>Verse bien <strong>no es</strong> estar bien.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 02: [AGENDA] ANTES DE ENTREGAR
+             =================================================================== -->
+        <section class="slide" data-slide="2" data-type="Agenda">
+            <header class="slide-header">
+                <div class="header-brand">
+                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
+                    <span class="header-brand-title">Agenda • Clase 09</span>
+                </div>
+                <div class="badge-group">
+                    <span class="badge ">Agenda</span>
+                    <span class="slide-number">02 / 15</span>
+                </div>
+            </header>
+
+            <div class="slide-content">
+                <div>
+                    <h2>Antes de <span class="wine-gradient">entregar</span></h2>
+                    <p class="slide-subtitle">Sobre tu sistema de la Clase 08: lo auditamos, lo corregimos y lo vuelves tu propia skill.</p>
+                </div>
+
+                <ol class="agenda cinco">
+                    <li><span class="agenda-num">1</span><strong>Tu auditoría de salud</strong><span class="agenda-gain">Un diagnóstico sin tocar nada</span></li>
+                    <li><span class="agenda-num">2</span><strong>Qué revisa un auditor</strong><span class="agenda-gain">Peso, medidas y reporte</span></li>
+                    <li><span class="agenda-num">3</span><strong>Corrige y certifica</strong><span class="agenda-gain">Listo para el director</span></li>
+                    <li><span class="agenda-num">4</span><strong>La IA y tú</strong><span class="agenda-gain">El 80/20 del trabajo</span></li>
+                    <li><span class="agenda-num">5</span><strong>Tu propia metodología</strong><span class="agenda-gain">Skills, reglas y MCP</span></li>
+                </ol>
+                
+                <div class="rule-callout">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="2.4" style="flex-shrink:0;"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>
+                    <span><strong>Tu reporte puede verse perfecto y tener un error.</strong> El top 10 de clientes de la prueba se veía impecable… y el primer lugar estaba equivocado.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 03: [TALLER 1] TU AUDITORÍA DE SALUD
+             =================================================================== -->
+        <section class="slide" data-slide="3" data-type="Taller 1: Tu auditoría de salud">
+            <header class="slide-header">
+                <div class="header-brand">
+                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
+                    <span class="header-brand-title">Taller 1 • Diagnóstico de salud</span>
+                </div>
+                <div class="badge-group">
+                    <span class="badge gold">Taller</span>
+                    <span class="slide-number">03 / 15</span>
+                </div>
+            </header>
+
+            <div class="slide-content">
+                <div>
+                    <h2>Taller 1 · Tu auditoría de <span class="wine-gradient">salud</span></h2>
+                    <p class="slide-subtitle">Lánzalo ahora. Solo lee y mide: no cambia nada de tu reporte. Mientras trabaja, vemos qué está revisando.</p>
+                </div>
+
+                <div class="taller-grid t2-grid">
+                    <div class="taller-main">
+                        <ol class="step-list">
+                            <li><span class="step-n">1</span><div><strong>Abre tu .pbip de la Clase 08</strong><span>Guarda con Ctrl+S y abre un chat nuevo.</span></div></li>
+                        </ol>
+                        <div class="prompt-copy">
+                            <div class="prompt-copy-head">
+                                <span>Copia y pega en tu agente</span>
+                                <button class="copy-prompt-btn" type="button">Copiar</button>
+                            </div>
+                            <p class="prompt-copy-text">Audita la salud de mi reporte antes de entregarlo, sin cambiar nada todavía. Revisa el modelo (columnas pesadas o sin usar, particiones, relaciones, medidas repetidas o sin usar, buenas prácticas DAX) y el reporte (visuales con errores o campos que ya no existen). Dime cuánto pesa el modelo y qué columnas pesan más. Termina con un reporte de salud ordenado por prioridad y una calificación del 1 al 10.</p>
+                        </div>
+                        <ol class="step-list">
+                            <li><span class="step-n">2</span><div><strong>Lee el reporte de salud de arriba abajo</strong><span>Primero lo crítico. No le pidas que corrija nada todavía.</span></div></li>
+                        </ol>
+                    </div>
+
+                    <div class="check-card">
+                        <span class="check-title">Lo que debes ver</span>
+                        <div class="sa-res">
+                            <div class="sa-nota"><b>7</b><small>de 10</small></div>
+                            <div class="sa-cont">
+                                <span class="ko">✗ 1 crítico</span><span class="wa">! 6 advertencias</span><span class="in">i 6 mejoras</span>
+                                <em>Modelo: 9.1 MB en memoria</em>
+                            </div>
+                        </div>
+                        <ul class="sa-lista"><li><i class="ko">✗</i>El top 10 de clientes agrupa por nombre: junta clientes distintos</li><li><i class="wa">!</i>ID_Venta pesa la mitad del modelo y nadie la usa</li><li><i class="wa">!</i>5 medidas que no usa ningún visual</li><li><i class="wa">!</i>La tabla de detalle suma Cantidad sin la medida [Unidades]</li></ul>
+                        <p class="check-note">Prueba real, 4 minutos, sin tocar nada. Cada agente ordena distinto, pero deben aparecer el top de clientes, ID_Venta y las medidas sin uso.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 04: [TEORÍA] POR QUÉ PESA UN MODELO
+             Clic en cada columna: aparece cuántos valores distintos tiene, si se usa y qué hacer con ella. Cifras reales del modelo de prueba.
+             =================================================================== -->
+        <section class="slide" data-slide="4" data-type="Teoría: Por qué pesa un modelo">
+            <header class="slide-header">
+                <div class="header-brand">
+                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
+                    <span class="header-brand-title">Teoría • Peso del modelo</span>
+                </div>
+                <div class="badge-group">
+                    <span class="badge purple">Teoría</span>
+                    <span class="slide-number">04 / 15</span>
+                </div>
+            </header>
+
+            <div class="slide-content">
+                <div>
+                    <h2>Por qué pesa un <span class="wine-gradient">modelo</span></h2>
+                    <p class="slide-subtitle">Las 8 columnas que más pesan en tu reporte. Todas tienen las mismas 105,477 filas. Haz clic en una.</p>
+                </div>
+
+                <div class="pe-grid">
+                    <div class="card pe-barras">
+                        <div class="pe-tot"><span>Columnas de FactVentas</span><b>Modelo completo: 9.1 MB</b></div>
+                        <button type="button" class="pe-col activo" data-i="0"><span class="pe-n">ID_Venta</span><span class="pe-bar"><i class="ko" style="width:100.0%"></i></span><b>4.4 MB</b></button><button type="button" class="pe-col" data-i="1"><span class="pe-n">Folio</span><span class="pe-bar"><i class="ok" style="width:49.1%"></i></span><b>2.2 MB</b></button><button type="button" class="pe-col" data-i="2"><span class="pe-n">CostoUnitario</span><span class="pe-bar"><i class="ok" style="width:9.1%"></i></span><b>412 KB</b></button><button type="button" class="pe-col" data-i="3"><span class="pe-n">TotalVenta</span><span class="pe-bar"><i class="ok" style="width:6.7%"></i></span><b>305 KB</b></button><button type="button" class="pe-col" data-i="4"><span class="pe-n">Fecha</span><span class="pe-bar"><i class="ok" style="width:4.9%"></i></span><b>222 KB</b></button><button type="button" class="pe-col" data-i="5"><span class="pe-n">Hora</span><span class="pe-bar"><i class="wa" style="width:4.8%"></i></span><b>217 KB</b></button><button type="button" class="pe-col" data-i="6"><span class="pe-n">PrecioUnitario</span><span class="pe-bar"><i class="ko" style="width:2.5%"></i></span><b>112 KB</b></button><button type="button" class="pe-col" data-i="7"><span class="pe-n">Producto</span><span class="pe-bar"><i class="ko" style="width:2.3%"></i></span><b>105 KB</b></button>
+                    </div>
+                    <div class="pe-lado">
+                        <div class="card pe-det" id="peDet">
+                            <div class="pe-ficha">
+                                <span class="pv-t">FactVentas[ID_Venta]</span>
+                                <div class="pe-cifras"><div><b>105,477</b><small>valores distintos</small></div><div><b>48.5 %</b><small>del modelo</small></div></div>
+                                <p>Nadie la usa: está oculta.</p>
+                                <span class="pe-ver ko">Quitar</span>
+                            </div><div class="pe-ficha" hidden>
+                                <span class="pv-t">FactVentas[Folio]</span>
+                                <div class="pe-cifras"><div><b>50,009</b><small>valores distintos</small></div><div><b>23.8 %</b><small>del modelo</small></div></div>
+                                <p>Cuenta los tickets y sale en la tabla de detalle.</p>
+                                <span class="pe-ver ok">Conservar</span>
+                            </div><div class="pe-ficha" hidden>
+                                <span class="pv-t">FactVentas[CostoUnitario]</span>
+                                <div class="pe-cifras"><div><b>35,174</b><small>valores distintos</small></div><div><b>4.4 %</b><small>del modelo</small></div></div>
+                                <p>Calcula el costo y el margen.</p>
+                                <span class="pe-ver ok">Conservar</span>
+                            </div><div class="pe-ficha" hidden>
+                                <span class="pv-t">FactVentas[TotalVenta]</span>
+                                <div class="pe-cifras"><div><b>9,146</b><small>valores distintos</small></div><div><b>3.3 %</b><small>del modelo</small></div></div>
+                                <p>Es la base de [Ventas].</p>
+                                <span class="pe-ver ok">Conservar</span>
+                            </div><div class="pe-ficha" hidden>
+                                <span class="pv-t">FactVentas[Fecha]</span>
+                                <div class="pe-cifras"><div><b>1,362</b><small>valores distintos</small></div><div><b>2.4 %</b><small>del modelo</small></div></div>
+                                <p>Une las ventas con el calendario.</p>
+                                <span class="pe-ver ok">Conservar</span>
+                            </div><div class="pe-ficha" hidden>
+                                <span class="pv-t">FactVentas[Hora]</span>
+                                <div class="pe-cifras"><div><b>1,168</b><small>valores distintos</small></div><div><b>2.3 %</b><small>del modelo</small></div></div>
+                                <p>Solo sirve para calcular HoraDia.</p>
+                                <span class="pe-ver wa">Opcional</span>
+                            </div><div class="pe-ficha" hidden>
+                                <span class="pv-t">FactVentas[PrecioUnitario]</span>
+                                <div class="pe-cifras"><div><b>214</b><small>valores distintos</small></div><div><b>1.2 %</b><small>del modelo</small></div></div>
+                                <p>Ningún visual ni medida la usa.</p>
+                                <span class="pe-ver ko">Quitar</span>
+                            </div><div class="pe-ficha" hidden>
+                                <span class="pv-t">FactVentas[Producto]</span>
+                                <div class="pe-cifras"><div><b>96</b><small>valores distintos</small></div><div><b>1.1 %</b><small>del modelo</small></div></div>
+                                <p>Repite lo que ya tiene DimProducto.</p>
+                                <span class="pe-ver ko">Quitar</span>
+                            </div>
+                        </div>
+                        <div class="pe-regla"><b>Misma cantidad de filas, 40 veces más peso.</b> ID_Venta tiene un valor distinto en cada fila; PrecioUnitario repite 214 precios. Power BI comprime lo que se repite.</div>
+                    </div>
+                </div>
+                
+                <div class="rule-callout">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="2.4" style="flex-shrink:0;"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>
+                    <span><strong>Lo que pesa no son las filas, son los valores distintos.</strong> Un ID único por fila es lo más caro que puedes guardar. Si ningún visual lo usa, quítalo.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 05: [TEORÍA] QUÉ REVISA EL AUDITOR
+             Clic en cada revisión: aparece qué encontró en el reporte de prueba.
+             =================================================================== -->
+        <section class="slide" data-slide="5" data-type="Teoría: Qué revisa el auditor">
+            <header class="slide-header">
+                <div class="header-brand">
+                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
+                    <span class="header-brand-title">Teoría • Diagnóstico de salud</span>
+                </div>
+                <div class="badge-group">
+                    <span class="badge purple">Teoría</span>
+                    <span class="slide-number">05 / 15</span>
+                </div>
+            </header>
+
+            <div class="slide-content">
+                <div>
+                    <h2>Qué revisa el <span class="wine-gradient">auditor</span></h2>
+                    <p class="slide-subtitle">Doce revisiones en tres zonas, con lo que encontró en tu reporte. Haz clic en una.</p>
+                </div>
+
+                <div class="au-grid">
+                    <div class="au-zona"><span class="pv-t">Modelo</span><button type="button" class="au-it" data-i="0"><i class="ok">✓</i><span>Particiones con datos</span></button><button type="button" class="au-it" data-i="1"><i class="ok">✓</i><span>Relaciones</span></button><button type="button" class="au-it" data-i="2"><i class="wa">!</i><span>Columnas pesadas sin uso</span></button><button type="button" class="au-it" data-i="3"><i class="wa">!</i><span>Rutas de los datos</span></button></div><div class="au-zona"><span class="pv-t">Medidas</span><button type="button" class="au-it" data-i="4"><i class="ok">✓</i><span>Divisiones seguras</span></button><button type="button" class="au-it" data-i="5"><i class="wa">!</i><span>Medidas sin uso</span></button><button type="button" class="au-it" data-i="6"><i class="wa">!</i><span>Lógica repetida</span></button><button type="button" class="au-it" data-i="7"><i class="wa">!</i><span>Formatos</span></button></div><div class="au-zona"><span class="pv-t">Reporte</span><button type="button" class="au-it" data-i="8"><i class="ok">✓</i><span>Errores al abrir</span></button><button type="button" class="au-it" data-i="9"><i class="ok">✓</i><span>Campos rotos</span></button><button type="button" class="au-it" data-i="10"><i class="wa">!</i><span>Sumas automáticas</span></button><button type="button" class="au-it" data-i="11"><i class="ko">✗</i><span>Reglas de negocio</span></button></div>
+                </div>
+                <div class="au-det" id="auDet"><span class="au-det-t" id="auDetT">Elige una revisión</span><span id="auDetX">El auditor es la skill <b>powerbi-dax-auditor</b> de la Metodología 2: se activa sola cuando le pides auditar.</span></div>
+                
+                <div class="rule-callout">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="2.4" style="flex-shrink:0;"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>
+                    <span><strong>El único crítico no fue una fórmula: fue una regla de negocio.</strong> En la prueba, el auditor lo encontró porque el CLAUDE.md decía «agrupa por ID». Lo que escribes ahí también se audita.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 06: [TALLER 2] CORRIGE Y CERTIFICA
+             =================================================================== -->
+        <section class="slide" data-slide="6" data-type="Taller 2: Corrige y certifica">
+            <header class="slide-header">
+                <div class="header-brand">
+                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
+                    <span class="header-brand-title">Taller 2 • Correcciones</span>
+                </div>
+                <div class="badge-group">
+                    <span class="badge gold">Taller</span>
+                    <span class="slide-number">06 / 15</span>
+                </div>
+            </header>
+
+            <div class="slide-content">
+                <div>
+                    <h2>Taller 2 · Corrige y <span class="wine-gradient">certifica</span></h2>
+                    <p class="slide-subtitle">En el mismo chat de tu auditoría. Ahora sí cambia tu reporte. Lánzalo y, mientras trabaja, jugamos.</p>
+                </div>
+
+                <div class="taller-grid t2-grid">
+                    <div class="taller-main">
+                        <ol class="step-list">
+                            <li><span class="step-n">1</span><div><strong>Copia la carpeta de tu proyecto</strong><span>Es tu respaldo de la Clase 08. Guarda con Ctrl+S.</span></div></li>
+                        </ol>
+                        <div class="prompt-copy">
+                            <div class="prompt-copy-head">
+                                <span>Copia y pega en tu agente</span>
+                                <button class="copy-prompt-btn" type="button">Copiar</button>
+                            </div>
+                            <p class="prompt-copy-text">Corrige lo que encontró la auditoría: el top de clientes, que agrupe por ID; la tabla de detalle, que use la medida [Unidades]; borra las medidas que nada usa, y quita las columnas de FactVentas que nadie usa y más pesan. Antes de quitar algo, confirma que ningún visual lo usa. Al terminar, comprueba que las ventas y el margen por año no cambiaron, mide cuánto tarda en cargar cada visual y vuelve a auditar: dame la calificación y el peso del modelo, antes y después.</p>
+                        </div>
+                        <ol class="step-list">
+                            <li><span class="step-n">2</span><div><strong>Si te pide guardar, Ctrl+S</strong><span>Luego abre «Comercial» y mira quién es el cliente número 1.</span></div></li>
+                        </ol>
+                    </div>
+
+                    <div class="check-card">
+                        <span class="check-title">Lo que debes ver</span>
+                        <table class="ck-tabla ad-tabla">
+                            <thead><tr><th></th><th>Antes</th><th>Después</th></tr></thead>
+                            <tbody><tr><td>Calificación</td><td class="nd">7 / 10</td><td>9 / 10</td></tr><tr><td>Peso del modelo</td><td class="nd">9.1 MB</td><td>4.5 MB</td></tr><tr><td>Medidas</td><td class="nd">28</td><td>23</td></tr><tr><td>Cliente número 1</td><td class="nd">Puerta de Hierro</td><td>Bajío Unido</td></tr></tbody>
+                        </table>
+                        <p class="check-note">Prueba real, 7 minutos; pidió Ctrl+S dos veces. Quitó ID_Venta, Producto y Categoria de FactVentas y 5 medidas. Ventas y margen por año: idénticos al centavo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 07: [JUEGO] ¿LA IA O TÚ?
+             El chat vota quién debe hacer cada tarea; el profesor pulsa la más votada. Al final, calificación del 1 al 10.
+             =================================================================== -->
+        <section class="slide" data-slide="7" data-type="Juego: ¿La IA o tú?">
+            <header class="slide-header">
+                <div class="header-brand">
+                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
+                    <span class="header-brand-title">Juego • Flujo híbrido</span>
+                </div>
+                <div class="badge-group">
+                    <span class="badge gold">Juego</span>
+                    <span class="slide-number">07 / 15</span>
+                </div>
+            </header>
+
+            <div class="slide-content">
+                <div>
+                    <h2>¿La IA o <span class="wine-gradient">tú</span>?</h2>
+                    <p class="slide-subtitle">Van a salir 10 tareas. Vota en el chat quién debe hacer cada una: <strong>la IA</strong> o <strong>tú</strong>.</p>
+                </div>
+
+                <div class="ia-juego">
+                    <div class="ia-ronda" id="iaRonda">
+                        <div class="ia-tarea">
+                            <span class="at-cuenta" id="iaCuenta">1 de 10</span>
+                            <strong id="iaNom"></strong>
+                            <span id="iaQue"></span>
+                            <div class="ia-res" id="iaRes" hidden><b id="iaVer"></b><span id="iaPor"></span></div>
+                        </div>
+                        <div class="ia-lado">
+                            <button type="button" class="ia-btn ia" data-q="0"><span class="ia-ic">✦</span><b>La IA</b><small>Repetitivo, con reglas claras</small></button>
+                            <button type="button" class="ia-btn tu" data-q="1"><span class="ia-ic">●</span><b>Tú</b><small>Criterio y conocimiento del negocio</small></button>
+                            <button type="button" class="ia-sig" id="iaSig" hidden>Siguiente →</button>
+                            <div class="at-puntos" id="iaPuntos"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        </div>
+                    </div>
+                    <div class="ia-final" id="iaFinal" hidden>
+                        <div class="at-nota"><span class="at-cal" id="iaCal">0</span><div><strong id="iaFrase"></strong><span id="iaDet"></span></div><button type="button" class="at-otra" id="iaOtra">Jugar otra vez</button></div>
+                        <div class="ia-cols">
+                            <div class="ia-col ia"><span class="pv-t">✦ La IA · el 80 % del tiempo</span><ul><li>Armar la cuadrícula y los visuales de una página nueva</li><li>Cambiar 20 divisiones a DIVIDE</li><li>Buscar qué medidas no usa ningún visual</li><li>Medir cuánto tarda en cargar cada visual</li><li>Ocultar las columnas técnicas que ve el usuario</li></ul></div>
+                            <div class="ia-col tu"><span class="pv-t">● Tú · el 20 % que vale</span><ul><li>Decidir si «Tienda en línea» cuenta como vendedor</li><li>Definir qué es un «cliente activo»</li><li>Borrar una medida que nadie usa… salvo el director en diciembre</li><li>Elegir la meta oficial cuando Finanzas y Ventas dan dos distintas</li><li>Comparar tus ventas con las del sistema contable</li></ul></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 08: [TEORÍA] BOTIQUÍN DE RESOLUCIÓN RÁPIDA
+             Clic en cada síntoma: aparece la causa probable, qué hacer y cómo decírselo a la IA.
+             =================================================================== -->
+        <section class="slide" data-slide="8" data-type="Teoría: Botiquín de resolución rápida">
+            <header class="slide-header">
+                <div class="header-brand">
+                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
+                    <span class="header-brand-title">Teoría • Situaciones atípicas</span>
+                </div>
+                <div class="badge-group">
+                    <span class="badge purple">Teoría</span>
+                    <span class="slide-number">08 / 15</span>
+                </div>
+            </header>
+
+            <div class="slide-content">
+                <div>
+                    <h2>Botiquín de resolución <span class="wine-gradient">rápida</span></h2>
+                    <p class="slide-subtitle">Seis cosas raras que te van a pasar, y qué hacer con cada una. Haz clic en un síntoma.</p>
+                </div>
+
+                <div class="bq-grid">
+                    <div class="bq-lista">
+                        <button type="button" class="bq-it activo" data-i="0"><span class="co-n">1</span><strong>«Ha habido un error al representar el informe»</strong></button><button type="button" class="bq-it" data-i="1"><span class="co-n">2</span><strong>Un visual muestra una ✗ gris</strong></button><button type="button" class="bq-it" data-i="2"><span class="co-n">3</span><strong>Aparece «(En blanco)» en un filtro o en un eje</strong></button><button type="button" class="bq-it" data-i="3"><span class="co-n">4</span><strong>Un visual no hace caso al filtro</strong></button><button type="button" class="bq-it" data-i="4"><span class="co-n">5</span><strong>El total de la tabla no es la suma de sus filas</strong></button><button type="button" class="bq-it" data-i="5"><span class="co-n">6</span><strong>Un visual quedó encimado o fuera de su lugar</strong></button>
+                    </div>
+                    <div class="card bq-det" id="bqDet">
+                        <div class="bq-ficha">
+                            <span class="pv-t">«Ha habido un error al representar el informe»</span>
+                            <div class="bq-b"><b>Causa probable</b><span>Power BI recargó el reporte mientras refrescaba los datos.</span></div>
+                            <div class="bq-b"><b>Qué hacer</b><span>Pulsa «Cancelar» y revisa las páginas. Casi siempre todo está bien.</span></div>
+                            <div class="bq-b bq-ia"><b>Cómo se lo dices a la IA</b><span>«Refresca el modelo y dime si algún visual quedó con error.»</span></div>
+                        </div><div class="bq-ficha" hidden>
+                            <span class="pv-t">Un visual muestra una ✗ gris</span>
+                            <div class="bq-b"><b>Causa probable</b><span>Usa un campo o una medida que ya no existe: se renombró o se borró.</span></div>
+                            <div class="bq-b"><b>Qué hacer</b><span>No lo borres: el visual sigue ahí, solo perdió su campo.</span></div>
+                            <div class="bq-b bq-ia"><b>Cómo se lo dices a la IA</b><span>«El visual de la página X perdió su campo: reapúntalo a la medida que lo reemplazó.»</span></div>
+                        </div><div class="bq-ficha" hidden>
+                            <span class="pv-t">Aparece «(En blanco)» en un filtro o en un eje</span>
+                            <div class="bq-b"><b>Causa probable</b><span>Hay filas sin pareja en la dimensión, o una columna con valores vacíos.</span></div>
+                            <div class="bq-b"><b>Qué hacer</b><span>Pregunta de dónde salen antes de ocultarlas: a veces es un error de datos.</span></div>
+                            <div class="bq-b bq-ia"><b>Cómo se lo dices a la IA</b><span>«¿De dónde sale el «(En blanco)» de este filtro y cuántas filas son?»</span></div>
+                        </div><div class="bq-ficha" hidden>
+                            <span class="pv-t">Un visual no hace caso al filtro</span>
+                            <div class="bq-b"><b>Causa probable</b><span>No hay relación con esa tabla, o el visual tiene su propio filtro.</span></div>
+                            <div class="bq-b"><b>Qué hacer</b><span>Revisa el panel de filtros del visual y las relaciones del modelo.</span></div>
+                            <div class="bq-b bq-ia"><b>Cómo se lo dices a la IA</b><span>«¿Por qué este visual no cambia con el filtro de sucursal?»</span></div>
+                        </div><div class="bq-ficha" hidden>
+                            <span class="pv-t">El total de la tabla no es la suma de sus filas</span>
+                            <div class="bq-b"><b>Causa probable</b><span>La medida se calcula de nuevo en el total: un promedio o un % no se suma.</span></div>
+                            <div class="bq-b"><b>Qué hacer</b><span>Casi nunca es un error. Decide qué debe mostrar el total.</span></div>
+                            <div class="bq-b bq-ia"><b>Cómo se lo dices a la IA</b><span>«Explícame cómo se calcula el total de esta columna.»</span></div>
+                        </div><div class="bq-ficha" hidden>
+                            <span class="pv-t">Un visual quedó encimado o fuera de su lugar</span>
+                            <div class="bq-b"><b>Causa probable</b><span>Se movió al recargar, o la IA lo puso fuera de la cuadrícula.</span></div>
+                            <div class="bq-b"><b>Qué hacer</b><span>Pide que lo alinee con los demás, no que lo mueva «un poco».</span></div>
+                            <div class="bq-b bq-ia"><b>Cómo se lo dices a la IA</b><span>«Alinea este visual con la cuadrícula de la página, como los demás.»</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="rule-callout">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="2.4" style="flex-shrink:0;"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>
+                    <span><strong>Antes de pedir que lo arregle, pide que te lo explique.</strong> Si la IA entiende la causa, la corrección sale a la primera; si no, arregla el síntoma y el problema vuelve.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 09: [DEMO] EN VIVO: EL ANALIZADOR DE RENDIMIENTO
+             El profesor lo abre en su Power BI. Clic en cada visual de la maqueta para ver en qué se va su tiempo.
+             =================================================================== -->
+        <section class="slide" data-slide="9" data-type="Demo: Analizador de rendimiento">
+            <header class="slide-header">
+                <div class="header-brand">
+                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
+                    <span class="header-brand-title">Demostración • Rendimiento</span>
+                </div>
+                <div class="badge-group">
+                    <span class="badge purple">En vivo</span>
+                    <span class="slide-number">09 / 15</span>
+                </div>
+            </header>
+
+            <div class="slide-content">
+                <div>
+                    <h2>En vivo: ¿qué visual te hace <span class="wine-gradient">esperar</span>?</h2>
+                    <p class="slide-subtitle">Power BI cronometra cada visual. Lo abro en mi reporte: Optimizar → Analizador de rendimiento.</p>
+                </div>
+
+                <div class="rd-grid">
+                    <div class="card rd-panel">
+                        <div class="rd-cab"><b>Analizador de rendimiento</b><span><em>Iniciar grabación</em><em class="on">Actualizar objetos visuales</em><em>Detener</em></span></div>
+                        <div class="rd-th"><span>Nombre</span><span>Consulta DAX</span></div>
+                        <button type="button" class="rd-fila activo" data-i="0"><span><b>Tira de KPI</b><small>Cómo vamos</small></span><span class="rd-ms ok">61 ms</span></button><button type="button" class="rd-fila" data-i="1"><span><b>Título del tablero</b><small>Cómo vamos</small></span><span class="rd-ms ok">41 ms</span></button><button type="button" class="rd-fila" data-i="2"><span><b>Detalle de ventas</b><small>Operativo</small></span><span class="rd-ms ok">29 ms</span></button><button type="button" class="rd-fila" data-i="3"><span><b>Cumplimiento de meta por sucursal</b><small>Cómo vamos</small></span><span class="rd-ms ok">25 ms</span></button><button type="button" class="rd-fila" data-i="4"><span><b>Ventas por mes contra el año anterior</b><small>Cómo vamos</small></span><span class="rd-ms ok">22 ms</span></button><button type="button" class="rd-fila" data-i="5"><span><b>Ventas por categoría</b><small>Comercial</small></span><span class="rd-ms ok">17 ms</span></button><button type="button" class="rd-fila" data-i="6"><span><b>Ventas por día y hora</b><small>Operativo</small></span><span class="rd-ms ok">14 ms</span></button>
+                        <p class="rd-nota">Consultas DAX medidas en la prueba, con el modelo ya corregido. Ninguna pasa de 65 ms: en tu reporte, el modelo no es lo que hace esperar.</p>
+                    </div>
+                    <div class="rd-lado">
+                        <span class="pv-t">Cada visual tarda en tres partes</span>
+                        <div class="rd-parte dax"><i></i><div><strong>Consulta DAX</strong><span>El modelo calcula las cifras. Aquí ayuda quitar columnas y simplificar medidas.</span></div></div><div class="rd-parte vis"><i></i><div><strong>Presentación visual</strong><span>Power BI dibuja el visual. Pesan las tablas largas y los visuales con miles de puntos.</span></div></div><div class="rd-parte otro"><i></i><div><strong>Otro</strong><span>El visual espera su turno detrás de los demás. Muchos visuales en una página suman espera.</span></div></div>
+                        <div class="rd-umb"><b>Una guía práctica</b><span><i class="ok"></i>menos de 300 ms: rápido</span><span><i class="wa"></i>de 300 ms a 1 s: revísalo</span><span><i class="ko"></i>más de 1 s: el usuario lo nota</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 10: [TEORÍA] LA CERTIFICACIÓN
+             Clic en cada revisión para marcarla. Con las ocho, aparece el sello.
+             =================================================================== -->
+        <section class="slide" data-slide="10" data-type="Teoría: La certificación">
+            <header class="slide-header">
+                <div class="header-brand">
+                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
+                    <span class="header-brand-title">Teoría • Certificación</span>
+                </div>
+                <div class="badge-group">
+                    <span class="badge purple">Teoría</span>
+                    <span class="slide-number">10 / 15</span>
+                </div>
+            </header>
+
+            <div class="slide-content">
+                <div>
+                    <h2>Antes de entregar, <span class="wine-gradient">certifica</span></h2>
+                    <p class="slide-subtitle">Ocho revisiones: la IA comprueba cinco y las tres últimas son tuyas. Márcalas con tu reporte.</p>
+                </div>
+
+                <div class="ce-grid">
+                    <div class="ce-lista" id="ceLista">
+                        <button type="button" class="ce-it"><span class="ce-box"></span><div><strong>Abre sin errores</strong><span>La validación del reporte da 0 errores.</span></div><em>IA</em></button><button type="button" class="ce-it"><span class="ce-box"></span><div><strong>Las cifras de control no cambiaron</strong><span>Ventas y margen por año, iguales antes y después de corregir.</span></div><em>IA</em></button><button type="button" class="ce-it"><span class="ce-box"></span><div><strong>Nada pesa sin usarse</strong><span>Ninguna columna pesada ni medida queda sin uso.</span></div><em>IA</em></button><button type="button" class="ce-it"><span class="ce-box"></span><div><strong>Toda cifra sale de _Medidas</strong><span>Ningún visual suma por su cuenta.</span></div><em>IA</em></button><button type="button" class="ce-it"><span class="ce-box"></span><div><strong>Cada visual carga rápido</strong><span>Ninguna consulta pasa de un segundo.</span></div><em>IA</em></button><button type="button" class="ce-it tuya"><span class="ce-box"></span><div><strong>Filtros y navegador funcionan</strong><span>En las tres páginas, como lo usaría el director.</span></div><em>Tú</em></button><button type="button" class="ce-it tuya"><span class="ce-box"></span><div><strong>Revisaste las reglas de negocio</strong><span>El top por ID, «Tienda en línea»: eso lo decides tú.</span></div><em>Tú</em></button><button type="button" class="ce-it tuya"><span class="ce-box"></span><div><strong>Guardaste con Ctrl+S</strong><span>Lo que no se guarda, no se entrega.</span></div><em>Tú</em></button>
+                    </div>
+                    <div class="ce-sello" id="ceSello">
+                        <div class="ce-anillo"><b id="ceN">0</b><small>de 8</small></div>
+                        <strong id="ceT">Sin certificar</strong>
+                        <span id="ceX">Marca cada revisión cuando la compruebes.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 11: [TEORÍA] EL MAPA DE TU METODOLOGÍA
+             Clic en cada pieza: aparece qué es, dónde vive y un ejemplo por departamento.
+             =================================================================== -->
+        <section class="slide" data-slide="11" data-type="Teoría: El mapa de tu metodología">
+            <header class="slide-header">
+                <div class="header-brand">
+                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
+                    <span class="header-brand-title">Teoría • Metodología</span>
+                </div>
+                <div class="badge-group">
+                    <span class="badge purple">Teoría</span>
+                    <span class="slide-number">11 / 15</span>
+                </div>
+            </header>
+
+            <div class="slide-content">
+                <div>
+                    <h2>El mapa de tu <span class="wine-gradient">metodología</span></h2>
+                    <p class="slide-subtitle">Cinco piezas que usaste todo el curso. Juntas son tu forma de trabajar. Haz clic en una.</p>
+                </div>
+
+                <div class="mt-grid">
+                    <div class="mt-pila">
+                        <button type="button" class="mt-capa activo" data-i="0"><b>Agente</b><span>Quien trabaja</span></button><button type="button" class="mt-capa" data-i="1"><b>MCP</b><span>Sus manos en Power BI</span></button><button type="button" class="mt-capa" data-i="2"><b>Skills</b><span>Sus recetas</span></button><button type="button" class="mt-capa" data-i="3"><b>CLAUDE.md</b><span>Las reglas del proyecto</span></button><button type="button" class="mt-capa" data-i="4"><b>Prompt</b><span>Lo de hoy</span></button>
+                    </div>
+                    <div class="card mt-det" id="mtDet">
+                        <div class="mt-ficha">
+                            <span class="pv-t">Agente · Quien trabaja</span>
+                            <p>Claude Code, Codex o Antigravity. Lee, piensa y ejecuta los pasos.</p>
+                            <div class="mt-donde"><b>Dónde vive</b><span>Tu computadora</span></div>
+                            <div class="mt-igual">Es el mismo para todos los departamentos.</div>
+                        </div><div class="mt-ficha" hidden>
+                            <span class="pv-t">MCP · Sus manos en Power BI</span>
+                            <p>Conecta al agente con tu modelo abierto: lee tablas, crea medidas y refresca.</p>
+                            <div class="mt-donde"><b>Dónde vive</b><span>Se instala una vez (Clase 01)</span></div>
+                            <div class="mt-igual">También es el mismo para todos.</div>
+                        </div><div class="mt-ficha" hidden>
+                            <span class="pv-t">Skills · Sus recetas</span>
+                            <p>Cómo hacer una tarea, paso a paso. Se cargan solas cuando tu pedido coincide con su descripción.</p>
+                            <div class="mt-donde"><b>Dónde vive</b><span>La carpeta de skills de tu agente</span></div>
+                            <div class="mt-deps"><div><small>Ventas</small><span>Medidas de ventas al corte</span></div><div><small>Finanzas</small><span>Forecast a 12 meses</span></div><div><small>RR. HH.</small><span>Horas extra del reloj checador</span></div></div>
+                        </div><div class="mt-ficha" hidden>
+                            <span class="pv-t">CLAUDE.md · Las reglas del proyecto</span>
+                            <p>Lo que vale para este reporte y no para otros. Se lee al abrir cada chat.</p>
+                            <div class="mt-donde"><b>Dónde vive</b><span>La carpeta del proyecto</span></div>
+                            <div class="mt-deps"><div><small>Ventas</small><span>Agrupa a los clientes por ID</span></div><div><small>Finanzas</small><span>El año fiscal empieza en abril</span></div><div><small>RR. HH.</small><span>La jornada es de 8 horas; lo demás es tiempo extra</span></div></div>
+                        </div><div class="mt-ficha" hidden>
+                            <span class="pv-t">Prompt · Lo de hoy</span>
+                            <p>Lo que pides en este momento. Si ya tienes lo de arriba, puede ser corto.</p>
+                            <div class="mt-donde"><b>Dónde vive</b><span>El chat</span></div>
+                            <div class="mt-deps"><div><small>Ventas</small><span>Top 10 clientes de este trimestre</span></div><div><small>Finanzas</small><span>Proyección de flujo del próximo semestre</span></div><div><small>RR. HH.</small><span>¿Quién hizo más horas extra en noviembre?</span></div></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="rule-callout">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="2.4" style="flex-shrink:0;"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>
+                    <span><strong>Si lo repites en cada prompt, va en CLAUDE.md. Si lo haces en cada proyecto, va en una skill.</strong> Un departamento nuevo no necesita otro agente: necesita sus propias skills y sus propias reglas.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 12: [TALLER 3] TU PROPIA SKILL
+             =================================================================== -->
+        <section class="slide" data-slide="12" data-type="Taller 3: Tu propia skill">
+            <header class="slide-header">
+                <div class="header-brand">
+                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
+                    <span class="header-brand-title">Taller 3 • Metodología</span>
+                </div>
+                <div class="badge-group">
+                    <span class="badge gold">Taller</span>
+                    <span class="slide-number">12 / 15</span>
+                </div>
+            </header>
+
+            <div class="slide-content">
+                <div>
+                    <h2>Taller 3 · Tu propia <span class="wine-gradient">skill</span></h2>
+                    <p class="slide-subtitle">Lo que hiciste hoy se vuelve una receta: la próxima vez, una frase certifica cualquier reporte.</p>
+                </div>
+
+                <div class="taller-grid t2-grid">
+                    <div class="taller-main">
+                        <div class="prompt-copy">
+                            <div class="prompt-copy-head">
+                                <span>En el mismo chat</span>
+                                <button class="copy-prompt-btn" type="button">Copiar</button>
+                            </div>
+                            <p class="prompt-copy-text">Convierte lo que hicimos hoy en una skill llamada certificar-reporte, para usarla con cualquier reporte de Power BI: qué revisar, en qué orden, qué cifras de control comparar y cómo dar la calificación del 1 al 10. Que nunca cambie nada sin preguntarme. Guárdala con mis demás skills y dime con qué frases se activa.</p>
+                        </div>
+                        <ol class="step-list">
+                            <li><span class="step-n">1</span><div><strong>Abre un chat nuevo y escribe: «Certifica mi reporte»</strong><span>Si la skill funciona, la usa sin que la menciones.</span></div></li>
+                        </ol>
+                    </div>
+
+                    <div class="check-card">
+                        <span class="check-title">Lo que debes ver</span>
+                        <div class="sk-arch">
+                            <div class="sk-tab">📁 skills / certificar-reporte / <b>SKILL.md</b></div>
+                            <div class="sk-cuerpo"><span>---</span><span><b>name:</b> certificar-reporte</span><span><b>description:</b> Certifica un reporte de Power BI antes de entregarlo… Actívala cuando el usuario diga «certifica el reporte», «¿está listo para entregar?», «revisión final»…</span><span>---</span></div>
+                        </div>
+                        <ul class="sk-lista"><li>Los 8 puntos de la certificación, en orden</li><li>La calificación: empieza en 10 y resta por cada hallazgo</li><li>Solo lectura: propone cada cambio y espera tu «sí»</li></ul>
+                        <p class="check-note">Prueba real: la creó en 1 minuto, sin mencionar la ferretería. En un chat nuevo, «Certifica mi reporte» la activó sola: 7.5/10 en 4 minutos, con tus tres puntos pendientes hasta que los confirmes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 13: [TEORÍA] ¿POR QUÉ LA IA SE VUELVE TONTA?
+             Clic en cada causa: la barra muestra cómo se llena la memoria de trabajo del agente.
+             =================================================================== -->
+        <section class="slide" data-slide="13" data-type="Teoría: ¿Por qué la IA se vuelve tonta?">
+            <header class="slide-header">
+                <div class="header-brand">
+                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
+                    <span class="header-brand-title">Teoría • Proyectos grandes</span>
+                </div>
+                <div class="badge-group">
+                    <span class="badge purple">Teoría</span>
+                    <span class="slide-number">13 / 15</span>
+                </div>
+            </header>
+
+            <div class="slide-content">
+                <div>
+                    <h2>¿Por qué la IA se vuelve <span class="wine-gradient">tonta</span>?</h2>
+                    <p class="slide-subtitle">No se vuelve tonta: se le llena la memoria de trabajo o recibe órdenes confusas. Cinco causas; haz clic en una.</p>
+                </div>
+
+                <div class="tn-grid">
+                    <div class="tn-lista">
+                        <button type="button" class="tn-it activo" data-i="0"><span class="co-n">1</span><strong>El chat ya es muy largo</strong></button><button type="button" class="tn-it" data-i="1"><span class="co-n">2</span><strong>La skill no se activa</strong></button><button type="button" class="tn-it" data-i="2"><span class="co-n">3</span><strong>Las instrucciones chocan</strong></button><button type="button" class="tn-it" data-i="3"><span class="co-n">4</span><strong>Todo en un solo pedido</strong></button><button type="button" class="tn-it" data-i="4"><span class="co-n">5</span><strong>Una skill gigante</strong></button>
+                    </div>
+                    <div class="tn-lado">
+                        <div class="card tn-vent">
+                            <span class="pv-t">La memoria de trabajo del agente</span>
+                            <div class="tn-barra" id="tnBarra"><i class="sis" style="width:8%"></i><i class="reg" style="width:4%"></i><i class="ski" style="width:6%"></i><i class="con" style="width:82%"></i><i class="lib" style="width:0%"></i></div>
+                            <div class="tn-ley"><span><i class="sis"></i>Sistema</span><span><i class="reg"></i>Reglas</span><span><i class="ski"></i>Skills</span><span><i class="con"></i>Conversación</span><span><i class="lib"></i>Libre</span></div>
+                        </div>
+                        <div class="card tn-det" id="tnDet">
+                            <div class="tn-ficha"><div class="me-sin"><b>Qué pasa</b><span>Tres horas de conversación llenan su memoria de trabajo. El agente resume lo viejo y olvida detalles que le dijiste al principio.</span></div><div class="me-por"><b>Remedio</b><span>Un chat nuevo por tarea. Lo que debe recordar siempre va en CLAUDE.md.</span></div></div><div class="tn-ficha" hidden><div class="me-sin"><b>Qué pasa</b><span>El agente decide qué skill usar solo por su descripción. Si es vaga, no la reconoce y trabaja sin ella.</span></div><div class="me-por"><b>Remedio</b><span>Que la descripción diga cuándo usarla, con las frases que tú escribirías.</span></div></div><div class="tn-ficha" hidden><div class="me-sin"><b>Qué pasa</b><span>CLAUDE.md dice una cosa, la skill otra y el prompt una tercera. El agente elige una… o mezcla las tres.</span></div><div class="me-por"><b>Remedio</b><span>Cada regla en un solo lugar. Si cambia, se cambia ahí.</span></div></div><div class="tn-ficha" hidden><div class="me-sin"><b>Qué pasa</b><span>Diez cambios en un prompt: hace ocho, olvida dos y no te das cuenta.</span></div><div class="me-por"><b>Remedio</b><span>Por partes, o primero el modo plan para revisar la lista.</span></div></div><div class="tn-ficha" hidden><div class="me-sin"><b>Qué pasa</b><span>Mil líneas que se cargan completas en cada tarea, aunque solo sirva un párrafo.</span></div><div class="me-por"><b>Remedio</b><span>SKILL.md corto; los detalles en archivos aparte que lee cuando los necesita.</span></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 14: [ENTREGABLE] TU REPORTE CERTIFICADO
+             =================================================================== -->
+        <section class="slide" data-slide="14" data-type="Entregable: Tu reporte certificado">
+            <header class="slide-header">
+                <div class="header-brand">
+                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
+                    <span class="header-brand-title">Entregable • Portafolio</span>
+                </div>
+                <div class="badge-group">
+                    <span class="badge gold">Entregable</span>
+                    <span class="slide-number">14 / 15</span>
+                </div>
+            </header>
+
+            <div class="slide-content">
+                <div>
+                    <h2>Tu reporte <span class="wine-gradient">certificado</span></h2>
+                    <p class="slide-subtitle">El mismo sistema, más ligero y con las cifras correctas, y una skill para certificar el siguiente.</p>
+                </div>
+
+                <div class="en-grid">
+                    <div class="en-cifras">
+                        <div class="card en-c"><small>Calificación</small><span class="en-a">7 / 10</span><b>9 / 10</b></div><div class="card en-c"><small>Peso del modelo</small><span class="en-a">9.1 MB</span><b>4.5 MB</b></div><div class="card en-c"><small>Medidas</small><span class="en-a">28</span><b>23</b></div><div class="card en-c"><small>Cliente número 1</small><span class="en-a">Puerta de Hierro</span><b>Bajío Unido</b></div>
+                    </div>
+                    <div class="en-fotos">
+                        <figure><img class="shot" src="top10-antes.png" alt="Top 10 de clientes antes" /><figcaption><b class="ko">Antes</b> · por nombre: dos clientes en una barra</figcaption></figure>
+                        <figure><img class="shot" src="top10-despues.png" alt="Top 10 de clientes después" /><figcaption><b class="ok">Después</b> · por ID: el número 1 real</figcaption></figure>
+                    </div>
+                </div>
+                <div class="en-pie">
+                        <ol class="step-list">
+                            <li><span class="step-n">1</span><div><strong>Guarda los dos reportes de salud</strong><span>El de antes y el de después: son tu entregable de hoy.</span></div></li>
+                            <li><span class="step-n">2</span><div><strong>Guarda tu skill certificar-reporte</strong><span>Sirve para cualquier reporte, no solo para la ferretería.</span></div></li>
+                        </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 15: [CIERRE] PREGUNTAS Y PRÓXIMA CLASE
+             =================================================================== -->
+        <section class="slide" data-slide="15" data-type="Cierre: Preguntas">
+            <header class="slide-header">
+                <div class="header-brand">
+                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
+                    <span class="header-brand-title">Cierre • Clase 09</span>
+                </div>
+                <div class="badge-group">
+                    <span class="badge purple">Cierre</span>
+                    <span class="slide-number">15 / 15</span>
+                </div>
+            </header>
+            <div class="slide-content">
+                <div class="closing-grid">
+                    <div class="closing-main">
+                        <svg class="closing-art" viewBox="0 0 300 150" fill="none" aria-hidden="true">
+                            <rect x="20" y="16" width="160" height="96" rx="26" fill="#881337" />
+                            <path d="M60 112 L48 140 L88 112 Z" fill="#881337" />
+                            <text x="100" y="86" text-anchor="middle" font-family="var(--font-sans)" font-size="62" font-weight="800" fill="#ffffff">?</text>
+                            <rect x="150" y="46" width="130" height="80" rx="24" fill="#ffffff" stroke="#D97757" stroke-width="4" />
+                            <path d="M244 126 L258 146 L222 126 Z" fill="#ffffff" stroke="#D97757" stroke-width="4" stroke-linejoin="round" />
+                            <line x1="223" y1="126" x2="243" y2="126" stroke="#ffffff" stroke-width="6" />
+                            <circle cx="190" cy="86" r="7" fill="#D97757" />
+                            <circle cx="215" cy="86" r="7" fill="#D97757" />
+                            <circle cx="240" cy="86" r="7" fill="#D97757" />
+                        </svg>
+                        <h1 class="closing-title"><span class="wine-gradient">¿Preguntas?</span></h1>
+                        <p class="slide-subtitle">Este es el espacio para tus dudas sobre la auditoría, las correcciones, el rendimiento de tu reporte o lo que viene en el curso.</p>
+                        <button class="liga-btn" type="button" data-liga="https://docs.google.com/forms/d/e/1FAIpQLSc_g59kR8A76GaMcJUZL2p8mbzAT8ReXh_i3o2etDS9BuXWJw/viewform?usp=publish-editor" aria-label="Copiar liga">?</button>
+                    </div>
+
+                    <div class="card linkedin-card">
+                        <div class="linkedin-head">
+                            <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#0A66C2" /><text x="20" y="29" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff">in</text></svg>
+                            <div>
+                                <strong>Conecta conmigo</strong>
+                                <span>en LinkedIn</span>
+                            </div>
+                        </div>
+                        <svg class="qr" viewBox="-2 -2 41 41" aria-label="Código QR del perfil de LinkedIn" role="img">
+                            <rect x="-2" y="-2" width="41" height="41" fill="#ffffff" />
+                            <path fill="#1e1115" d="M0 0h7v1h-7zM8 0h1v1h-1zM12 0h2v1h-2zM16 0h1v1h-1zM18 0h2v1h-2zM24 0h1v1h-1zM30 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h6v1h-6zM19 1h1v1h-1zM21 1h2v1h-2zM25 1h1v1h-1zM28 1h1v1h-1zM30 1h1v1h-1zM36 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h2v1h-2zM11 2h3v1h-3zM16 2h2v1h-2zM21 2h1v1h-1zM23 2h3v1h-3zM28 2h1v1h-1zM30 2h1v1h-1zM32 2h3v1h-3zM36 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM17 3h3v1h-3zM21 3h2v1h-2zM25 3h2v1h-2zM30 3h1v1h-1zM32 3h3v1h-3zM36 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h2v1h-2zM15 4h3v1h-3zM22 4h1v1h-1zM24 4h3v1h-3zM30 4h1v1h-1zM32 4h3v1h-3zM36 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h3v1h-3zM20 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h7v1h-7zM10 7h2v1h-2zM18 7h2v1h-2zM22 7h1v1h-1zM24 7h1v1h-1zM27 7h2v1h-2zM0 8h1v1h-1zM2 8h1v1h-1zM6 8h2v1h-2zM11 8h1v1h-1zM16 8h4v1h-4zM31 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM0 9h3v1h-3zM4 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM27 9h2v1h-2zM30 9h2v1h-2zM33 9h4v1h-4zM1 10h2v1h-2zM5 10h3v1h-3zM9 10h2v1h-2zM12 10h3v1h-3zM16 10h1v1h-1zM18 10h2v1h-2zM21 10h3v1h-3zM25 10h1v1h-1zM27 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM36 10h1v1h-1zM0 11h1v1h-1zM3 11h2v1h-2zM7 11h2v1h-2zM11 11h1v1h-1zM13 11h4v1h-4zM18 11h1v1h-1zM22 11h3v1h-3zM26 11h1v1h-1zM29 11h2v1h-2zM0 12h1v1h-1zM3 12h1v1h-1zM5 12h2v1h-2zM9 12h6v1h-6zM16 12h1v1h-1zM19 12h2v1h-2zM23 12h2v1h-2zM27 12h2v1h-2zM30 12h1v1h-1zM33 12h1v1h-1zM36 12h1v1h-1zM2 13h2v1h-2zM5 13h1v1h-1zM9 13h1v1h-1zM12 13h6v1h-6zM19 13h2v1h-2zM23 13h3v1h-3zM27 13h5v1h-5zM33 13h1v1h-1zM36 13h1v1h-1zM0 14h4v1h-4zM6 14h1v1h-1zM8 14h2v1h-2zM12 14h1v1h-1zM14 14h2v1h-2zM19 14h2v1h-2zM22 14h2v1h-2zM27 14h1v1h-1zM33 14h2v1h-2zM36 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM19 15h2v1h-2zM23 15h2v1h-2zM26 15h1v1h-1zM30 15h4v1h-4zM2 16h1v1h-1zM4 16h6v1h-6zM11 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM28 16h1v1h-1zM30 16h2v1h-2zM36 16h1v1h-1zM1 17h2v1h-2zM7 17h3v1h-3zM14 17h1v1h-1zM20 17h4v1h-4zM26 17h3v1h-3zM30 17h2v1h-2zM33 17h4v1h-4zM0 18h1v1h-1zM2 18h5v1h-5zM9 18h3v1h-3zM15 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM23 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM30 18h2v1h-2zM34 18h1v1h-1zM36 18h1v1h-1zM0 19h4v1h-4zM5 19h1v1h-1zM8 19h3v1h-3zM12 19h3v1h-3zM18 19h3v1h-3zM23 19h2v1h-2zM28 19h6v1h-6zM0 20h9v1h-9zM12 20h1v1h-1zM14 20h3v1h-3zM20 20h1v1h-1zM22 20h3v1h-3zM28 20h1v1h-1zM30 20h2v1h-2zM33 20h1v1h-1zM35 20h1v1h-1zM0 21h1v1h-1zM3 21h3v1h-3zM8 21h1v1h-1zM10 21h1v1h-1zM14 21h3v1h-3zM19 21h2v1h-2zM23 21h2v1h-2zM27 21h4v1h-4zM36 21h1v1h-1zM0 22h1v1h-1zM3 22h1v1h-1zM5 22h3v1h-3zM10 22h3v1h-3zM15 22h1v1h-1zM17 22h3v1h-3zM21 22h1v1h-1zM23 22h1v1h-1zM26 22h3v1h-3zM30 22h1v1h-1zM33 22h2v1h-2zM36 22h1v1h-1zM2 23h1v1h-1zM5 23h1v1h-1zM18 23h1v1h-1zM22 23h2v1h-2zM28 23h1v1h-1zM31 23h3v1h-3zM36 23h1v1h-1zM0 24h1v1h-1zM3 24h1v1h-1zM6 24h2v1h-2zM10 24h3v1h-3zM16 24h5v1h-5zM22 24h2v1h-2zM28 24h1v1h-1zM30 24h2v1h-2zM35 24h2v1h-2zM5 25h1v1h-1zM8 25h3v1h-3zM13 25h2v1h-2zM16 25h3v1h-3zM21 25h3v1h-3zM25 25h1v1h-1zM27 25h1v1h-1zM30 25h2v1h-2zM34 25h1v1h-1zM36 25h1v1h-1zM0 26h2v1h-2zM4 26h1v1h-1zM6 26h6v1h-6zM14 26h1v1h-1zM16 26h1v1h-1zM19 26h2v1h-2zM23 26h1v1h-1zM25 26h4v1h-4zM30 26h2v1h-2zM33 26h2v1h-2zM36 26h1v1h-1zM2 27h1v1h-1zM4 27h2v1h-2zM7 27h3v1h-3zM12 27h2v1h-2zM15 27h2v1h-2zM18 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM26 27h2v1h-2zM29 27h2v1h-2zM33 27h1v1h-1zM35 27h1v1h-1zM0 28h2v1h-2zM3 28h1v1h-1zM6 28h1v1h-1zM8 28h4v1h-4zM13 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM24 28h1v1h-1zM28 28h6v1h-6zM35 28h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM14 29h4v1h-4zM19 29h2v1h-2zM23 29h2v1h-2zM28 29h1v1h-1zM32 29h1v1h-1zM35 29h2v1h-2zM0 30h7v1h-7zM8 30h1v1h-1zM10 30h3v1h-3zM14 30h3v1h-3zM19 30h2v1h-2zM22 30h3v1h-3zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM36 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h4v1h-4zM15 31h1v1h-1zM17 31h1v1h-1zM19 31h1v1h-1zM22 31h3v1h-3zM26 31h3v1h-3zM32 31h1v1h-1zM35 31h1v1h-1zM0 32h1v1h-1zM2 32h3v1h-3zM6 32h1v1h-1zM9 32h4v1h-4zM15 32h1v1h-1zM17 32h1v1h-1zM19 32h1v1h-1zM24 32h1v1h-1zM27 32h6v1h-6zM35 32h2v1h-2zM0 33h1v1h-1zM2 33h3v1h-3zM6 33h1v1h-1zM9 33h3v1h-3zM14 33h1v1h-1zM17 33h1v1h-1zM19 33h1v1h-1zM23 33h1v1h-1zM25 33h1v1h-1zM28 33h1v1h-1zM32 33h2v1h-2zM0 34h1v1h-1zM2 34h3v1h-3zM6 34h1v1h-1zM8 34h1v1h-1zM12 34h1v1h-1zM15 34h1v1h-1zM17 34h1v1h-1zM19 34h2v1h-2zM23 34h1v1h-1zM29 34h1v1h-1zM31 34h2v1h-2zM34 34h1v1h-1zM36 34h1v1h-1zM0 35h1v1h-1zM6 35h1v1h-1zM10 35h1v1h-1zM13 35h2v1h-2zM18 35h2v1h-2zM27 35h3v1h-3zM32 35h2v1h-2zM0 36h7v1h-7zM8 36h2v1h-2zM12 36h1v1h-1zM14 36h2v1h-2zM19 36h1v1h-1zM23 36h2v1h-2zM26 36h1v1h-1zM28 36h1v1h-1zM30 36h2v1h-2zM36 36h1v1h-1z" />
+                        </svg>
+                        <span class="linkedin-url">linkedin.com/in/<br>francisco-ricardo-hernandez-astorga-7709b53b8</span>
+                    </div>
+                </div>
+
+                <div class="next-class">
+                    <span class="badge purple">Próxima clase</span>
+                    <span><strong>Clase 10</strong> · Proyecto final: un caso de negocio de principio a fin, con todo lo que aprendiste.</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================
+         BOTTOM NAVIGATION DOCK
+         =================================================================== -->
+    <nav class="nav-dock" id="navDock">
+        <button class="nav-btn" id="prevBtn" title="Diapositiva Anterior (Flecha Izquierda)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+
+        <span class="nav-counter" id="navCounter">01 / 15</span>
+
+        <button class="nav-btn" id="nextBtn" title="Siguiente Diapositiva (Flecha Derecha / Espacio)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+
+        <div class="nav-divider"></div>
+
+        <button class="nav-btn" id="overviewBtn" title="Ver Todas las Diapositivas (Tecla 'O')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </button>
+
+        <button class="nav-btn" id="fullscreenBtn" title="Pantalla Completa (Tecla 'F')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+    </nav>
+
+    <!-- ===================================================================
+         OVERVIEW MODAL ('O' KEY)
+         =================================================================== -->
+    <div class="overview-modal" id="overviewModal">
+        <div class="overview-header">
+            <div>
+                <h2 style="font-size:1.6rem; color:#fff;">Índice General de Diapositivas</h2>
+                <p style="color:#94a3b8; font-size:0.9rem;">Haz clic en cualquier tarjeta para navegar directamente.</p>
+            </div>
+            <button class="nav-btn" id="closeOverviewBtn" style="color:#fff; background:rgba(255,255,255,0.1);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+
+    <!-- ===================================================================
+         SCRIPTS & CONTROLES INTERACTIVOS
+         =================================================================== -->
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const progressBar = document.getElementById('progressBar');
+        const navCounter = document.getElementById('navCounter');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const deck = document.getElementById('deck');
+        const navDock = document.getElementById('navDock');
+        const fullscreenBtn = document.getElementById('fullscreenBtn');
+        const overviewBtn = document.getElementById('overviewBtn');
+        const overviewModal = document.getElementById('overviewModal');
+        const closeOverviewBtn = document.getElementById('closeOverviewBtn');
+        const overviewGrid = document.getElementById('overviewGrid');
+        const spotlight = document.getElementById('spotlight');
+
+        let currentSlideIndex = 0;
+        const totalSlides = slides.length;
+
+        // Actualizar Diapositiva
+        function updateSlide(newIndex) {
+            if (newIndex < 0) newIndex = 0;
+            if (newIndex >= totalSlides) newIndex = totalSlides - 1;
+
+            slides[currentSlideIndex].classList.remove('active');
+            currentSlideIndex = newIndex;
+            slides[currentSlideIndex].classList.add('active');
+
+            const progressPct = ((currentSlideIndex + 1) / totalSlides) * 100;
+            progressBar.style.width = `${progressPct}%`;
+
+            const currentFormatted = String(currentSlideIndex + 1).padStart(2, '0');
+            const totalFormatted = String(totalSlides).padStart(2, '0');
+            navCounter.textContent = `${currentFormatted} / ${totalFormatted}`;
+
+            prevBtn.style.opacity = currentSlideIndex === 0 ? '0.35' : '1';
+            nextBtn.style.opacity = currentSlideIndex === totalSlides - 1 ? '0.35' : '1';
+
+            // Guardar la diapositiva en la URL (#4) para que recargar no regrese a la portada
+            try {
+                history.replaceState(null, '', `#${currentSlideIndex + 1}`);
+            } catch (err) { /* algunos navegadores lo bloquean en file:// */ }
+        }
+
+        function nextSlide() {
+            if (currentSlideIndex < totalSlides - 1) {
+                updateSlide(currentSlideIndex + 1);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlideIndex > 0) {
+                updateSlide(currentSlideIndex - 1);
+            }
+        }
+
+        // Lienzo fijo 1280×720 escalado para llenar la ventana (ver .deck en el CSS).
+        // `zoom` mantiene el texto nítido; con transform: scale se vería borroso.
+        function fitStage() {
+            const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+            deck.style.zoom = scale;
+        }
+        window.addEventListener('resize', fitStage);
+        fitStage();
+
+        // Pantalla Completa
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            } else {
+                document.exitFullscreen().catch(() => {});
+            }
+        }
+        fullscreenBtn.addEventListener('click', toggleFullscreen);
+
+        // Overview Modal
+        function buildOverviewGrid() {
+            overviewGrid.innerHTML = '';
+            slides.forEach((slide, index) => {
+                const title = slide.querySelector('h1, h2')?.innerText || `Diapositiva ${index + 1}`;
+                const type = slide.getAttribute('data-type') || 'Contenido';
+                const card = document.createElement('div');
+                card.className = 'overview-card';
+                card.innerHTML = `
+                    <span class="num">${String(index + 1).padStart(2, '0')}</span>
+                    <span class="type">${type}</span>
+                    <span class="name">${title}</span>
+                `;
+                card.addEventListener('click', () => {
+                    updateSlide(index);
+                    overviewModal.classList.remove('open');
+                });
+                overviewGrid.appendChild(card);
+            });
+        }
+
+        overviewBtn.addEventListener('click', () => {
+            buildOverviewGrid();
+            overviewModal.classList.add('open');
+        });
+
+        closeOverviewBtn.addEventListener('click', () => overviewModal.classList.remove('open'));
+        overviewModal.addEventListener('click', (e) => {
+            if (e.target === overviewModal) overviewModal.classList.remove('open');
+        });
+
+        // Controles de Teclado
+        window.addEventListener('keydown', (e) => {
+            if (overviewModal.classList.contains('open')) {
+                if (e.key === 'Escape' || e.key === 'o' || e.key === 'O') {
+                    overviewModal.classList.remove('open');
+                }
+                return;
+            }
+
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                e.preventDefault();
+                prevSlide();
+            } else if (e.key === 'f' || e.key === 'F') {
+                toggleFullscreen();
+            } else if (e.key === 'o' || e.key === 'O') {
+                buildOverviewGrid();
+                overviewModal.classList.add('open');
+            } else if (e.key === 'Home') {
+                updateSlide(0);
+            } else if (e.key === 'End') {
+                updateSlide(totalSlides - 1);
+            }
+        });
+
+        prevBtn.addEventListener('click', prevSlide);
+        nextBtn.addEventListener('click', nextSlide);
+
+        // Barra de navegación: solo aparece con el ratón cerca del borde inferior
+        window.addEventListener('mousemove', (e) => {
+            const nearBottom = e.clientY > window.innerHeight - 110;
+            document.body.classList.toggle('dock-visible', nearBottom || navDock.matches(':hover'));
+        });
+        document.addEventListener('mouseleave', () => document.body.classList.remove('dock-visible'));
+
+        // Spotlight Cursor
+        window.addEventListener('mousemove', (e) => {
+            if (spotlight) {
+                spotlight.style.opacity = '1';
+                spotlight.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+            }
+        });
+        document.addEventListener('mouseleave', () => {
+            if (spotlight) spotlight.style.opacity = '0';
+        });
+
+        // ===================================================================
+        // TALLERES: COPIAR PROMPTS
+        // ===================================================================
+        document.querySelectorAll('.copy-prompt-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const texto = btn.closest('.prompt-copy').querySelector('.prompt-copy-text').textContent.trim();
+                const avisar = (ok) => {
+                    btn.textContent = ok ? 'Copiado ✓' : 'Selecciona y Ctrl+C';
+                    btn.classList.toggle('copiado', ok);
+                    setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('copiado'); }, 2000);
+                };
+                // Respaldo para file:// o navegadores sin permiso de portapapeles
+                const respaldo = () => {
+                    const area = document.createElement('textarea');
+                    area.value = texto;
+                    document.body.appendChild(area);
+                    area.select();
+                    let ok = false;
+                    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+                    area.remove();
+                    avisar(ok);
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(texto).then(() => avisar(true), respaldo);
+                } else {
+                    respaldo();
+                }
+                btn.blur();
+            });
+        });
+
+        // ===================================================================
+        // REVELAR RESPUESTAS (talleres)
+        // ===================================================================
+        document.querySelectorAll('.reveal-btn[data-target]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.getElementById(btn.dataset.target).classList.add('revealed');
+                btn.blur();
+            });
+        });
+
+
+
+        // ===================================================================
+        // CLASE 09 · DEMOSTRACIONES
+        // ===================================================================
+        (function () {
+            // Fichas que se cambian con un botón: peso del modelo y botiquín
+            const fichas = (btn, cont) => document.querySelectorAll(btn).forEach((b) => b.addEventListener('click', () => {
+                document.querySelectorAll(btn).forEach((x) => x.classList.toggle('activo', x === b));
+                document.querySelectorAll(cont + ' > div').forEach((f, i) => { f.hidden = String(i) !== b.dataset.i; });
+                b.blur();
+            }));
+            fichas('.pe-col', '#peDet');
+            fichas('.bq-it', '#bqDet');
+
+            fichas('.mt-capa', '#mtDet');
+
+            // ¿Por qué la IA se vuelve tonta?: cada causa llena la barra a su manera
+            const TN = [[8,4,6,82],[8,4,0,18],[8,14,22,18],[8,4,6,56],[8,4,58,14]];
+            document.querySelectorAll('.tn-it').forEach((b) => b.addEventListener('click', () => {
+                document.querySelectorAll('.tn-it').forEach((x) => x.classList.toggle('activo', x === b));
+                document.querySelectorAll('#tnDet > div').forEach((f, i) => { f.hidden = String(i) !== b.dataset.i; });
+                const v = TN[b.dataset.i], seg = document.querySelectorAll('#tnBarra i');
+                v.forEach((w, i) => { seg[i].style.width = w + '%'; });
+                seg[4].style.width = (100 - v.reduce((a, c) => a + c, 0)) + '%';
+                b.blur();
+            }));
+
+            // Qué revisa el auditor
+            const REV = [{"t":"Particiones con datos","d":"Las 8 tablas cargaron bien. Una partición vacía deja visuales en blanco sin avisar."},{"t":"Relaciones","d":"Las 7 son de muchos a uno, en una sola dirección. Una relación en dos direcciones puede dar totales ambiguos."},{"t":"Columnas pesadas sin uso","d":"ID_Venta pesa 4.4 MB de 9.1 MB y ningún visual la usa."},{"t":"Rutas de los datos","d":"Las 6 tablas leen los CSV desde una ruta fija de tu computadora. En otra no se actualizarían."},{"t":"Divisiones seguras","d":"Todas dividen con DIVIDE: ninguna falla si el divisor es cero."},{"t":"Medidas sin uso","d":"Ventas PY, Ventas YTD, Ventas MTD y las dos tarjetas HTML viejas."},{"t":"Lógica repetida","d":"«Ticket promedio» vuelve a contar los folios en vez de usar [Tickets]. Si cambias una, la otra no se entera."},{"t":"Formatos","d":"Ventas usa dos decimales y las medidas «al corte», uno. Son detalles, pero se notan."},{"t":"Errores al abrir","d":"La validación del reporte da 0 errores en las 5 páginas."},{"t":"Campos rotos","d":"Todos los campos que usan los visuales existen en el modelo."},{"t":"Sumas automáticas","d":"La tabla de detalle suma Cantidad por su cuenta, sin la medida [Unidades]."},{"t":"Reglas de negocio","d":"El top 10 agrupa clientes por nombre. «Instalaciones Puerta de Hierro» sale primera con $387 mil, pero son dos clientes: por ID queda novena."}];
+            document.querySelectorAll('.au-it').forEach((b) => b.addEventListener('click', () => {
+                document.querySelectorAll('.au-it').forEach((x) => x.classList.toggle('activo', x === b));
+                const r = REV[b.dataset.i];
+                document.getElementById('auDetT').textContent = r.t;
+                document.getElementById('auDetX').textContent = r.d;
+                b.blur();
+            }));
+
+            // Juego: ¿la IA o tú?
+            const TA = [{"n":"Armar la cuadrícula y los visuales de una página nueva","q":"Encabezado, filtros, navegador y seis gráficas.","w":0,"p":"Es trabajo repetitivo con reglas claras: la IA lo hace en minutos."},{"n":"Decidir si «Tienda en línea» cuenta como vendedor","q":"Es la que más vende, pero no es una persona.","w":1,"p":"Es una regla de negocio: la IA la encuentra, pero la decide quien conoce la empresa."},{"n":"Cambiar 20 divisiones a DIVIDE","q":"Para que ninguna medida falle si el divisor es cero.","w":0,"p":"Es un cambio mecánico, igual en todas: perfecto para la IA."},{"n":"Definir qué es un «cliente activo»","q":"¿El que compró este mes, este trimestre o este año?","w":1,"p":"Cambia todas las cifras de clientes. Lo define el negocio, no la fórmula."},{"n":"Buscar qué medidas no usa ningún visual","q":"En un modelo con 28 medidas y cinco páginas.","w":0,"p":"Leer cientos de archivos y cruzarlos es justo lo que la IA hace mejor."},{"n":"Borrar una medida que nadie usa… salvo el director en diciembre","q":"Ningún visual la usa, pero alguien la pide una vez al año.","w":1,"p":"La auditoría dice «sin uso»; solo tú sabes que alguien la necesita."},{"n":"Medir cuánto tarda en cargar cada visual","q":"Las tres páginas, visual por visual.","w":0,"p":"La IA mide y te da la tabla; tú decides si un visual lento vale la pena."},{"n":"Elegir la meta oficial cuando Finanzas y Ventas dan dos distintas","q":"Las dos tablas de metas existen en el modelo.","w":1,"p":"Es una decisión política, no técnica. La IA no puede elegir por ti."},{"n":"Ocultar las columnas técnicas que ve el usuario","q":"IDs, claves y columnas auxiliares.","w":0,"p":"Regla clara, aplicada a muchas columnas a la vez: la IA."},{"n":"Comparar tus ventas con las del sistema contable","q":"Antes de entregar el reporte al director.","w":1,"p":"La IA no ve el sistema contable: la última palabra sobre la cifra es tuya."}];
+            let iaN = 0, iaPts = 0;
+            const iaBtns = document.querySelectorAll('.ia-btn');
+            const iaMostrar = () => {
+                const t = TA[iaN], caja = document.querySelector('.ia-tarea');
+                document.getElementById('iaCuenta').textContent = (iaN + 1) + ' de ' + TA.length;
+                document.getElementById('iaNom').textContent = t.n;
+                document.getElementById('iaQue').textContent = t.q;
+                document.getElementById('iaRes').hidden = true;
+                document.getElementById('iaSig').hidden = true;
+                iaBtns.forEach((b) => { b.disabled = false; b.classList.remove('elegido'); });
+                caja.classList.remove('entra'); void caja.offsetWidth; caja.classList.add('entra');
+            };
+            iaBtns.forEach((b) => b.addEventListener('click', () => {
+                const t = TA[iaN], bien = Number(b.dataset.q) === t.w;
+                if (bien) iaPts++;
+                iaBtns.forEach((x) => { x.disabled = true; x.classList.toggle('elegido', x === b); });
+                const res = document.getElementById('iaRes');
+                res.className = 'ia-res ' + (bien ? 'si' : 'no'); res.hidden = false;
+                document.getElementById('iaVer').textContent = (bien ? '✓ Correcto: ' : '✗ No: ') + (t.w === 0 ? 'la IA.' : 'tú.');
+                document.getElementById('iaPor').textContent = t.p;
+                document.querySelectorAll('#iaPuntos i')[iaN].className = bien ? 'si' : 'no';
+                const sig = document.getElementById('iaSig');
+                sig.textContent = iaN === TA.length - 1 ? 'Ver resultado →' : 'Siguiente →';
+                sig.hidden = false; b.blur();
+            }));
+            document.getElementById('iaSig').addEventListener('click', (e) => {
+                iaN++;
+                if (iaN < TA.length) iaMostrar();
+                else {
+                    const cal = Math.max(1, Math.round(iaPts / TA.length * 10));
+                    const el = document.getElementById('iaCal');
+                    el.textContent = cal; el.className = 'at-cal ' + (cal >= 8 ? 'alto' : cal >= 5 ? 'medio' : 'bajo');
+                    document.getElementById('iaFrase').textContent = cal >= 9 ? 'Sabes repartir el trabajo.' : cal >= 7 ? 'Bien: casi siempre sabes cuándo decidir tú.' : 'Cuidado: o la IA decide por ti, o haces tú lo repetitivo.';
+                    document.getElementById('iaDet').textContent = iaPts + ' de ' + TA.length + ' aciertos. La IA hace casi todo el trabajo; tú, las decisiones.';
+                    document.getElementById('iaRonda').hidden = true;
+                    document.getElementById('iaFinal').hidden = false;
+                }
+                e.currentTarget.blur();
+            });
+            document.getElementById('iaOtra').addEventListener('click', (e) => {
+                iaN = 0; iaPts = 0;
+                document.querySelectorAll('#iaPuntos i').forEach((i) => { i.className = ''; });
+                document.getElementById('iaRonda').hidden = false;
+                document.getElementById('iaFinal').hidden = true;
+                iaMostrar(); e.currentTarget.blur();
+            });
+            iaMostrar();
+
+            // Certificación: cada revisión se marca; con todas aparece el sello
+            const ceIts = document.querySelectorAll('.ce-it');
+            ceIts.forEach((b) => b.addEventListener('click', () => {
+                b.classList.toggle('hecho');
+                const n = document.querySelectorAll('.ce-it.hecho').length, todo = n === ceIts.length;
+                document.getElementById('ceN').textContent = n;
+                document.getElementById('ceSello').classList.toggle('listo', todo);
+                document.getElementById('ceT').textContent = todo ? '✓ Certificado' : n ? 'En revisión' : 'Sin certificar';
+                document.getElementById('ceX').textContent = todo ? 'Listo para entregar al director.' : 'Faltan ' + (ceIts.length - n) + ' revisiones.';
+                b.blur();
+            }));
+
+            // Botón «?» del cierre: copia la liga guardada en data-liga
+            document.querySelectorAll('.liga-btn').forEach((b) => b.addEventListener('click', () => {
+                const liga = b.dataset.liga;
+                const listo = () => { b.textContent = '✓'; b.classList.add('copiado'); setTimeout(() => { b.textContent = '?'; b.classList.remove('copiado'); }, 1500); };
+                const respaldo = () => { const a = document.createElement('textarea'); a.value = liga; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} a.remove(); listo(); };
+                if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(liga).then(listo, respaldo); else respaldo();
+                b.blur();
+            }));
+        })();
+
+        // Inicializar en la diapositiva de la URL (#4) o en la portada
+        function slideFromHash() {
+            const n = parseInt(location.hash.slice(1), 10);
+            return Number.isInteger(n) ? n - 1 : 0;
+        }
+        window.addEventListener('hashchange', () => updateSlide(slideFromHash()));
+        updateSlide(slideFromHash());
+    </script>
+</body>
+
+</html>
