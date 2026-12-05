@@ -3611,7 +3611,8 @@
                 new MutationObserver(() => {
                     const ahora = ultima.classList.contains('active');
                     if (ahora && !estaba) celebrar();
-                    if (!ahora) ultima.classList.remove('cl-fiesta');
+                    // Solo si la tiene: quitarla cambia el atributo y volvería a disparar este observador
+                    if (!ahora && ultima.classList.contains('cl-fiesta')) ultima.classList.remove('cl-fiesta');
                     estaba = ahora;
                 }).observe(ultima, { attributes: true, attributeFilter: ['class'] });
                 // Clic en «¡Gracias!» para repetirla
