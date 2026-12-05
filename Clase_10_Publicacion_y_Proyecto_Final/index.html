@@ -2659,16 +2659,6 @@
         .pb-ojo { padding: 10px 14px; border-radius: 10px; background: #fff7f2; border: 1.5px dashed #f3c4a8; font-size: 0.92rem; line-height: 1.4; color: #3f3f46; }
         .pb-ojo b { color: #9a3412; }
 
-        /* Juego · ¿Cómo lo comparto? */
-        .cp-btn { padding: 10px 16px; }
-        .cp-btn b { font-size: 1.12rem; }
-        .cp-btn .ia-ic { width: 38px; height: 38px; font-size: 1.1rem; }
-        .cp-btn.ia .ia-ic { background: #fff7f2; } .cp-btn.tu .ia-ic { background: #FCE8E8; color: #C0262D; }
-        .cp-reglas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-        .cp-reglas div { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 12px; background: #ffffff; border: 1px solid var(--card-border); }
-        .cp-reglas strong { font-size: 0.98rem; color: #27272a; }
-        .cp-reglas span { font-size: 0.86rem; line-height: 1.35; color: var(--text-sub); }
-
         /* Reloj checador */
         .rl-grid { display: grid; grid-template-columns: 1fr 440px; gap: 18px; align-items: start; }
         .rl-lado { display: flex; flex-direction: column; gap: 12px; }
@@ -2753,7 +2743,7 @@
     <main class="deck" id="deck">
 
         <!-- ===================================================================
-             DECK CONTAINER (14 DIAPOSITIVAS • PUBLICACIÓN Y PROYECTO FINAL)
+             DECK CONTAINER (13 DIAPOSITIVAS • PUBLICACIÓN Y PROYECTO FINAL)
              =================================================================== -->
 
         <!-- ===================================================================
@@ -2815,7 +2805,7 @@
                 </div>
                 <div class="badge-group">
                     <span class="badge ">Agenda</span>
-                    <span class="slide-number">02 / 14</span>
+                    <span class="slide-number">02 / 13</span>
                 </div>
             </header>
 
@@ -2853,7 +2843,7 @@
                 </div>
                 <div class="badge-group">
                     <span class="badge purple">En vivo</span>
-                    <span class="slide-number">03 / 14</span>
+                    <span class="slide-number">03 / 13</span>
                 </div>
             </header>
 
@@ -2903,7 +2893,7 @@
                 </div>
                 <div class="badge-group">
                     <span class="badge purple">Teoría</span>
-                    <span class="slide-number">04 / 14</span>
+                    <span class="slide-number">04 / 13</span>
                 </div>
             </header>
 
@@ -2944,7 +2934,7 @@
                 </div>
                 <div class="badge-group">
                     <span class="badge purple">En vivo</span>
-                    <span class="slide-number">05 / 14</span>
+                    <span class="slide-number">05 / 13</span>
                 </div>
             </header>
 
@@ -2992,7 +2982,7 @@
                 </div>
                 <div class="badge-group">
                     <span class="badge purple">Teoría</span>
-                    <span class="slide-number">06 / 14</span>
+                    <span class="slide-number">06 / 13</span>
                 </div>
             </header>
 
@@ -3042,7 +3032,7 @@
                 </div>
                 <div class="badge-group">
                     <span class="badge purple">En vivo</span>
-                    <span class="slide-number">07 / 14</span>
+                    <span class="slide-number">07 / 13</span>
                 </div>
             </header>
 
@@ -3076,56 +3066,10 @@
         </section>
 
         <!-- ===================================================================
-             SLIDE 08: [JUEGO] ¿CÓMO LO COMPARTO?
-             El chat vota la mejor forma de compartir en cada caso; el profesor pulsa la más votada.
-             =================================================================== -->
-        <section class="slide" data-slide="8" data-type="Juego: ¿Cómo lo comparto?">
-            <header class="slide-header">
-                <div class="header-brand">
-                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
-                    <span class="header-brand-title">Juego • Compartir</span>
-                </div>
-                <div class="badge-group">
-                    <span class="badge gold">Juego</span>
-                    <span class="slide-number">08 / 14</span>
-                </div>
-            </header>
-
-            <div class="slide-content">
-                <div>
-                    <h2>¿Cómo lo <span class="wine-gradient">comparto</span>?</h2>
-                    <p class="slide-subtitle">Seis casos reales. Vota en el chat la mejor forma de compartir cada uno… o si mejor así no.</p>
-                </div>
-
-                <div class="ia-juego">
-                    <div class="ia-ronda" id="cpRonda">
-                        <div class="ia-tarea" id="cpTarea">
-                            <span class="at-cuenta" id="cpCuenta">1 de 6</span>
-                            <strong id="cpNom"></strong>
-                            <span id="cpQue"></span>
-                            <div class="ia-res" id="cpRes" hidden><b id="cpVer"></b><span id="cpPor"></span></div>
-                        </div>
-                        <div class="ia-lado">
-                            <button type="button" class="ia-btn cp-btn ia" data-q="0"><span class="ia-ic">👤</span><b>Compartir</b><small>Con personas concretas</small></button><button type="button" class="ia-btn cp-btn ia" data-q="1"><span class="ia-ic">📦</span><b>App</b><small>Para muchos, ordenado</small></button><button type="button" class="ia-btn cp-btn ia" data-q="2"><span class="ia-ic">🌐</span><b>Publicar en la web</b><small>Público en internet</small></button><button type="button" class="ia-btn cp-btn tu" data-q="3"><span class="ia-ic">⚠</span><b>Así no</b><small>Hay un riesgo</small></button>
-                            <button type="button" class="ia-sig" id="cpSig" hidden>Siguiente →</button>
-                            <div class="at-puntos" id="cpPuntos"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                        </div>
-                    </div>
-                    <div class="ia-final" id="cpFinal" hidden>
-                        <div class="at-nota"><span class="at-cal" id="cpCal">0</span><div><strong id="cpFrase"></strong><span id="cpDet"></span></div><button type="button" class="at-otra" id="cpOtra">Jugar otra vez</button></div>
-                        <div class="cp-reglas">
-                            <div><strong>👤 Compartir</strong><span>Pocas personas, rápido. Todos con Pro o en una capacidad F64.</span></div><div><strong>📦 App</strong><span>Muchas personas, contenido ordenado y de solo lectura.</span></div><div><strong>🌐 Publicar en la web</strong><span>Solo datos que ya son públicos. Lo ve todo internet.</span></div><div><strong>⚠ Ocultar no es proteger</strong><span>Quien recibe el reporte puede leer todo el modelo.</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===================================================================
-             SLIDE 09: [DEMO] EN VIVO: UN CASO NUEVO
+             SLIDE 08: [DEMO] EN VIVO: UN CASO NUEVO
              El profesor carga el dataset del reloj checador y le pide a su agente el modelo y las medidas.
              =================================================================== -->
-        <section class="slide" data-slide="9" data-type="Demo: El reloj checador">
+        <section class="slide" data-slide="8" data-type="Demo: El reloj checador">
             <header class="slide-header">
                 <div class="header-brand">
                     <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
@@ -3133,7 +3077,7 @@
                 </div>
                 <div class="badge-group">
                     <span class="badge purple">En vivo</span>
-                    <span class="slide-number">09 / 14</span>
+                    <span class="slide-number">08 / 13</span>
                 </div>
             </header>
 
@@ -3165,10 +3109,10 @@
         </section>
 
         <!-- ===================================================================
-             SLIDE 10: [TEORÍA] TU PROPUESTA DE VALOR
+             SLIDE 09: [TEORÍA] TU PROPUESTA DE VALOR
              Lo que tardó la IA en las pruebas reales del curso.
              =================================================================== -->
-        <section class="slide" data-slide="10" data-type="Teoría: Tu propuesta de valor">
+        <section class="slide" data-slide="9" data-type="Teoría: Tu propuesta de valor">
             <header class="slide-header">
                 <div class="header-brand">
                     <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
@@ -3176,7 +3120,7 @@
                 </div>
                 <div class="badge-group">
                     <span class="badge purple">Teoría</span>
-                    <span class="slide-number">10 / 14</span>
+                    <span class="slide-number">09 / 13</span>
                 </div>
             </header>
 
@@ -3204,10 +3148,10 @@
         </section>
 
         <!-- ===================================================================
-             SLIDE 11: [EXTRA] VERCEL: TU PÁGINA EN LA WEB
+             SLIDE 10: [EXTRA] VERCEL: TU PÁGINA EN LA WEB
              El profesor conecta el MCP de Vercel en vivo. Datos de vercel.com/docs.
              =================================================================== -->
-        <section class="slide" data-slide="11" data-type="Extra: Vercel">
+        <section class="slide" data-slide="10" data-type="Extra: Vercel">
             <header class="slide-header">
                 <div class="header-brand">
                     <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
@@ -3215,7 +3159,7 @@
                 </div>
                 <div class="badge-group">
                     <span class="badge purple">En vivo</span>
-                    <span class="slide-number">11 / 14</span>
+                    <span class="slide-number">10 / 13</span>
                 </div>
             </header>
 
@@ -3250,10 +3194,10 @@
         </section>
 
         <!-- ===================================================================
-             SLIDE 12: [EXTRA] EN VIVO: TU DASHBOARD COMO PÁGINA WEB
+             SLIDE 11: [EXTRA] EN VIVO: TU DASHBOARD COMO PÁGINA WEB
              El profesor convierte su dashboard en una página web y la despliega en vivo. Probado: 8 min 14 s, cifras idénticas al modelo.
              =================================================================== -->
-        <section class="slide" data-slide="12" data-type="Extra: Tu dashboard en la web">
+        <section class="slide" data-slide="11" data-type="Extra: Tu dashboard en la web">
             <header class="slide-header">
                 <div class="header-brand">
                     <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
@@ -3261,7 +3205,7 @@
                 </div>
                 <div class="badge-group">
                     <span class="badge purple">En vivo</span>
-                    <span class="slide-number">12 / 14</span>
+                    <span class="slide-number">11 / 13</span>
                 </div>
             </header>
 
@@ -3295,9 +3239,9 @@
         </section>
 
         <!-- ===================================================================
-             SLIDE 13: [ENTREGABLE] TU RECORRIDO
+             SLIDE 12: [ENTREGABLE] TU RECORRIDO
              =================================================================== -->
-        <section class="slide" data-slide="13" data-type="Entregable: Tu recorrido">
+        <section class="slide" data-slide="12" data-type="Entregable: Tu recorrido">
             <header class="slide-header">
                 <div class="header-brand">
                     <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
@@ -3305,7 +3249,7 @@
                 </div>
                 <div class="badge-group">
                     <span class="badge gold">Entregable</span>
-                    <span class="slide-number">13 / 14</span>
+                    <span class="slide-number">12 / 13</span>
                 </div>
             </header>
 
@@ -3329,9 +3273,9 @@
         </section>
 
         <!-- ===================================================================
-             SLIDE 14: [CIERRE] GRACIAS
+             SLIDE 13: [CIERRE] GRACIAS
              =================================================================== -->
-        <section class="slide" data-slide="14" data-type="Cierre: Preguntas">
+        <section class="slide" data-slide="13" data-type="Cierre: Preguntas">
             <header class="slide-header">
                 <div class="header-brand">
                     <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
@@ -3339,7 +3283,7 @@
                 </div>
                 <div class="badge-group">
                     <span class="badge purple">Cierre</span>
-                    <span class="slide-number">14 / 14</span>
+                    <span class="slide-number">13 / 13</span>
                 </div>
             </header>
             <div class="slide-content">
@@ -3394,7 +3338,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
 
-        <span class="nav-counter" id="navCounter">01 / 14</span>
+        <span class="nav-counter" id="navCounter">01 / 13</span>
 
         <button class="nav-btn" id="nextBtn" title="Siguiente Diapositiva (Flecha Derecha / Espacio)">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
@@ -3639,57 +3583,6 @@
             }));
             fichas('.ar-it', '#arDet');
             fichas('.cm-it', '#cmDet');
-
-            // Juego: ¿cómo lo comparto?
-            const CA = [{"n":"Tu jefa quiere ver el reporte hoy","q":"Las dos tienen licencia Pro.","w":0,"p":"Una persona, un reporte: compartir es lo más rápido."},{"n":"Los 40 gerentes de sucursal, cada mes","q":"Tres páginas que deben ver igual y en orden.","w":1,"p":"Una app empaqueta el contenido y lo distribuye de solo lectura a muchos."},{"n":"Un tablero con datos públicos del INEGI para tu blog","q":"Cualquiera debe poder verlo, sin iniciar sesión.","w":2,"p":"Solo con datos que ya son públicos: cualquiera en internet lo ve."},{"n":"Las ventas de tu empresa en su página web","q":"Para que los clientes vean «qué tan grandes somos».","w":3,"p":"Publicar en la web lo abre a todo internet, e incluso se pueden sacar datos que el reporte no muestra."},{"n":"Un gerente con licencia gratuita","q":"Tu empresa tiene una capacidad Fabric F64.","w":1,"p":"En una capacidad F64 o mayor, los usuarios gratuitos sí pueden ver la app."},{"n":"El reporte de RR. HH. para toda la empresa, con la columna de sueldos oculta","q":"Ocultaste la columna para que nadie la vea.","w":3,"p":"Ocultar no protege: quien recibe el reporte puede leer todo el modelo. Se necesita seguridad por filas o por objetos."}];
-            const OP = ["Compartir","App","Publicar en la web","Así no"];
-            let cpN = 0, cpPts = 0;
-            const cpBtns = document.querySelectorAll('.cp-btn');
-            const cpMostrar = () => {
-                const c = CA[cpN], caja = document.getElementById('cpTarea');
-                document.getElementById('cpCuenta').textContent = (cpN + 1) + ' de ' + CA.length;
-                document.getElementById('cpNom').textContent = c.n;
-                document.getElementById('cpQue').textContent = c.q;
-                document.getElementById('cpRes').hidden = true;
-                document.getElementById('cpSig').hidden = true;
-                cpBtns.forEach((b) => { b.disabled = false; b.classList.remove('elegido'); });
-                caja.classList.remove('entra'); void caja.offsetWidth; caja.classList.add('entra');
-            };
-            cpBtns.forEach((b) => b.addEventListener('click', () => {
-                const c = CA[cpN], bien = Number(b.dataset.q) === c.w;
-                if (bien) cpPts++;
-                cpBtns.forEach((x) => { x.disabled = true; x.classList.toggle('elegido', x === b); });
-                const res = document.getElementById('cpRes');
-                res.className = 'ia-res ' + (bien ? 'si' : 'no'); res.hidden = false;
-                document.getElementById('cpVer').textContent = (bien ? '✓ Correcto: ' : '✗ No. Era: ') + OP[c.w] + '.';
-                document.getElementById('cpPor').textContent = c.p;
-                document.querySelectorAll('#cpPuntos i')[cpN].className = bien ? 'si' : 'no';
-                const sig = document.getElementById('cpSig');
-                sig.textContent = cpN === CA.length - 1 ? 'Ver resultado →' : 'Siguiente →';
-                sig.hidden = false; b.blur();
-            }));
-            document.getElementById('cpSig').addEventListener('click', (e) => {
-                cpN++;
-                if (cpN < CA.length) cpMostrar();
-                else {
-                    const cal = Math.max(1, Math.round(cpPts / CA.length * 10));
-                    const el = document.getElementById('cpCal');
-                    el.textContent = cal; el.className = 'at-cal ' + (cal >= 8 ? 'alto' : cal >= 5 ? 'medio' : 'bajo');
-                    document.getElementById('cpFrase').textContent = cal >= 9 ? 'Tus datos están en buenas manos.' : cal >= 6 ? 'Bien, pero repasa cuándo no publicar.' : 'Cuidado: alguien podría ver lo que no debe.';
-                    document.getElementById('cpDet').textContent = cpPts + ' de ' + CA.length + ' aciertos.';
-                    document.getElementById('cpRonda').hidden = true;
-                    document.getElementById('cpFinal').hidden = false;
-                }
-                e.currentTarget.blur();
-            });
-            document.getElementById('cpOtra').addEventListener('click', (e) => {
-                cpN = 0; cpPts = 0;
-                document.querySelectorAll('#cpPuntos i').forEach((i) => { i.className = ''; });
-                document.getElementById('cpRonda').hidden = false;
-                document.getElementById('cpFinal').hidden = true;
-                cpMostrar(); e.currentTarget.blur();
-            });
-            cpMostrar();
 
             // Botón «?» del cierre: copia la liga del formulario
             document.querySelectorAll('.liga-btn').forEach((b) => b.addEventListener('click', () => {
