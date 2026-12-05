@@ -1,0 +1,3714 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clase 10: Publicación y proyecto final | Datdata</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            /* === MODO CLARO (POR DEFECTO - ALABASTRO & VINO DATDATA) === */
+            --bg-deep: #fbf9f6;
+            --bg-surface: #f4efe9;
+            --slide-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(253, 249, 246, 0.95) 45%, rgba(248, 240, 235, 0.92) 100%);
+            --card-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(254, 251, 249, 0.95) 50%, rgba(250, 242, 236, 0.92) 100%);
+            --card-bg-hover: linear-gradient(135deg, #ffffff 0%, rgba(255, 250, 246, 0.98) 50%, rgba(252, 240, 233, 0.95) 100%);
+            --card-border: rgba(136, 19, 55, 0.14);
+            --card-border-hover: rgba(136, 19, 55, 0.45);
+            --card-shadow: 0 4px 20px rgba(136, 19, 55, 0.05);
+            --card-shadow-hover: 0 14px 32px rgba(136, 19, 55, 0.10);
+
+            --deck-shadow: 0 30px 70px -15px rgba(76, 5, 25, 0.09), 0 0 50px -10px rgba(136, 19, 55, 0.05);
+
+            --wine-base: #881337;
+            --wine-dark: #4c0519;
+            --wine-bright: #be123c;
+            --wine-light: #9f1239;
+            --wine-soft: rgba(136, 19, 55, 0.08);
+            --wine-glow: rgba(136, 19, 55, 0.14);
+            --wine-glow-strong: rgba(136, 19, 55, 0.26);
+
+            --accent-gold: #b45309;
+            --accent-gold-bg: rgba(217, 119, 6, 0.1);
+            --accent-gold-border: rgba(217, 119, 6, 0.3);
+
+            --accent-emerald: #047857;
+            --accent-emerald-bg: rgba(5, 150, 105, 0.1);
+            --accent-emerald-border: rgba(5, 150, 105, 0.3);
+
+            --accent-purple: #6d28d9;
+            --accent-purple-bg: rgba(109, 40, 217, 0.1);
+            --accent-purple-border: rgba(109, 40, 217, 0.3);
+
+            --accent-cyan: #0369a1;
+            --accent-cyan-bg: rgba(2, 132, 199, 0.1);
+            --accent-cyan-border: rgba(2, 132, 199, 0.3);
+
+            --accent-danger: #dc2626;
+            --accent-danger-bg: rgba(220, 38, 38, 0.1);
+            --accent-danger-border: rgba(220, 38, 38, 0.3);
+
+            --text-main: #0f172a;
+            --text-heading: #1e1115;
+            --text-sub: #334155;
+            --text-muted: #52525b;
+            --text-dim: #71717a;
+            --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+
+            /* Hover & Spotlight */
+            --spotlight-size: 750px;
+            --spotlight-core-opacity: 0.11;
+            --spotlight-color: #881337;
+
+            --nav-bg: rgba(255, 255, 255, 0.95);
+            --nav-border: rgba(136, 19, 55, 0.2);
+            --nav-shadow: 0 10px 30px rgba(136, 19, 55, 0.12);
+            --code-box-bg: #18090e;
+            --code-box-border: rgba(136, 19, 55, 0.4);
+            --tag-card-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(254, 251, 249, 0.95) 50%, rgba(250, 242, 236, 0.92) 100%);
+            --tag-card-border: rgba(136, 19, 55, 0.15);
+            --tag-card-shadow: 0 4px 14px rgba(136, 19, 55, 0.06);
+            --toggle-bg: linear-gradient(135deg, #f7f1ea 0%, #f1e9e0 100%);
+
+            /* Color de Claude: el coral para dibujos, el tono oscuro para texto legible */
+            --claude-coral: #D97757;
+            --claude-ink: #9a3f1c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-image:
+                radial-gradient(circle at 6% 8%, rgba(136, 19, 55, 0.08) 0%, transparent 42%),
+                radial-gradient(circle at 94% 92%, rgba(180, 83, 9, 0.06) 0%, transparent 46%),
+                linear-gradient(135deg, #fdf8f9 0%, #fbf9f6 45%, #f5ece4 100%);
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        /* Cursor Spotlight */
+        .cursor-spotlight {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--spotlight-size);
+            height: var(--spotlight-size);
+            border-radius: 50%;
+            background: radial-gradient(circle,
+                    rgba(136, 19, 55, var(--spotlight-core-opacity)) 0%,
+                    rgba(190, 18, 60, calc(var(--spotlight-core-opacity) * 0.5)) 40%,
+                    transparent 72%);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 50;
+            transition: opacity 0.3s ease;
+            filter: blur(28px);
+            opacity: 0;
+        }
+
+        /* Top Progress Bar */
+        .progress-bar-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 5px;
+            background: var(--wine-soft);
+            z-index: 1000;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--wine-dark), var(--wine-base), var(--wine-bright));
+            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 0 12px var(--wine-glow);
+        }
+
+        /* LIENZO FIJO 1280×720 (16:9). Todo se diseña en estos píxeles lógicos
+           y el script lo escala con `zoom` para llenar la ventana: a 1920×1080
+           el factor es 1.5, así que 16px lógicos se ven como 24px en pantalla.
+           Lo que ves es exactamente lo que ve la audiencia al compartir pantalla. */
+        .deck {
+            position: relative;
+            width: 1280px;
+            height: 720px;
+            flex-shrink: 0;
+            z-index: 10;
+        }
+
+        /* SLIDE CONTRACT */
+        .slide {
+            position: absolute;
+            inset: 10px;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.97) translateY(14px);
+            transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 0.45s;
+            padding: 22px 40px 26px;
+            border-radius: 24px;
+            background: var(--slide-bg);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1px solid var(--card-border);
+            box-shadow: var(--deck-shadow);
+            overflow: hidden;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--wine-base), transparent);
+            opacity: 0.8;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) translateY(0);
+            z-index: 10;
+        }
+
+        /* Staggered Animations */
+
+        .slide.active .slide-header,
+        .slide.active h1,
+        .slide.active h2,
+        .slide.active .slide-subtitle,
+        .slide.active .card {
+            animation: slideElemFadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .slide.active .card:nth-child(1) { animation-delay: 0.05s; }
+        .slide.active .card:nth-child(2) { animation-delay: 0.10s; }
+        .slide.active .card:nth-child(3) { animation-delay: 0.15s; }
+        .slide.active .card:nth-child(4) { animation-delay: 0.20s; }
+
+        @keyframes slideElemFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Slide Header */
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-brand img {
+            height: 24px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .header-brand-title {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        .badge-group {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 11px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            background: var(--wine-soft);
+            color: var(--wine-base);
+            border: 1px solid rgba(136, 19, 55, 0.2);
+            box-shadow: 0 2px 6px rgba(136, 19, 55, 0.04);
+            transition: all 0.25s ease;
+        }
+
+        .badge.gold {
+            background: var(--accent-gold-bg);
+            color: var(--accent-gold);
+            border-color: var(--accent-gold-border);
+        }
+
+        .badge.emerald {
+            background: var(--accent-emerald-bg);
+            color: var(--accent-emerald);
+            border-color: var(--accent-emerald-border);
+        }
+
+        .badge.purple {
+            background: var(--accent-purple-bg);
+            color: var(--accent-purple);
+            border-color: var(--accent-purple-border);
+        }
+
+        .badge.cyan {
+            background: var(--accent-cyan-bg);
+            color: var(--accent-cyan);
+            border-color: var(--accent-cyan-border);
+        }
+
+        /* Slide Content Area */
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 0;
+            gap: 1rem;
+        }
+
+        /* Typography — tamaños en píxeles lógicos del lienzo (×1.5 en pantalla 1080p).
+           Mínimo legible al compartir pantalla: 0.84rem (≈20px reales). */
+        h1 {
+            font-size: 3.25rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.035em;
+            color: var(--text-heading);
+        }
+
+        h2 {
+            font-size: 2.625rem;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            color: var(--text-heading);
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-heading);
+        }
+
+        .wine-gradient {
+            background: linear-gradient(135deg, var(--text-heading) 20%, var(--wine-base) 70%, var(--wine-bright) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .slide-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-sub);
+            max-width: 1040px;
+            line-height: 1.45;
+            margin-top: 0.4rem;
+            font-weight: 450;
+        }
+
+        /* Layout Grids */
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 1.5rem 1.6rem;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--card-border-hover);
+            box-shadow: var(--card-shadow-hover);
+            background: var(--card-bg-hover);
+        }
+
+        /* Tag Cards */
+        .tag-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .tag-card {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border: 1px solid var(--tag-card-border);
+            background: var(--tag-card-bg);
+            box-shadow: var(--tag-card-shadow);
+            color: var(--text-main);
+        }
+
+        .tag-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .flow-dash {
+            stroke-dasharray: 6 6;
+            animation: flowAnimation 1.4s linear infinite;
+        }
+
+        @keyframes flowAnimation {
+            from { stroke-dashoffset: 24; }
+            to { stroke-dashoffset: 0; }
+        }
+
+/* Interactive Simulator & Stepper */
+
+        /* Número de diapositiva (en la cabecera, junto al tipo Teoría / Práctica) */
+        .slide-number {
+            font-family: var(--font-mono);
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--wine-base);
+            background: var(--wine-soft);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        /* Navigation Dock — oculto por defecto para que no tape contenido en la
+           transmisión; aparece al acercar el ratón al borde inferior. */
+        .nav-dock {
+            position: fixed;
+            bottom: 16px;
+            background: var(--nav-bg);
+            border: 1px solid var(--nav-border);
+            box-shadow: var(--nav-shadow);
+            border-radius: 999px;
+            padding: 6px 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            z-index: 100;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            opacity: 0;
+            transform: translateY(14px);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        body.dock-visible .nav-dock {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--wine-soft);
+            color: var(--wine-base);
+            transform: scale(1.1);
+        }
+
+        .nav-counter {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-sub);
+            letter-spacing: 0.05em;
+        }
+
+        .nav-divider {
+            width: 1px;
+            height: 18px;
+            background: var(--card-border);
+        }
+
+        /* Overview Modal ('O' Key) */
+        .overview-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 1, 4, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            padding: 40px clamp(20px, 4vw, 60px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .overview-modal.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .overview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            color: #ffffff;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            overflow-y: auto;
+            padding-bottom: 30px;
+        }
+
+        .overview-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            color: #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .overview-card:hover {
+            background: rgba(244, 63, 94, 0.18);
+            border-color: #f43f5e;
+            transform: translateY(-3px);
+        }
+
+        .overview-card .num {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: #fb7185;
+            font-weight: 700;
+        }
+
+        .overview-card .name {
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .overview-card .type {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #94a3b8;
+        }
+
+        /* ===================================================================
+           ILUSTRACIONES — estilo común
+           Escenas planas con los colores de la marca, trazos gruesos y pocas
+           palabras. Los viewBox de los SVG miden lo mismo que su caja en el
+           lienzo, así que font-size dentro del SVG = píxeles lógicos (mín. 14).
+           =================================================================== */
+
+        .rule-callout {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 18px;
+            border-left: 4px solid var(--accent-gold);
+            background: var(--accent-gold-bg);
+            border-radius: 0 12px 12px 0;
+            font-size: 1.05rem;
+            line-height: 1.4;
+            color: var(--text-sub);
+        }
+
+        .rule-callout strong {
+            color: var(--accent-gold);
+        }
+
+        /* Código en línea dentro de hallazgos y respuestas del chat */
+
+        /* Portada */
+        .cover-grid {
+            display: grid;
+            grid-template-columns: 1fr 470px;
+            gap: 36px;
+            align-items: center;
+        }
+
+        .cover-art {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .cover-art svg {
+            width: 470px;
+            height: 412px;
+            display: block;
+        }
+
+        .cover-art figcaption {
+            font-size: 1.05rem;
+            color: var(--text-sub);
+            text-align: center;
+        }
+
+        .cover-art figcaption strong {
+            color: var(--wine-base);
+        }
+
+        /* Antes / ahora */
+
+        /* ¿Qué es un MCP? */
+
+        .mcp-pieces {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .mcp-piece {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .mcp-piece strong {
+            display: block;
+            font-size: 1.1rem;
+            color: var(--text-heading);
+        }
+
+        .mcp-piece span:not(.mcp-piece-icon) {
+            display: block;
+            font-size: 0.95rem;
+            line-height: 1.35;
+            color: var(--text-muted);
+        }
+
+        .mcp-piece-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .mcp-piece-icon.cyan { background: var(--accent-cyan-bg); color: var(--accent-cyan); }
+        .mcp-piece-icon.wine { background: var(--wine-soft); color: var(--wine-base); }
+        .mcp-piece-icon.emerald { background: var(--accent-emerald-bg); color: var(--accent-emerald); }
+
+/* Modos de trabajo */
+
+        /* Simulador del handshake */
+
+        /* Consultas en lenguaje natural */
+
+        /* Auditoría */
+
+        .pin {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .pin.gold { background: var(--accent-gold); }
+        .pin.purple { background: var(--accent-purple); }
+
+        /* Solución de problemas */
+
+/* Instalación con una frase */
+
+        .prompt-copy {
+            background: var(--wine-soft);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 10px 16px 14px;
+        }
+
+        .prompt-copy-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.84rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+        }
+
+        .copy-prompt-btn {
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0;
+            text-transform: none;
+            padding: 5px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--wine-base);
+            background: #ffffff;
+            color: var(--wine-base);
+            cursor: pointer;
+        }
+
+        .copy-prompt-btn:hover { background: var(--wine-base); color: #ffffff; }
+        .copy-prompt-btn.copiado { background: var(--accent-emerald-bg); border-color: var(--accent-emerald); color: var(--accent-emerald); }
+
+        .prompt-copy-text {
+            font-family: var(--font-mono);
+            font-size: 1.05rem;
+            font-weight: 600;
+            line-height: 1.45;
+            color: var(--text-heading);
+            overflow-wrap: anywhere;
+        }
+
+        /* Verificación en la caja de herramientas */
+
+        .pin.cyan { background: var(--accent-cyan); }
+
+        /* Cierre */
+        .closing-grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .closing-main {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .closing-art {
+            width: 260px;
+            height: 130px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .closing-title {
+            font-size: 5rem;
+            line-height: 1.05;
+        }
+
+        .linkedin-card {
+            align-items: center;
+            gap: 14px;
+            padding: 22px 24px;
+        }
+
+        .linkedin-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            align-self: stretch;
+        }
+
+        .linkedin-head strong {
+            display: block;
+            font-size: 1.3rem;
+            color: var(--text-heading);
+        }
+
+        .linkedin-head span {
+            display: block;
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+
+        .qr {
+            width: 250px;
+            height: 250px;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .linkedin-url {
+            font-size: 0.86rem;
+            line-height: 1.4;
+            color: var(--text-sub);
+            text-align: center;
+        }
+
+        .next-class {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 18px;
+            border-left: 4px solid var(--accent-purple);
+            background: var(--accent-purple-bg);
+            border-radius: 0 12px 12px 0;
+            font-size: 1.05rem;
+            color: var(--text-sub);
+        }
+
+        /* ===================== CLASE 02 ===================== */
+
+        /* Agenda */
+        .agenda {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 12px;
+        }
+
+        .agenda li {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 14px 14px 16px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-top: 4px solid var(--accent-gold);
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .agenda strong {
+            font-size: 1.05rem;
+            line-height: 1.25;
+            color: var(--text-heading);
+            flex: 1;
+        }
+
+        .agenda-num {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--accent-gold);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .how-title {
+            margin-bottom: 10px;
+            color: var(--text-sub);
+        }
+
+        .how-grid { grid-template-columns: repeat(4, 1fr); }
+        .mcp-piece-icon.gold { background: var(--accent-gold-bg); color: var(--accent-gold); }
+
+        /* Talleres */
+        .taller-grid {
+            display: grid;
+            grid-template-columns: 1fr 470px;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .taller-main,
+        .taller-side {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .prompt-copy-text { font-size: 1rem; line-height: 1.5; }
+
+        .stuck {
+            padding: 10px 14px;
+            border-left: 4px solid var(--accent-gold);
+            background: var(--accent-gold-bg);
+            border-radius: 0 12px 12px 0;
+            font-size: 0.98rem;
+            line-height: 1.45;
+            color: var(--text-sub);
+        }
+
+        .stuck strong { color: var(--accent-gold); }
+
+        .check-card {
+            padding: 14px 18px 16px;
+            background: var(--accent-emerald-bg);
+            border: 1px solid var(--accent-emerald-border);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .check-title {
+            font-family: var(--font-mono);
+            font-size: 0.86rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--accent-emerald);
+        }
+
+        .check-note {
+            font-size: 1rem;
+            line-height: 1.45;
+            color: var(--text-sub);
+        }
+
+        code {
+            font-family: var(--font-mono);
+            font-size: 0.92em;
+            font-weight: 600;
+            color: var(--wine-base);
+        }
+
+        .value-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1rem;
+        }
+
+        .value-table td {
+            padding: 5px 4px;
+            border-bottom: 1px solid var(--accent-emerald-border);
+            color: var(--text-sub);
+            font-weight: 600;
+        }
+
+        .value-table td:nth-child(even) {
+            text-align: right;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            color: var(--text-heading);
+            padding-right: 14px;
+        }
+
+        .value-table tr:last-child td { border-bottom: none; }
+        .value-table.big { font-size: 1.12rem; }
+        .value-table.big td { padding: 8px 4px; }
+
+        /* Taller 0: pasos */
+        .steps-card { padding: 18px 22px; gap: 12px; }
+
+        .step-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .step-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .step-list strong,
+        .anatomy-item strong {
+            display: block;
+            font-size: 1.08rem;
+            color: var(--text-heading);
+        }
+
+        .step-list span:not(.step-n),
+        .anatomy-item span:not(.pin) {
+            display: block;
+            font-size: 0.98rem;
+            line-height: 1.4;
+            color: var(--text-muted);
+        }
+
+        .step-n {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--wine-base);
+            color: #ffffff;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Taller 0: tarjeta que gira entre CSV y Claude */
+
+        /* La entrada anima el contenedor: en las caras pisaría el giro */
+
+        /* El título deja sitio al selector */
+
+        /* Destello suave del icono al activar Claude */
+
+        @keyframes destello {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.3) rotate(20deg); }
+        }
+
+        /* La cara CSV es más corta: reparte sus pasos en la altura de la tarjeta */
+
+        /* Pines numerados: también admiten texto corto como «1→*» */
+        .pin { min-width: 32px; width: auto; padding: 0 7px; border-radius: 16px; }
+        .pin.wine { background: var(--wine-base); }
+        .pin.emerald { background: var(--accent-emerald); }
+
+        /* Esquema estrella */
+
+        /* Taller 2: hallazgos y correcciones */
+
+        /* Taller 3: calendario */
+
+        /* Anatomía de una medida */
+
+        .anatomy-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .anatomy-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        /* Inteligencia de tiempo */
+
+        /* Taller 6: tabla de control y revelado */
+
+        .reveal-btn {
+            align-self: flex-start;
+            font-size: 1rem;
+            font-weight: 700;
+            padding: 8px 22px;
+            border-radius: 10px;
+            border: none;
+            background: var(--wine-base);
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        .reveal-btn:hover { background: var(--wine-bright); }
+
+        /* Prompt, MCP y skill */
+
+        .role-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 4px;
+        }
+
+        .role-icon.cyan { background: var(--accent-cyan-bg); color: var(--accent-cyan); }
+        .role-icon.wine { background: var(--wine-soft); color: var(--wine-base); }
+        .role-icon.emerald { background: var(--accent-emerald-bg); color: var(--accent-emerald); }
+
+        /* Cómo pedirle DAX a la IA */
+
+        /* Qué es una skill */
+
+        [hidden] { display: none !important; }
+
+        /* Juego: ¿Prompt, MCP o skill? */
+
+        /* ===================== CLASE 03 ===================== */
+
+        /* Agenda de seis talleres */
+        .agenda.seis { grid-template-columns: repeat(6, 1fr); }
+
+        .agenda-gain {
+            font-size: 0.92rem;
+            line-height: 1.35;
+            color: var(--text-muted);
+        }
+
+        .how-grid.tres { grid-template-columns: repeat(3, 1fr); }
+        .mcp-piece-icon.gold { background: var(--accent-gold-bg); color: var(--accent-gold); }
+
+        /* Maquetas de Power BI: tarjeta KPI en HTML (paleta por defecto de la skill) */
+        .kpi-mock {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 14px 18px;
+            background: #ffffff;
+            border: 1.5px solid #e0d6f5;
+            border-radius: 14px;
+            box-shadow: 0 2px 10px rgba(102, 51, 153, 0.08);
+        }
+
+        .k-lbl {
+            font-size: 0.86rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #9B59B6;
+        }
+
+        .k-val {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.1;
+            color: #3D0080;
+        }
+
+        .k-badge {
+            align-self: flex-start;
+            padding: 3px 11px;
+            border-radius: 20px;
+            font-size: 0.92rem;
+            font-weight: 800;
+        }
+
+        .k-badge.up { background: #e6f9f0; color: #1a7a4a; }
+        .k-badge.down { background: #fce8ec; color: #c0142d; }
+
+        .kpi-pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .kpi-pair .k-val { font-size: 1.6rem; }
+
+        /* Tarjeta nativa de Power BI */
+        .native-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            padding: 18px 10px;
+            background: #ffffff;
+            border: 1px solid #e1dfdd;
+            border-radius: 4px;
+            font-family: 'Segoe UI', var(--font-sans);
+        }
+
+        .n-val { font-size: 1.85rem; font-weight: 600; color: #252423; }
+        .n-lbl { font-size: 0.95rem; color: #605e5c; }
+
+        /* Nativo vs. personalizado */
+        .vs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .vs-col { gap: 12px; padding: 18px 22px 20px; }
+
+        .vs-tag {
+            font-family: var(--font-mono);
+            font-size: 0.86rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+        }
+
+        .vs-tag.custom { color: var(--wine-base); }
+
+        .vs-mock {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 14px;
+            align-items: center;
+            padding: 12px;
+            background: #faf9fc;
+            border: 1px solid #ece7f3;
+            border-radius: 14px;
+        }
+
+        .vs-mock svg { width: 100%; height: 130px; display: block; }
+        .vs-mock .k-val { font-size: 1.6rem; }
+
+        .vs-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .vs-list li {
+            display: flex;
+            gap: 10px;
+            font-size: 1.05rem;
+            line-height: 1.35;
+            color: var(--text-sub);
+        }
+
+        .vs-ok, .vs-no { font-weight: 800; width: 16px; flex-shrink: 0; }
+        .vs-ok { color: var(--accent-emerald); }
+        .vs-no { color: var(--accent-danger); }
+
+        /* Dos caminos para entregar un visual */
+        .route-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .route-card { gap: 12px; padding: 18px 22px 20px; }
+        .route-card h3 { font-size: 1.5rem; }
+
+        .route-tag {
+            font-family: var(--font-mono);
+            font-size: 0.86rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+        }
+
+        .route-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .route-step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 9px 14px;
+            background: #ffffff;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            font-size: 1.05rem;
+            color: var(--text-sub);
+        }
+
+        .route-who {
+            min-width: 82px;
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .route-who.ia { background: var(--wine-soft); color: var(--wine-base); }
+        .route-who.mcp { background: var(--accent-cyan-bg); color: var(--accent-cyan); }
+        .route-who.pbi { background: var(--accent-purple-bg); color: var(--accent-purple); }
+        .route-who.tu { background: var(--accent-gold-bg); color: var(--accent-gold); }
+
+        .route-foot {
+            padding: 9px 14px;
+            border-radius: 0 12px 12px 0;
+            font-size: 1rem;
+            color: var(--text-sub);
+        }
+
+        .route-foot.good { background: var(--accent-emerald-bg); border-left: 4px solid var(--accent-emerald); }
+        .route-foot.good strong { color: var(--accent-emerald); }
+        .route-foot.warn { background: var(--accent-gold-bg); border-left: 4px solid var(--accent-gold); }
+        .route-foot.warn strong { color: var(--accent-gold); }
+
+        .skill-chip {
+            align-self: flex-start;
+            padding: 5px 12px;
+            border-radius: 8px;
+            background: var(--wine-soft);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--wine-base);
+        }
+
+        /* Juego de dos opciones */
+
+        /* Talleres */
+        .tip {
+            padding: 9px 14px;
+            border-left: 4px solid var(--accent-purple);
+            background: var(--accent-purple-bg);
+            border-radius: 0 12px 12px 0;
+            font-size: 0.98rem;
+            line-height: 1.45;
+            color: var(--text-sub);
+        }
+
+        .tip strong { color: var(--accent-purple); }
+        .check-note strong { color: var(--text-heading); }
+
+        .t3-chart { width: 100%; height: 180px; display: block; }
+
+        .nw { white-space: nowrap; }
+        .filtro-table td { font-size: 0.98rem; }
+        .filtro-table td:first-child { width: 128px; color: var(--text-heading); font-weight: 800; line-height: 1.3; }
+        .filtro-table td:nth-child(even) { font-family: var(--font-sans); font-weight: 700; padding-right: 4px; white-space: nowrap; }
+
+        .notar-table td:first-child { color: var(--text-heading); font-weight: 800; width: 90px; }
+        .notar-table td:nth-child(even) { text-align: left; font-family: var(--font-sans); font-weight: 600; color: var(--text-sub); }
+
+        /* Capas de Deneb */
+        .anat-grid {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .anat-chart { padding: 10px 14px; }
+        .anat-chart svg { width: 100%; height: 300px; display: block; }
+
+        /* Tú eres sus ojos */
+        .eyes-strip svg { width: 100%; height: 156px; display: block; }
+
+        /* Antes de entregar */
+        .limits-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .limit-card {
+            flex-direction: row;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 18px 22px;
+        }
+
+        .limit-card .role-icon { margin-bottom: 0; flex-shrink: 0; }
+        .role-icon.cyan { background: var(--accent-cyan-bg); color: var(--accent-cyan); }
+        .role-icon.gold { background: var(--accent-gold-bg); color: var(--accent-gold); }
+        .limit-card h3 { font-size: 1.2rem; margin-bottom: 4px; }
+
+        .limit-card p {
+            font-size: 1.02rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+        }
+
+        /* ===== Juego: la prueba de los 5 segundos ===== */
+        .j5-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        @keyframes j5Salta {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.18) rotate(-3deg); }
+            100% { transform: scale(1); }
+        }
+
+        .j5-stage {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 200px;
+            gap: 20px;
+            height: 448px;
+            padding: 20px 22px;
+            background: #ffffff;
+            border: 2px solid var(--card-border);
+            border-radius: 24px;
+            box-shadow: var(--card-shadow-hover);
+            overflow: hidden;
+        }
+
+        .j5-stage::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 85% 20%, rgba(136, 19, 55, 0.07), transparent 45%);
+            pointer-events: none;
+        }
+
+        .j5-stage.urgente { animation: j5Late 0.5s ease-in-out infinite alternate; }
+
+        @keyframes j5Late {
+            from { box-shadow: var(--card-shadow-hover); border-color: var(--card-border); }
+            to { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0.12), var(--card-shadow-hover); border-color: rgba(220, 38, 38, 0.5); }
+        }
+
+        .j5-main {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-width: 0;
+        }
+
+        .j5-side {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            border-left: 2px dashed #f1e7ea;
+            padding-left: 18px;
+        }
+
+        /* Anillo de cuenta regresiva */
+        .j5-ring { position: relative; width: 160px; height: 160px; }
+        .j5-ring svg { width: 160px; height: 160px; transform: rotate(-90deg); }
+        .j5-ring-bg { fill: none; stroke: #f4ecef; stroke-width: 12; }
+
+        .j5-ring-fg {
+            fill: none;
+            stroke: var(--wine-base);
+            stroke-width: 12;
+            stroke-linecap: round;
+            stroke-dasharray: 414.69;
+            stroke-dashoffset: 0;
+        }
+
+        .j5-ring.urgente .j5-ring-fg { stroke: var(--accent-danger); }
+
+        .j5-num {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--text-heading);
+        }
+
+        .j5-ring.urgente .j5-num { color: var(--accent-danger); }
+        .j5-ring.bien .j5-ring-fg { stroke: var(--accent-emerald); }
+        .j5-ring.bien .j5-num { color: var(--accent-emerald); }
+        .j5-ring.mal .j5-ring-fg { stroke: var(--accent-danger); }
+        .j5-ring.mal .j5-num { color: var(--accent-danger); }
+        .j5-ring.bien, .j5-ring.mal { animation: j5Salta 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .j5-num.tic { animation: j5Tic 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+        @keyframes j5Tic {
+            0% { transform: scale(1.5); opacity: 0.4; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .j5-tag {
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            background: var(--wine-soft);
+            color: var(--wine-base);
+            text-align: center;
+        }
+
+        .j5-tag.nativo { background: rgba(17, 141, 255, 0.1); color: #0b6bcb; }
+        .j5-tag.personalizado { background: rgba(106, 13, 173, 0.1); color: #6A0DAD; }
+
+        .j5-dots { display: flex; gap: 8px; }
+        .j5-ronda { font-family: var(--font-mono); font-size: 0.86rem; font-weight: 700; color: var(--text-dim); }
+        .j5-tag { white-space: nowrap; }
+
+        .j5-dots i {
+            width: 12px;
+            height: 12px;
+            border-radius: 6px;
+            background: #eadfe3;
+            transition: width 0.35s ease, background 0.35s ease;
+        }
+
+        .j5-dots i.actual { width: 30px; background: var(--wine-base); }
+        .j5-dots i.hecho.nativo { background: #118DFF; }
+        .j5-dots i.hecho.personalizado { background: #6A0DAD; }
+
+        /* Intro */
+        .j5-intro { display: flex; flex-direction: column; gap: 22px; animation: j5Sube 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        .j5-intro h3 { font-size: 2.3rem; line-height: 1.15; letter-spacing: -0.02em; }
+
+        .j5-pasos { display: flex; gap: 14px; }
+
+        .j5-paso {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            border-radius: 14px;
+            background: var(--wine-soft);
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-sub);
+            animation: j5Sube 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .j5-paso:nth-child(2) { animation-delay: 0.1s; }
+        .j5-paso:nth-child(3) { animation-delay: 0.2s; }
+
+        .j5-paso b {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--wine-base);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .j5-btn {
+            align-self: flex-start;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--wine-dark), var(--wine-base) 55%, var(--wine-bright));
+            color: #ffffff;
+            font-size: 1.3rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 10px 26px var(--wine-glow-strong);
+            transition: transform 0.2s ease;
+        }
+
+        .j5-btn:hover { transform: translateY(-3px) scale(1.03); }
+        .j5-btn.pulso { animation: j5Pulso 1.6s ease-in-out infinite; }
+        .j5-btn kbd { font-family: var(--font-mono); font-size: 0.85rem; padding: 2px 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.2); }
+
+        @keyframes j5Pulso {
+            0%, 100% { box-shadow: 0 10px 26px var(--wine-glow-strong), 0 0 0 0 rgba(190, 18, 60, 0.35); }
+            50% { box-shadow: 0 10px 26px var(--wine-glow-strong), 0 0 0 14px rgba(190, 18, 60, 0); }
+        }
+
+        @keyframes j5Sube {
+            from { opacity: 0; transform: translateY(26px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Visuales (caja fija 760 × 330) */
+        .j5-vis {
+            width: 760px;
+            height: 330px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+        }
+
+        .j5-vis > svg { width: 760px; height: 330px; display: block; }
+        .j5-ver { align-self: center; border-radius: 16px; overflow: hidden; border: 1px solid #ece7f3; box-shadow: 0 18px 40px rgba(76, 5, 25, 0.12); animation: j5Entra 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+        @keyframes j5Entra {
+            from { opacity: 0; transform: scale(0.82) rotate(-1.5deg); filter: blur(10px); }
+            to { opacity: 1; transform: scale(1) rotate(0); filter: blur(0); }
+        }
+
+        .j5-native-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 40px 70px;
+            border: 1px solid #e1dfdd;
+            border-radius: 4px;
+            font-family: 'Segoe UI', var(--font-sans);
+        }
+
+        .j5-nv { font-size: 4.4rem; font-weight: 600; color: #252423; line-height: 1.1; }
+        .j5-nl { font-size: 1.3rem; color: #605e5c; }
+
+        .j5-kpi {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 30px 46px;
+            background: #ffffff;
+            border: 2px solid #e0d6f5;
+            border-radius: 22px;
+            box-shadow: 0 10px 30px rgba(102, 51, 153, 0.14);
+        }
+
+        .j5-kpi .k-lbl { font-size: 1.1rem; }
+        .j5-kpi .k-val { font-size: 4.4rem; }
+        .j5-kpi .k-badge { font-size: 1.25rem; padding: 6px 16px; }
+
+        .j5-table {
+            width: 560px;
+            border-collapse: collapse;
+            font-family: 'Segoe UI', var(--font-sans);
+            font-size: 1rem;
+            color: #252423;
+        }
+
+        .j5-table th, .j5-table td { padding: 4px 10px; text-align: right; }
+        .j5-table th:first-child, .j5-table td:first-child { text-align: left; }
+        .j5-table th { font-weight: 700; border-bottom: 2px solid #c8c6c4; }
+        .j5-table tbody td { border-bottom: 1px solid #edebe9; }
+        .j5-table tfoot td { font-weight: 700; border-top: 2px solid #c8c6c4; }
+
+        /* Cortina */
+        .j5-curtain {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(110deg, var(--wine-dark), var(--wine-base) 50%, var(--wine-bright));
+            transform: translateX(-102%);
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .j5-curtain span {
+            font-size: 4.2rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+        }
+
+        .j5-curtain.corre { animation: j5Cortina 1s cubic-bezier(0.77, 0, 0.18, 1) both; }
+
+        @keyframes j5Cortina {
+            0% { transform: translateX(-102%); }
+            40%, 60% { transform: translateX(0); }
+            100% { transform: translateX(102%); }
+        }
+
+        /* Pregunta y respuesta */
+        .j5-q {
+            font-size: 2.1rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: var(--text-heading);
+            animation: j5Sube 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .j5-opts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 22px;
+        }
+
+        .j5-opt {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 76px;
+            padding: 12px 18px;
+            border-radius: 18px;
+            border: 2px solid var(--card-border);
+            background: #ffffff;
+            box-shadow: var(--card-shadow);
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-heading);
+            text-align: left;
+            cursor: pointer;
+            animation: j5Sube 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+            transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.3s ease;
+        }
+
+        .j5-opt:nth-child(1) { animation-delay: 0.12s; }
+        .j5-opt:nth-child(2) { animation-delay: 0.22s; }
+        .j5-opt:nth-child(3) { animation-delay: 0.32s; }
+        .j5-opt:hover:not(:disabled) { transform: translateY(-4px); border-color: var(--wine-base); background: var(--wine-soft); }
+        .j5-opt:disabled { cursor: default; }
+
+        .j5-opt kbd {
+            flex-shrink: 0;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--wine-soft);
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            color: var(--wine-base);
+        }
+
+        .j5-opt.ok { background: var(--accent-emerald-bg); border-color: var(--accent-emerald); box-shadow: 0 0 0 5px var(--accent-emerald-border); animation: j5Brilla 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .j5-opt.ok kbd { background: var(--accent-emerald); color: #ffffff; }
+        .j5-opt.mal { background: var(--accent-danger-bg); border-color: var(--accent-danger); animation: j5Tiembla 0.5s ease; }
+        .j5-opt.apagada { opacity: 0.35; }
+
+        @keyframes j5Brilla {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.07); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes j5Tiembla {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-10px); }
+            40% { transform: translateX(9px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(4px); }
+        }
+
+        .j5-confeti {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 10px;
+            height: 14px;
+            border-radius: 3px;
+            pointer-events: none;
+            animation: j5Confeti 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes j5Confeti {
+            from { transform: translate(-50%, -50%) rotate(0); opacity: 1; }
+            to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)); opacity: 0; }
+        }
+
+        .j5-resp-q { font-size: 1.35rem; animation: none; }
+        .j5-resp .j5-opts { margin-top: 12px; }
+        .j5-resp .j5-opt { min-height: 60px; font-size: 1.1rem; animation: none; }
+
+        .j5-explica {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 20px;
+            align-items: center;
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 18px;
+            background: var(--accent-gold-bg);
+            border-left: 5px solid var(--accent-gold);
+            animation: j5Sube 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+        }
+
+        .j5-thumb {
+            width: 380px;
+            height: 165px;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid #ece7f3;
+            background: #ffffff;
+        }
+
+        .j5-thumb .j5-vis { transform: scale(0.5); transform-origin: top left; }
+
+        .j5-explica-txt { display: flex; flex-direction: column; gap: 12px; }
+        .j5-explica p { font-size: 1.08rem; line-height: 1.45; color: var(--text-sub); }
+        .j5-explica p strong { color: var(--accent-gold); }
+        .j5-explica .j5-btn { font-size: 1.05rem; padding: 10px 22px; }
+
+        /* Final: cada nativo junto a su versión personalizada */
+        .j5-stage.final { grid-template-columns: 1fr; }
+        .j5-stage.final .j5-side { display: none; }
+
+        .j5-comp { display: flex; flex-direction: column; gap: 12px; height: 100%; }
+
+        .j5-comp-head {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            animation: j5Sube 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .j5-comp-head h3 { font-size: 1.75rem; letter-spacing: -0.02em; }
+        .j5-comp-hint { flex: 1; font-size: 1rem; font-weight: 600; color: var(--text-dim); }
+        .j5-comp-head .j5-btn { font-size: 1rem; padding: 9px 20px; }
+
+        .j5-pares {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .j5-par {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 8px 12px;
+            border-radius: 18px;
+            cursor: pointer;
+            transition: transform 0.25s ease, background 0.25s ease;
+            animation: j5Sube 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation-delay: calc(var(--d) * 0.12s + 0.1s);
+        }
+
+        .j5-par:hover { transform: translateY(-5px); background: var(--wine-soft); }
+        .j5-par:hover .j5-mini.personalizado { box-shadow: 0 0 0 4px rgba(106, 13, 173, 0.25), 0 14px 30px rgba(106, 13, 173, 0.18); }
+
+        .j5-par-q {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--text-heading);
+            text-align: center;
+        }
+
+        .j5-mini {
+            position: relative;
+            width: 320px;
+            height: 139px;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #ffffff;
+            border: 1px solid #e7e2ee;
+            box-shadow: 0 4px 14px rgba(76, 5, 25, 0.06);
+            transition: box-shadow 0.25s ease;
+        }
+
+        .j5-mini .j5-vis { transform: scale(0.421); transform-origin: top left; }
+
+        .j5-fila { display: flex; gap: 6px; align-items: stretch; }
+
+        .j5-vtag {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            color: #ffffff;
+        }
+
+        .j5-vtag.nativo { background: #118DFF; }
+        .j5-vtag.personalizado { background: #6A0DAD; }
+        .j5-fila:has(.personalizado) { animation: j5Revela 0.75s cubic-bezier(0.34, 1.4, 0.64, 1) both; animation-delay: calc(var(--d) * 0.12s + 0.55s); }
+        .j5-mini.personalizado { border-color: rgba(106, 13, 173, 0.3); }
+
+        @keyframes j5Revela {
+            0% { opacity: 0; transform: translateY(34px) scale(0.86); }
+            60% { opacity: 1; box-shadow: 0 0 0 8px rgba(106, 13, 173, 0.22); }
+            100% { opacity: 1; transform: translateY(0) scale(1); box-shadow: 0 4px 14px rgba(76, 5, 25, 0.06); }
+        }
+
+        .j5-mtag {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            z-index: 1;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .j5-mtag.nativo { background: #118DFF; }
+        .j5-mtag.personalizado { background: #6A0DAD; }
+
+        /* Par en grande */
+        .j5-zoom {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding: 20px 24px;
+            background: #ffffff;
+            border-radius: 22px;
+            animation: j5Entra 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .j5-zoom-head { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+        .j5-zoom-head h3 { font-size: 1.6rem; letter-spacing: -0.02em; }
+        .j5-zoom-head .j5-btn { font-size: 1rem; padding: 9px 20px; }
+
+        .j5-zoom-par { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+
+        .j5-zoom-col { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+        .j5-zoom-col .j5-mtag { position: static; font-size: 0.95rem; padding: 4px 14px; }
+
+        .j5-big {
+            width: 502px;
+            height: 218px;
+            overflow: hidden;
+            border-radius: 14px;
+            background: #ffffff;
+            border: 1px solid #e7e2ee;
+            box-shadow: 0 12px 30px rgba(76, 5, 25, 0.1);
+        }
+
+        .j5-big .j5-vis { transform: scale(0.6605); transform-origin: top left; }
+        .j5-zoom-col:last-child .j5-big { animation: j5Revela 0.75s cubic-bezier(0.34, 1.4, 0.64, 1) 0.2s both; }
+
+        .j5-zoom-nota {
+            font-size: 1.1rem;
+            line-height: 1.45;
+            color: var(--text-sub);
+            text-align: center;
+        }
+
+        .j5-zoom-nota strong { color: var(--wine-base); }
+
+        @media (prefers-reduced-motion: reduce) {
+            .j5-stage *, .j5-stage { animation-duration: 0.01s !important; transition-duration: 0.01s !important; }
+        }
+
+        /* ===== El filtro universal por dentro ===== */
+        .ft-grid {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 22px;
+            align-items: center;
+        }
+
+        .ft-mock { padding: 10px 14px; }
+        .ft-mock svg { width: 100%; height: 248px; display: block; }
+        .ft-mock:hover { transform: none; }
+
+        .slide.active .ft-drop { animation: ftAbre 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) 0.45s both; transform-origin: 252px 72px; }
+
+        @keyframes ftAbre {
+            from { opacity: 0; transform: translateY(-10px) scaleY(0.6); }
+            to { opacity: 1; transform: translateY(0) scaleY(1); }
+        }
+
+        .ft-grid .anatomy-item span:not(.pin) { font-size: 0.95rem; }
+
+        .llm-card { gap: 10px; padding: 14px 20px 16px; }
+        .llm-card:hover { transform: none; }
+
+        .llm-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .llm-head h3 { font-size: 1.25rem; }
+
+        .llm-flow {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+            gap: 10px;
+            align-items: stretch;
+        }
+
+        .llm-step {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 10px 12px;
+            background: #ffffff;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+        }
+
+        .llm-step .route-who { align-self: flex-start; min-width: 0; padding: 2px 10px; }
+        .llm-step strong { font-size: 1rem; color: var(--text-heading); }
+        .llm-step > span:last-child { font-size: 0.9rem; line-height: 1.35; color: var(--text-muted); }
+
+        .llm-arrow {
+            align-self: center;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--wine-base);
+        }
+
+        /* ===================== CLASE 04 ===================== */
+        .agenda.cinco { grid-template-columns: repeat(5, 1fr); }
+
+        /* ¿Nativo o personalizado? */
+        .nv-grid { grid-template-columns: 1fr 1fr; }
+        .nv-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+        .nv-list li { display: flex; flex-direction: column; gap: 2px; padding-left: 14px; border-left: 3px solid var(--card-border); }
+        .nv-grid .cv-col:last-child .nv-list li { border-left-color: var(--wine-base); }
+        .nv-list strong { font-size: 1.1rem; color: var(--text-heading); }
+        .nv-list span { font-size: 1rem; line-height: 1.4; color: var(--text-muted); }
+
+        /* PBIX contra PBIP */
+        .code-vs { display: grid; grid-template-columns: 1fr 1.25fr; gap: 22px; }
+        .cv-col { gap: 12px; padding: 18px 22px 20px; }
+        .cv-box { width: 100%; height: 170px; display: block; }
+        .cv-text { font-size: 1.05rem; line-height: 1.45; color: var(--text-sub); }
+        .cv-text strong { color: var(--text-heading); }
+
+        .ft-tree {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 12px 14px;
+            background: #faf9fc;
+            border: 1px solid #ece7f3;
+            border-radius: 14px;
+        }
+
+        .ft-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 4px 8px 4px calc(8px + var(--n) * 22px);
+            border-radius: 8px;
+            font-family: var(--font-mono);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-heading);
+        }
+
+        .ft-note { font-family: var(--font-sans); font-size: 0.9rem; font-weight: 600; color: var(--text-dim); }
+        .ft-row.hot { background: var(--wine-soft); color: var(--wine-base); }
+        .ft-row.hot .ft-note { color: var(--wine-base); }
+
+        /* Tubería de la orden maestra */
+        .pipe { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; position: relative; }
+
+        .pipe-step {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 16px 16px 18px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .pipe-step:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            right: -12px;
+            top: 18px;
+            z-index: 2;
+            font-weight: 800;
+            color: var(--wine-base);
+        }
+
+        .pipe-n {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--wine-base);
+            color: #ffffff;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pipe-step .route-who { align-self: flex-start; min-width: 0; padding: 2px 10px; }
+        .pipe-step strong { font-size: 1.08rem; color: var(--text-heading); }
+        .pipe-step > span:last-child { font-size: 0.95rem; line-height: 1.4; color: var(--text-muted); }
+
+        .slide.active .pipe-step { animation: slideElemFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        .slide.active .pipe-step:nth-child(2) { animation-delay: 0.08s; }
+        .slide.active .pipe-step:nth-child(3) { animation-delay: 0.16s; }
+        .slide.active .pipe-step:nth-child(4) { animation-delay: 0.24s; }
+        .slide.active .pipe-step:nth-child(5) { animation-delay: 0.32s; }
+
+        .pipe-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+        .pipe-note {
+            padding: 12px 16px;
+            border-radius: 0 12px 12px 0;
+            font-size: 1.02rem;
+            line-height: 1.45;
+            color: var(--text-sub);
+        }
+
+        .pipe-note.warn { background: var(--accent-gold-bg); border-left: 4px solid var(--accent-gold); }
+        .pipe-note.warn strong { color: var(--accent-gold); }
+        .pipe-note.good { background: var(--accent-emerald-bg); border-left: 4px solid var(--accent-emerald); }
+        .pipe-note.good strong { color: var(--accent-emerald); }
+
+        /* El prompt del analista director */
+        .dir-grid { display: grid; grid-template-columns: 1fr 330px; gap: 22px; align-items: center; }
+        .dir-prompt { gap: 10px; padding: 18px 22px; }
+
+        .dir-text {
+            font-family: var(--font-mono);
+            font-size: 1.04rem;
+            font-weight: 600;
+            line-height: 1.85;
+            color: var(--text-heading);
+        }
+
+        mark { padding: 2px 4px; border-radius: 5px; color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+        mark.m1, .dot.m1 { background: rgba(180, 83, 9, 0.18); }
+        mark.m2, .dot.m2 { background: rgba(109, 40, 217, 0.16); }
+        mark.m3, .dot.m3 { background: rgba(3, 105, 161, 0.16); }
+        mark.m4, .dot.m4 { background: rgba(4, 120, 87, 0.17); }
+
+        .dir-pieces { display: flex; flex-direction: column; gap: 12px; }
+        .dir-piece { display: flex; align-items: flex-start; gap: 12px; }
+        .dir-piece strong { display: block; font-size: 1.12rem; color: var(--text-heading); }
+        .dir-piece span:not(.dot) { display: block; font-size: 0.98rem; line-height: 1.4; color: var(--text-muted); }
+
+        .dot { width: 18px; height: 18px; border-radius: 5px; flex-shrink: 0; margin-top: 3px; }
+        .dot.m1 { box-shadow: inset 0 0 0 2px #b45309; }
+        .dot.m2 { box-shadow: inset 0 0 0 2px #6d28d9; }
+        .dot.m3 { box-shadow: inset 0 0 0 2px #0369a1; }
+        .dot.m4 { box-shadow: inset 0 0 0 2px #047857; }
+
+        .check-big { font-family: var(--font-mono); font-size: 1.5rem; font-weight: 800; color: var(--accent-emerald); }
+        .filtro-table td:first-child { width: 200px; }
+
+        /* Taller 1 con captura */
+        .t1-grid { grid-template-columns: 1fr 520px; }
+        .shot { width: 100%; display: block; border-radius: 10px; border: 1px solid var(--accent-emerald-border); background: #ffffff; }
+
+        /* Lo que la IA decide sola */
+        .dec-grid { display: grid; grid-template-columns: 1fr 330px; gap: 22px; align-items: stretch; }
+
+        .dec-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            font-size: 1.05rem;
+        }
+
+        .dec-table th { background: var(--wine-dark); color: #ffffff; text-align: left; padding: 10px 16px; font-size: 0.95rem; }
+        .dec-table td { padding: 10px 16px; border-bottom: 1px solid #f1e7ea; color: var(--text-sub); }
+        .dec-table td:first-child { font-weight: 800; color: var(--text-heading); }
+        .dec-table tr:last-child td { border-bottom: none; }
+
+        .cls-chip { padding: 3px 10px; border-radius: 8px; background: var(--accent-purple-bg); color: var(--accent-purple); font-size: 0.9rem; font-weight: 700; white-space: nowrap; }
+
+        .dec-side { gap: 10px; padding: 20px 22px; }
+        .dec-side p { font-size: 1.05rem; line-height: 1.5; color: var(--text-sub); }
+        .dec-side strong { color: var(--text-heading); }
+
+        /* ===== Pídele más a la IA ===== */
+        .ideas-content { gap: 8px; justify-content: flex-start; padding-top: 4px; }
+        .ideas-top { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .ideas-bottom { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+        .idea-demo, .idea { gap: 7px; padding: 10px 13px; }
+        .idea-demo:hover, .idea:hover { transform: none; }
+
+        .idea-head { display: flex; align-items: center; gap: 8px; }
+        .idea-head h3 { margin-right: auto; }
+        .idea-head h3 { font-size: 1.08rem; }
+
+        .idea-chip { flex-shrink: 0; padding: 3px 10px; border-radius: 999px; font-size: 0.84rem; font-weight: 800; white-space: nowrap; }
+        .idea-chip.ok { background: var(--accent-emerald-bg); color: var(--accent-emerald); }
+        .idea-chip.warn { background: var(--accent-gold-bg); color: var(--accent-gold); }
+
+        .prompt-copy.mini { display: block; padding: 7px 8px 7px 11px; margin-top: auto; }
+        .prompt-copy.mini .prompt-copy-text { font-size: 0.78rem; line-height: 1.36; }
+        .prompt-copy.mini .copy-prompt-btn { float: right; margin: 0 0 4px 8px; padding: 3px 11px; font-size: 0.82rem; }
+
+        /* Tooltip en vivo */
+        .tt-wrap { position: relative; height: 116px; }
+        .tt-svg { width: 100%; height: 116px; display: block; }
+        .tt-pt { cursor: pointer; }
+        .tt-pt circle { transition: r 0.15s ease; }
+        .tt-pt.on circle { r: 8; }
+
+        .tt-box {
+            position: absolute;
+            top: 0;
+            min-width: 168px;
+            padding: 8px 12px;
+            background: #ffffff;
+            border: 1px solid #f3c7a8;
+            border-radius: 10px;
+            box-shadow: 0 10px 24px rgba(76, 5, 25, 0.16);
+            font-size: 0.86rem;
+            line-height: 1.45;
+            color: var(--text-sub);
+            pointer-events: none;
+            transition: left 0.18s ease, top 0.18s ease;
+        }
+
+        .tt-box b { display: block; font-size: 0.95rem; color: var(--text-heading); }
+        .tt-box .up { color: var(--accent-emerald); font-weight: 800; }
+        .tt-box .down { color: var(--accent-danger); font-weight: 800; }
+
+        /* Tarjeta con botones y desplegable */
+        .kd-wrap { display: grid; grid-template-columns: 1fr 190px; gap: 12px; align-items: start; height: 116px; }
+
+        .kd-card {
+            padding: 9px 14px;
+            background: #ffffff;
+            border: 1.5px solid #fbd5bd;
+            border-top: 4px solid #E8590C;
+            border-radius: 12px;
+        }
+
+        .kd-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .kd-lbl { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #71717a; }
+        .kd-seg { display: inline-flex; padding: 2px; border-radius: 999px; background: #fdf0e8; }
+
+        .kd-btn {
+            padding: 3px 10px;
+            border: none;
+            border-radius: 999px;
+            background: transparent;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: #9a3412;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .kd-btn.activo { background: #E8590C; color: #ffffff; }
+        .kd-val { margin: 4px 0 4px; font-size: 1.75rem; font-weight: 800; line-height: 1; color: #c2410c; }
+        .kd-val.cambia { animation: kdCambia 0.35s ease; }
+
+        @keyframes kdCambia {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .kd-badge { display: inline-block; padding: 2px 10px; border-radius: 20px; background: #e6f9f0; color: #1a7a4a; font-size: 0.84rem; font-weight: 800; }
+
+        .kd-det { border: 1.5px solid #fbd5bd; border-radius: 12px; background: #ffffff; }
+        .kd-det summary { padding: 8px 12px; font-size: 0.88rem; font-weight: 800; color: #c2410c; cursor: pointer; list-style: none; }
+        .kd-det summary::-webkit-details-marker { display: none; }
+        .kd-det summary::after { content: ' ▾'; }
+        .kd-det[open] summary::after { content: ' ▴'; }
+        .kd-rows { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding: 0 12px 10px; font-size: 0.86rem; color: var(--text-sub); animation: kdCambia 0.3s ease; }
+        .kd-rows b { color: var(--text-heading); }
+
+        /* Detalle al pasar el ratón */
+        .hv-card { position: relative; height: 50px; border-radius: 12px; background: #ffffff; border: 1.5px solid #fbd5bd; overflow: hidden; cursor: default; }
+        .hv-front, .hv-back { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 14px; transition: transform 0.35s cubic-bezier(0.34, 1.3, 0.64, 1), opacity 0.3s ease; }
+        .hv-front { justify-content: space-between; }
+        .hv-front b { font-size: 1.6rem; color: #c2410c; }
+        .hv-back { justify-content: space-between; gap: 8px; background: #fff7ed; transform: translateY(100%); opacity: 0; font-size: 0.84rem; color: var(--text-sub); }
+        .hv-back span { display: flex; flex-direction: column; }
+        .hv-back b { font-size: 1rem; color: #c2410c; }
+        .hv-card:hover .hv-front, .hv-card:focus .hv-front { transform: translateY(-100%); opacity: 0; }
+        .hv-card:hover .hv-back, .hv-card:focus .hv-back { transform: translateY(0); opacity: 1; }
+
+        /* Frase dinámica */
+        .fr-txt { display: block; min-height: 50px; padding: 8px 14px; border-radius: 12px; background: #fff7ed; border-left: 4px solid #E8590C; font-size: 0.95rem; line-height: 1.4; color: var(--text-sub); }
+        .fr-txt b { color: #c2410c; }
+
+        /* ===== Así se ve un visual.json ===== */
+        .vj-grid { display: grid; grid-template-columns: 1fr 390px; gap: 20px; align-items: stretch; }
+
+        .vj-code { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: #fbfaf8; border: 1px solid #ece4e6; box-shadow: var(--card-shadow); }
+        .vj-bar { display: flex; justify-content: space-between; gap: 12px; padding: 8px 14px; background: #f3eef0; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; color: var(--text-dim); }
+        .vj-lines { color: var(--wine-base); white-space: nowrap; }
+
+        .vj-code pre {
+            margin: 0;
+            padding: 12px 6px;
+            font-family: var(--font-mono);
+            font-size: 0.88rem;
+            line-height: 1.5;
+            color: #52525b;
+            white-space: pre;
+            overflow: hidden;
+        }
+
+        .jk { color: #7c3aed; }
+        .js { color: #b45309; }
+        .jn { color: #0369a1; }
+        .jz { display: inline-block; width: calc(100% - 4px); margin-left: -4px; padding-left: 4px; border-left: 4px solid transparent; border-radius: 0 6px 6px 0; }
+        .jz.z1 { background: rgba(3, 105, 161, 0.08); border-left-color: #0369a1; }
+        .jz.z2 { background: rgba(4, 120, 87, 0.08); border-left-color: #047857; }
+        .jz.z3 { background: rgba(180, 83, 9, 0.08); border-left-color: #b45309; }
+
+        .sw { border-radius: 4px; transition: background 0.3s ease; }
+        .sw.cambio { background: #bbf7d0; color: #166534; animation: vjFlash 0.7s ease; }
+        @keyframes vjFlash { 0% { background: #fde68a; } 100% { background: #bbf7d0; } }
+
+        .vj-side { display: flex; flex-direction: column; gap: 8px; }
+        .vj-ley { display: flex; align-items: flex-start; gap: 10px; }
+        .vj-ley strong { display: block; font-size: 1.02rem; color: var(--text-heading); }
+        .vj-ley span:not(.vj-n) { display: block; font-size: 0.92rem; line-height: 1.3; color: var(--text-muted); }
+        .vj-n { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; color: #ffffff; }
+        .vj-ley.z1 .vj-n { background: #0369a1; }
+        .vj-ley.z2 .vj-n { background: #047857; }
+        .vj-ley.z3 .vj-n { background: #b45309; }
+
+        .vj-demo { margin-top: auto; display: flex; flex-direction: column; gap: 9px; padding: 11px 13px; border-radius: 14px; background: var(--wine-soft); }
+
+        .vj-tabs { display: flex; gap: 6px; }
+
+        .vj-tab {
+            flex: 1;
+            padding: 5px 6px;
+            border: 1.5px solid #e8c9d2;
+            border-radius: 999px;
+            background: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--wine-base);
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .vj-tab.activo { background: var(--wine-base); border-color: var(--wine-base); color: #ffffff; }
+        .vj-prompt { min-height: 2.9em; font-family: var(--font-mono); font-size: 0.86rem; font-weight: 600; line-height: 1.45; color: var(--text-heading); }
+        .vj-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 76px; }
+
+        .vj-card {
+            width: 136px;
+            height: 72px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1px;
+            background: #ffffff;
+            border: 1px solid #ebe7e5;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(140, 156, 168, 0.25);
+            transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .vj-card b { font-family: 'Segoe UI', var(--font-sans); font-size: 1.5rem; font-weight: 600; line-height: 1.1; color: #1F2933; transition: color 0.4s ease, font-size 0.4s ease; }
+        .vj-card span { font-size: 0.78rem; color: #6B7A86; white-space: nowrap; }
+        .vj-card.ancha { width: 240px; }
+        .vj-card.grande b { font-size: 1.95rem; font-weight: 800; }
+        .vj-card.cambia { animation: kdCambia 0.4s ease; }
+        .vj-btn { flex-shrink: 0; }
+
+        /* ===================== CLASE 09 ===================== */
+        .t2-grid { grid-template-columns: 1fr 500px; }
+        .agenda.cuatro { grid-template-columns: repeat(4, 1fr); }
+        .co-n { display: grid; place-items: center; flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--wine-base); font-size: 0.95rem; font-weight: 800; color: #ffffff; }
+        .pv-t { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-dim); }
+        .ok { --c: #2F9E44; } .wa { --c: #E8A100; } .ko { --c: #E03131; } .in { --c: #1C7ED6; }
+
+        /* Liga del cierre */
+        .liga-btn { display: grid; place-items: center; width: 52px; height: 52px; margin-top: 10px; border: 1.5px solid var(--wine-base); border-radius: 14px; background: var(--wine-soft); font: inherit; font-size: 1.6rem; font-weight: 800; color: var(--wine-base); cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
+        .liga-btn:hover { background: var(--wine-base); color: #ffffff; }
+        .liga-btn.copiado { border-color: var(--accent-emerald); background: var(--accent-emerald-bg); color: var(--accent-emerald); }
+
+        /* Taller 1: resumen de salud */
+        .sa-res { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 12px; background: #ffffff; border: 1px solid var(--accent-emerald-border); }
+        .sa-nota { display: grid; place-items: center; flex-shrink: 0; width: 74px; height: 74px; border-radius: 50%; border: 6px solid #F2B705; }
+        .sa-nota b { margin-top: 6px; font-size: 1.8rem; line-height: 1; color: #27272a; }
+        .sa-nota small { margin-top: -14px; font-size: 0.68rem; color: var(--text-dim); }
+        .sa-cont { display: flex; flex-wrap: wrap; gap: 6px; }
+        .sa-cont span { padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--c) 12%, #ffffff); font-size: 0.85rem; font-weight: 800; color: var(--c); }
+        .sa-cont em { width: 100%; font-style: normal; font-size: 0.9rem; color: var(--text-sub); }
+        .sa-lista { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+        .sa-lista li { display: flex; align-items: center; gap: 9px; padding: 7px 10px; border-radius: 10px; background: #ffffff; border: 1px solid var(--card-border); font-size: 0.9rem; line-height: 1.3; color: #3f3f46; }
+        .sa-lista i, .au-it i { display: grid; place-items: center; flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--c); font-style: normal; font-size: 0.75rem; font-weight: 800; color: #ffffff; }
+
+        /* Peso del modelo */
+        .pe-grid { display: grid; grid-template-columns: 1fr 420px; gap: 18px; align-items: start; }
+        .pe-barras { gap: 5px; padding: 14px 16px; }
+        .pe-tot { display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 0.85rem; color: var(--text-dim); }
+        .pe-tot b { color: #27272a; }
+        .pe-col { display: grid; grid-template-columns: 130px 1fr 70px; align-items: center; gap: 10px; padding: 6px 8px; border: 1.5px solid transparent; border-radius: 9px; background: none; font: inherit; text-align: left; cursor: pointer; }
+        .pe-col:hover { background: #fafafa; }
+        .pe-col.activo { border-color: #e11d48; background: #fff1f2; }
+        .pe-n { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: #27272a; }
+        .pe-bar { height: 16px; border-radius: 4px; background: #f4f4f5; overflow: hidden; }
+        .pe-bar i { display: block; height: 100%; border-radius: 4px; background: var(--c); }
+        .pe-col b { font-size: 0.88rem; text-align: right; color: #3f3f46; }
+        .pe-lado { display: flex; flex-direction: column; gap: 12px; }
+        .pe-det { padding: 16px 20px; }
+        .pe-ficha { display: flex; flex-direction: column; gap: 10px; }
+        .pe-ficha .pv-t { color: #9a3412; text-transform: none; letter-spacing: 0; font-size: 0.95rem; }
+        .pe-cifras { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .pe-cifras div { display: flex; flex-direction: column; padding: 8px 12px; border-radius: 10px; background: #fafafa; }
+        .pe-cifras b { font-size: 1.6rem; line-height: 1.1; color: #27272a; }
+        .pe-cifras small { font-size: 0.8rem; color: var(--text-dim); }
+        .pe-ficha p { margin: 0; font-size: 1rem; line-height: 1.4; color: #3f3f46; }
+        .pe-ver { align-self: flex-start; padding: 4px 14px; border-radius: 999px; background: var(--c); font-size: 0.9rem; font-weight: 800; color: #ffffff; }
+        .pe-regla { padding: 12px 14px; border-radius: 12px; background: #fff7f2; border: 1.5px dashed #f3c4a8; font-size: 0.92rem; line-height: 1.4; color: #3f3f46; }
+        .pe-regla b { display: block; margin-bottom: 2px; color: #9a3412; }
+
+        /* Qué revisa el auditor */
+        .au-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .au-zona { display: flex; flex-direction: column; gap: 7px; }
+        .au-it { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1.5px solid var(--card-border); border-radius: 10px; background: #ffffff; font: inherit; font-size: 0.98rem; font-weight: 700; text-align: left; color: #27272a; cursor: pointer; }
+        .au-it:hover { background: #fafafa; }
+        .au-it.activo { border-color: #e11d48; background: #fff1f2; }
+        .au-det { display: flex; flex-direction: column; gap: 3px; min-height: 74px; padding: 12px 16px; border-radius: 12px; background: #ffffff; border: 1px solid var(--card-border); font-size: 1rem; line-height: 1.4; color: #3f3f46; }
+        .au-det-t { font-size: 0.85rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #9a3412; }
+
+        /* Juego · ¿La IA o tú? */
+        .at-cuenta { font-family: var(--font-mono); font-size: 0.9rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-dim); }
+        .at-puntos { display: flex; gap: 6px; margin-top: auto; }
+        .at-puntos i { flex: 1; height: 6px; border-radius: 3px; background: #e4e4e7; }
+        .at-puntos i.si { background: #2F9E44; } .at-puntos i.no { background: #E03131; }
+        .at-nota { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; padding: 12px 18px; border-radius: 14px; background: #ffffff; border: 1px solid var(--card-border); }
+        .at-cal { display: grid; place-items: center; flex-shrink: 0; width: 64px; height: 64px; border-radius: 50%; font-size: 1.9rem; font-weight: 800; color: #ffffff; }
+        .at-cal.alto { background: #2F9E44; } .at-cal.medio { background: #F2B705; color: #3f2d00; } .at-cal.bajo { background: #E03131; }
+        .at-nota div { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+        .at-nota strong { font-size: 1.25rem; color: #27272a; }
+        .at-nota div span { font-size: 0.92rem; color: var(--text-sub); }
+        .at-otra { padding: 8px 16px; border: 1.5px solid var(--wine-base); border-radius: 10px; background: #ffffff; font: inherit; font-size: 0.95rem; font-weight: 800; color: var(--wine-base); cursor: pointer; }
+        .ia-ronda[hidden], .ia-final[hidden] { display: none; }
+        .ia-ronda { display: grid; grid-template-columns: 1fr 380px; gap: 22px; align-items: stretch; }
+        .ia-tarea { min-height: 300px; display: flex; flex-direction: column; gap: 10px; padding: 26px 30px; border-radius: 18px; background: #ffffff; border: 1px solid var(--card-border); }
+        .ia-tarea strong { font-size: 2rem; line-height: 1.2; color: #27272a; }
+        .ia-tarea > span:not(.at-cuenta) { font-size: 1.15rem; line-height: 1.4; color: var(--text-sub); }
+        .ia-tarea.entra strong { animation: iaEntra 0.35s ease; }
+        @keyframes iaEntra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+        .ia-res { display: flex; flex-direction: column; gap: 4px; margin-top: auto; padding: 14px 16px; border-radius: 12px; }
+        .ia-res.si { background: #E6F6EA; } .ia-res.no { background: #FCE8E8; }
+        .ia-res b { font-size: 1.15rem; } .ia-res.si b { color: #237A37; } .ia-res.no b { color: #C0262D; }
+        .ia-res span { font-size: 1.02rem; line-height: 1.4; color: #27272a; }
+        .ia-lado { display: flex; flex-direction: column; gap: 10px; }
+        .ia-btn { display: grid; grid-template-columns: 44px 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center; padding: 16px 18px; border: 2px solid var(--card-border); border-radius: 14px; background: #ffffff; font: inherit; text-align: left; cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease; }
+        .ia-btn .ia-ic { grid-row: 1 / 3; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; font-size: 1.3rem; color: #ffffff; }
+        .ia-btn.ia .ia-ic { background: #D97757; } .ia-btn.tu .ia-ic { background: var(--wine-base); }
+        .ia-btn b { font-size: 1.3rem; color: #27272a; }
+        .ia-btn small { font-size: 0.88rem; color: var(--text-dim); }
+        .ia-btn:hover:not(:disabled) { border-color: #E8590C; background: #fff7f2; }
+        .ia-btn:disabled { cursor: default; opacity: 0.45; }
+        .ia-btn.elegido { opacity: 1; border-color: #27272a; }
+        .ia-sig { padding: 12px; border: none; border-radius: 12px; background: var(--wine-base); font: inherit; font-size: 1.05rem; font-weight: 800; color: #ffffff; cursor: pointer; }
+        .ia-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .ia-col { display: flex; flex-direction: column; gap: 8px; padding: 14px 18px; border-radius: 14px; background: #ffffff; border: 1px solid var(--card-border); border-top: 4px solid #D97757; }
+        .ia-col.tu { border-top-color: var(--wine-base); }
+        .ia-col ul { display: flex; flex-direction: column; gap: 5px; margin: 0; padding-left: 18px; font-size: 0.95rem; line-height: 1.35; color: #3f3f46; }
+
+        /* Botiquín */
+        .bq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+        .bq-lista { display: flex; flex-direction: column; gap: 7px; }
+        .bq-it { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1.5px solid var(--card-border); border-radius: 12px; background: #ffffff; font: inherit; text-align: left; cursor: pointer; }
+        .bq-it strong { font-size: 1rem; color: #27272a; }
+        .bq-it.activo { border-color: #e11d48; background: #fff1f2; }
+        .bq-det { padding: 18px 22px; }
+        .bq-ficha { display: flex; flex-direction: column; gap: 10px; }
+        .bq-ficha .pv-t { color: #9a3412; text-transform: none; letter-spacing: 0; font-size: 1rem; }
+        .bq-b { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 10px; background: #fafafa; }
+        .bq-b b { font-size: 0.82rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-dim); }
+        .bq-b span { font-size: 1rem; line-height: 1.4; color: #27272a; }
+        .bq-ia { background: #1f1e1d; } .bq-ia b { color: #D97757; } .bq-ia span { font-family: var(--font-mono); font-size: 0.9rem; color: #e7e5e4; }
+
+        /* Analizador de rendimiento */
+        .rd-grid { display: grid; grid-template-columns: 1fr 420px; gap: 18px; align-items: start; }
+        .rd-panel { gap: 0; padding: 0; overflow: hidden; }
+        .rd-cab { display: flex; flex-direction: column; gap: 6px; padding: 8px 14px; background: #f3f2f1; border-bottom: 1px solid #e1dfdd; }
+        .rd-cab b { font-size: 0.95rem; color: #252423; }
+        .rd-cab span { display: flex; gap: 6px; }
+        .rd-cab em { padding: 3px 9px; border-radius: 4px; border: 1px solid #c8c6c4; background: #ffffff; font-style: normal; font-size: 0.75rem; color: #252423; }
+        .rd-cab em.on { border-color: #117865; background: #117865; color: #ffffff; }
+        .rd-th { display: flex; justify-content: space-between; padding: 6px 14px; border-bottom: 1px solid #e1dfdd; font-size: 0.75rem; font-weight: 700; color: #605e5c; }
+        .rd-fila { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 4px 14px; border: none; border-bottom: 1px solid #f3f2f1; background: #ffffff; font: inherit; text-align: left; cursor: default; }
+        .rd-fila span:first-child { display: flex; flex-direction: column; }
+        .rd-fila b { font-size: 0.9rem; color: #252423; }
+        .rd-fila small { font-size: 0.74rem; color: #605e5c; }
+        .rd-ms { flex-shrink: 0; padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--c) 14%, #ffffff); font-family: var(--font-mono); font-size: 0.85rem; font-weight: 800; color: var(--c); }
+        .rd-nota { margin: 0; padding: 8px 14px; font-size: 0.82rem; line-height: 1.35; color: var(--text-sub); }
+        .rd-lado { display: flex; flex-direction: column; gap: 8px; }
+        .rd-parte { display: flex; align-items: flex-start; gap: 10px; padding: 7px 12px; border-radius: 10px; background: #ffffff; border: 1px solid var(--card-border); }
+        .rd-parte i { flex-shrink: 0; width: 14px; height: 14px; margin-top: 4px; border-radius: 3px; }
+        .rd-parte.dax i { background: #117865; } .rd-parte.vis i { background: #E8590C; } .rd-parte.otro i { background: #a1a1aa; }
+        .rd-parte div { display: flex; flex-direction: column; gap: 2px; }
+        .rd-parte strong { font-size: 0.98rem; color: #27272a; }
+        .rd-parte span { font-size: 0.85rem; line-height: 1.3; color: var(--text-sub); }
+        .rd-umb { display: flex; flex-direction: column; gap: 4px; padding: 10px 14px; border-radius: 10px; background: #fff7f2; border: 1.5px dashed #f3c4a8; font-size: 0.88rem; color: #3f3f46; }
+        .rd-umb b { color: #9a3412; }
+        .rd-umb span { display: flex; align-items: center; gap: 8px; }
+        .rd-umb i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+
+        /* Taller 2 */
+        .ck-tabla { width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; background: #ffffff; border: 1px solid var(--accent-emerald-border); font-size: 0.92rem; }
+        .ck-tabla th, .ck-tabla td { padding: 7px 10px; text-align: right; border-bottom: 1px solid #f0eeec; }
+        .ck-tabla th:first-child, .ck-tabla td:first-child { text-align: left; }
+        .ck-tabla th { background: #fff7f2; font-size: 0.8rem; color: #9a3412; }
+        .ck-tabla td { font-weight: 700; color: #27272a; }
+        .ck-tabla td:last-child { color: #237A37; }
+        .ck-tabla td.nd { font-weight: 600; color: #a1a1aa; }
+
+        /* Certificación */
+        .ce-grid { display: grid; grid-template-columns: 1fr 340px; gap: 22px; align-items: center; }
+        .ce-lista { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .ce-it { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1.5px solid var(--card-border); border-radius: 12px; background: #ffffff; font: inherit; text-align: left; cursor: pointer; }
+        .ce-it div { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+        .ce-it strong { font-size: 0.98rem; color: #27272a; }
+        .ce-it span { font-size: 0.82rem; line-height: 1.3; color: var(--text-sub); }
+        .ce-it em { flex-shrink: 0; padding: 2px 8px; border-radius: 999px; background: #fdf0ea; font-style: normal; font-size: 0.72rem; font-weight: 800; color: #c2410c; }
+        .ce-it.tuya em { background: var(--wine-soft); color: var(--wine-base); }
+        .ce-box { flex-shrink: 0; display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 6px; border: 2px solid #d4d4d8; font-size: 0.8rem; font-weight: 800; color: #ffffff; }
+        .ce-it.hecho { border-color: #2F9E44; background: #f3fbf5; }
+        .ce-it.hecho .ce-box { border-color: #2F9E44; background: #2F9E44; }
+        .ce-it.hecho .ce-box::after { content: '✓'; }
+        .ce-sello { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 26px 20px; border-radius: 20px; background: #ffffff; border: 2px dashed #d4d4d8; text-align: center; transition: border-color 0.3s ease, background 0.3s ease; }
+        .ce-anillo { display: grid; place-items: center; width: 130px; height: 130px; border-radius: 50%; border: 10px solid #e4e4e7; transition: border-color 0.3s ease; }
+        .ce-anillo b { margin-top: 14px; font-size: 2.6rem; line-height: 1; color: #27272a; }
+        .ce-anillo small { margin-top: -26px; font-size: 0.85rem; color: var(--text-dim); }
+        .ce-sello strong { font-size: 1.4rem; color: #27272a; }
+        .ce-sello span { font-size: 0.95rem; line-height: 1.35; color: var(--text-sub); }
+        .ce-sello.listo { border-style: solid; border-color: #2F9E44; background: #f3fbf5; }
+        .ce-sello.listo .ce-anillo { border-color: #2F9E44; }
+        .ce-sello.listo strong { color: #237A37; }
+
+        /* Mapa de la metodología */
+        .agenda.cinco { grid-template-columns: repeat(5, 1fr); }
+        .mt-grid { display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start; }
+        .mt-pila { display: flex; flex-direction: column; gap: 7px; }
+        .mt-capa { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 12px 16px; border: 2px solid var(--card-border); border-radius: 12px; background: #ffffff; font: inherit; text-align: left; cursor: pointer; }
+        .mt-capa b { font-size: 1.15rem; color: #27272a; }
+        .mt-capa span { font-size: 0.88rem; color: var(--text-dim); }
+        .mt-capa:nth-child(1) { margin: 0 32px; } .mt-capa:nth-child(2) { margin: 0 24px; } .mt-capa:nth-child(3) { margin: 0 16px; } .mt-capa:nth-child(4) { margin: 0 8px; }
+        .mt-capa.activo { border-color: #E8590C; background: #E8590C; }
+        .mt-capa.activo b, .mt-capa.activo span { color: #ffffff; }
+        .mt-det { padding: 18px 22px; }
+        .mt-ficha { display: flex; flex-direction: column; gap: 10px; }
+        .mt-ficha .pv-t { color: #9a3412; }
+        .mt-ficha p { margin: 0; font-size: 1.08rem; line-height: 1.4; color: #27272a; }
+        .mt-donde { display: flex; gap: 10px; align-items: baseline; font-size: 0.95rem; color: #3f3f46; }
+        .mt-donde b { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-dim); }
+        .mt-deps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .mt-deps div { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 10px; background: #fff7f2; border: 1px solid #f3d5c3; }
+        .mt-deps small { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #c2410c; }
+        .mt-deps span { font-size: 0.95rem; line-height: 1.3; color: #27272a; }
+        .mt-igual { padding: 10px 12px; border-radius: 10px; background: #f4f4f5; font-size: 0.95rem; color: #3f3f46; }
+
+        /* Taller 3 */
+        .sk-arch { border-radius: 10px; overflow: hidden; background: #1f1e1d; border: 1px solid #3a3836; }
+        .sk-tab { padding: 7px 12px; background: #2d2b29; font-family: var(--font-mono); font-size: 0.78rem; color: #a8a29e; }
+        .sk-tab b { color: #e7e5e4; }
+        .sk-cuerpo { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; font-family: var(--font-mono); font-size: 0.76rem; line-height: 1.4; color: #d6d3d1; }
+        .sk-cuerpo b { color: #5eead4; font-weight: 400; }
+        .sk-lista { display: flex; flex-direction: column; gap: 4px; margin: 0; padding-left: 18px; font-size: 0.9rem; line-height: 1.3; color: #3f3f46; }
+
+        /* ¿Por qué la IA se vuelve tonta? */
+        .tn-grid { display: grid; grid-template-columns: 400px 1fr; gap: 20px; align-items: start; }
+        .tn-lista { display: flex; flex-direction: column; gap: 8px; }
+        .tn-it { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border: 1.5px solid var(--card-border); border-radius: 12px; background: #ffffff; font: inherit; text-align: left; cursor: pointer; }
+        .tn-it strong { font-size: 1.02rem; color: #27272a; }
+        .tn-it.activo { border-color: #e11d48; background: #fff1f2; }
+        .tn-lado { display: flex; flex-direction: column; gap: 12px; }
+        .tn-vent { gap: 8px; padding: 14px 18px; }
+        .tn-barra { display: flex; height: 34px; border-radius: 8px; overflow: hidden; background: #f4f4f5; }
+        .tn-barra i { display: block; height: 100%; transition: width 0.45s ease; }
+        .sis { background: #a1a1aa; } .reg { background: #0f766e; } .ski { background: #D97757; } .con { background: #881337; } .lib { background: #e4e4e7; }
+        .tn-ley { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.84rem; color: var(--text-sub); }
+        .tn-ley span { display: flex; align-items: center; gap: 5px; }
+        .tn-ley i { width: 12px; height: 12px; border-radius: 3px; }
+        .tn-det { padding: 14px 18px; }
+        .tn-ficha { display: flex; flex-direction: column; gap: 8px; }
+        .me-por, .me-sin { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 10px; }
+        .me-por { background: var(--accent-emerald-bg); }
+        .me-sin { background: #FCE8E8; }
+        .me-por b { font-size: 0.85rem; color: var(--accent-emerald); }
+        .me-sin b { font-size: 0.85rem; color: #C0262D; }
+        .me-por span, .me-sin span { font-size: 1rem; line-height: 1.35; color: #27272a; }
+
+        /* Entregable */
+        .en-grid { display: grid; grid-template-columns: 430px 1fr; gap: 18px; align-items: start; }
+        .en-cifras { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .en-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .en-fotos figure { display: flex; flex-direction: column; gap: 6px; margin: 0; }
+        .en-fotos figcaption { font-size: 0.88rem; line-height: 1.3; color: var(--text-sub); }
+        .en-fotos figcaption b { color: var(--c); }
+        .shot { width: 100%; display: block; border-radius: 10px; border: 1px solid #4A3B32; }
+        .en-c { gap: 2px; padding: 12px 16px; border-top: 4px solid #2F9E44; }
+        .en-c small { font-size: 0.82rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-dim); }
+        .en-a { font-size: 1rem; color: #a1a1aa; text-decoration: line-through; }
+        .en-c b { font-size: 1.45rem; line-height: 1.15; color: #237A37; }
+        .en-pie .step-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+        /* ===================== CLASE 10 ===================== */
+        /* Taller 1: Git */
+        .gt-cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .gt-cifras div { display: flex; flex-direction: column; padding: 8px 10px; border-radius: 10px; background: #ffffff; border: 1px solid var(--accent-emerald-border); }
+        .gt-cifras b { font-size: 1.45rem; line-height: 1.1; color: #237A37; }
+        .gt-cifras small { font-size: 0.78rem; color: var(--text-sub); }
+        .gt-commit { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; background: #1f1e1d; font-family: var(--font-mono); font-size: 0.8rem; color: #e7e5e4; }
+        .gt-hash { flex-shrink: 0; padding: 2px 8px; border-radius: 6px; background: #D97757; font-weight: 700; color: #ffffff; }
+        .gt-ignore { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+        .gt-ignore code { padding: 3px 8px; border-radius: 6px; background: #ffffff; border: 1px solid var(--card-border); font-family: var(--font-mono); font-size: 0.8rem; color: #9a3412; }
+
+        /* Qué guarda Git */
+        .ar-grid { display: grid; grid-template-columns: 1fr 420px; gap: 18px; align-items: start; }
+        .ar-arbol { gap: 5px; padding: 12px 14px; }
+        .ar-it { display: grid; grid-template-columns: 1fr 70px 76px; align-items: center; gap: 10px; padding: 7px 10px; border: 1.5px solid transparent; border-radius: 9px; background: none; font: inherit; text-align: left; cursor: pointer; }
+        .ar-it:hover { background: #fafafa; }
+        .ar-it.activo { border-color: #e11d48; background: #fff1f2; }
+        .ar-n { font-family: var(--font-mono); font-size: 0.88rem; color: #27272a; }
+        .ar-t { font-size: 0.85rem; text-align: right; color: var(--text-sub); }
+        .ar-it i { padding: 2px 8px; border-radius: 999px; font-style: normal; font-size: 0.75rem; font-weight: 800; text-align: center; }
+        .ar-it.si i { background: #E6F6EA; color: #237A37; } .ar-it.no i { background: #FCE8E8; color: #C0262D; }
+        .ar-it.no .ar-n { color: #a1a1aa; text-decoration: line-through; }
+        .ar-lado { display: flex; flex-direction: column; gap: 12px; }
+        .ar-det { padding: 16px 20px; }
+        .ar-ficha { display: flex; flex-direction: column; gap: 10px; }
+        .ar-ficha .pv-t { color: #9a3412; text-transform: none; letter-spacing: 0; font-size: 0.95rem; }
+        .ar-ficha p { margin: 0; font-size: 1.05rem; line-height: 1.4; color: #27272a; }
+        .ar-ver { align-self: flex-start; padding: 4px 14px; border-radius: 999px; font-size: 0.9rem; font-weight: 800; color: #ffffff; }
+        .ar-ver.si { background: #2F9E44; } .ar-ver.no { background: #E03131; }
+        .ar-barra { display: flex; gap: 4px; height: 58px; }
+        .ar-barra div { display: flex; flex-direction: column; justify-content: center; padding: 0 12px; border-radius: 10px; color: #ffffff; }
+        .ar-barra .si { background: #2F9E44; } .ar-barra .no { background: #a1a1aa; }
+        .ar-barra b { font-size: 1.1rem; } .ar-barra small { font-size: 0.75rem; }
+
+        /* Máquina del tiempo */
+        .mq-diff { gap: 5px; padding: 12px 14px; background: #1f1e1d; border-color: #3a3836; }
+        .mq-arch { font-family: var(--font-mono); font-size: 0.75rem; color: #a8a29e; }
+        .mq-diff code { padding: 3px 8px; border-radius: 5px; font-family: var(--font-mono); font-size: 0.85rem; }
+        .mq-diff .menos { background: #431D1A; color: #FF8787; } .mq-diff .mas { background: #24311D; color: #69DB7C; }
+        .mq-diff small { font-size: 0.78rem; color: #a8a29e; }
+        .mq-verbos { display: flex; flex-direction: column; gap: 7px; }
+        .mq-v { display: grid; grid-template-columns: 88px 1fr auto; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; background: #ffffff; border: 1px solid var(--card-border); }
+        .mq-v b { font-family: var(--font-mono); font-size: 0.95rem; color: #c2410c; }
+        .mq-v span { font-size: 0.88rem; line-height: 1.3; color: #3f3f46; }
+        .mq-v em { padding: 2px 8px; border-radius: 999px; background: #f4f4f5; font-style: normal; font-size: 0.72rem; font-weight: 800; color: #52525b; }
+        .mq-regla { background: var(--accent-emerald-bg) !important; border: 1px solid var(--accent-emerald-border) !important; }
+        .mq-nota { padding: 10px 12px; border-radius: 10px; background: #fff7f2; border: 1.5px dashed #f3c4a8; font-size: 0.9rem; line-height: 1.35; color: #3f3f46; }
+
+        /* Que se actualice solo */
+        .cm-grid { display: grid; grid-template-columns: 400px 1fr; gap: 18px; align-items: start; }
+        .cm-lista { display: flex; flex-direction: column; gap: 8px; }
+        .cm-it { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1.5px solid var(--card-border); border-radius: 12px; background: #ffffff; font: inherit; text-align: left; cursor: pointer; }
+        .cm-it.activo { border-color: #e11d48; background: #fff1f2; }
+        .cm-ic { font-size: 1.6rem; }
+        .cm-it div { display: flex; flex-direction: column; gap: 2px; }
+        .cm-it strong { font-size: 1rem; color: #27272a; }
+        .cm-it span { font-size: 0.86rem; color: var(--text-sub); }
+        .cm-it b.si { color: #C0262D; } .cm-it b.no { color: #237A37; }
+        .cm-det { padding: 16px 20px; }
+        .cm-ficha { display: flex; flex-direction: column; gap: 12px; }
+        .cm-flujo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .cm-flujo span { padding: 7px 12px; border-radius: 10px; background: #f4f4f5; font-size: 0.92rem; font-weight: 700; color: #27272a; }
+        .cm-flujo .gw { background: #FFF1D6; color: #9A5B00; } .cm-flujo .sv { background: #F2C811; color: #252423; }
+        .cm-flujo i { font-style: normal; font-weight: 800; color: #a1a1aa; }
+        .cm-ficha p { margin: 0; font-size: 1.02rem; line-height: 1.4; color: #27272a; }
+        .me-por, .me-sin { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 10px; }
+        .me-por { background: var(--accent-emerald-bg); } .me-sin { background: #FCE8E8; }
+        .me-por b { font-size: 0.85rem; color: var(--accent-emerald); } .me-sin b { font-size: 0.85rem; color: #C0262D; }
+        .me-por span, .me-sin span { font-size: 0.98rem; line-height: 1.35; color: #27272a; }
+
+        /* Publica y comparte */
+        .pb-grid { display: grid; grid-template-columns: 420px 1fr; gap: 20px; align-items: start; }
+        .pb-lic { display: flex; flex-direction: column; gap: 10px; }
+        .pb-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+        .pb-fotos figure { display: flex; flex-direction: column; gap: 5px; margin: 0; }
+        .pb-fotos img { width: 100%; display: block; border-radius: 10px; border: 1px solid var(--card-border); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08); }
+        .pb-fotos figcaption { font-size: 0.84rem; line-height: 1.3; color: var(--text-sub); }
+        .pb-fotos figcaption b { color: #27272a; }
+        .lic-tabla th, .lic-tabla td { padding: 5px 10px !important; }
+        .lic-tabla td { font-size: 0.86rem; font-weight: 600; text-align: left !important; color: #3f3f46 !important; }
+        .lic-tabla th { text-align: left !important; }
+        .lic-tabla td:first-child { font-weight: 800; color: #27272a !important; }
+        .lic-tabla td:last-child, .lic-tabla th:last-child { text-align: center !important; }
+        .pb-ojo { padding: 10px 14px; border-radius: 10px; background: #fff7f2; border: 1.5px dashed #f3c4a8; font-size: 0.92rem; line-height: 1.4; color: #3f3f46; }
+        .pb-ojo b { color: #9a3412; }
+
+        /* Juego · ¿Cómo lo comparto? */
+        .cp-btn { padding: 10px 16px; }
+        .cp-btn b { font-size: 1.12rem; }
+        .cp-btn .ia-ic { width: 38px; height: 38px; font-size: 1.1rem; }
+        .cp-btn.ia .ia-ic { background: #fff7f2; } .cp-btn.tu .ia-ic { background: #FCE8E8; color: #C0262D; }
+        .cp-reglas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .cp-reglas div { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 12px; background: #ffffff; border: 1px solid var(--card-border); }
+        .cp-reglas strong { font-size: 0.98rem; color: #27272a; }
+        .cp-reglas span { font-size: 0.86rem; line-height: 1.35; color: var(--text-sub); }
+
+        /* Reloj checador */
+        .rl-grid { display: grid; grid-template-columns: 1fr 440px; gap: 18px; align-items: start; }
+        .rl-lado { display: flex; flex-direction: column; gap: 12px; }
+        .rl-datos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .rl-datos div { display: flex; flex-direction: column; padding: 10px 12px; border-radius: 12px; background: #ffffff; border: 1px solid var(--card-border); border-top: 3px solid #881337; }
+        .rl-datos b { font-size: 1.5rem; line-height: 1.1; color: #27272a; }
+        .rl-datos small { font-size: 0.8rem; color: var(--text-sub); }
+        .rl-fila { gap: 10px; padding: 14px 16px; }
+        .rl-tl { display: flex; align-items: center; gap: 10px; }
+        .rl-tl span { display: flex; flex-direction: column; font-size: 0.8rem; color: var(--text-dim); }
+        .rl-tl b { font-family: var(--font-mono); font-size: 1.05rem; color: #27272a; }
+        .rl-tl i { flex: 1; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #1e293b 0 35%, #881337 35% 100%); }
+        .rl-calc { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .rl-trampas { display: flex; flex-direction: column; gap: 7px; }
+        .rl-t { display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px; border-radius: 10px; background: #ffffff; border: 1px solid var(--card-border); }
+        .rl-t div { display: flex; flex-direction: column; gap: 2px; }
+        .rl-t strong { font-size: 0.98rem; color: #27272a; }
+        .rl-t span:not(.co-n) { font-size: 0.86rem; line-height: 1.3; color: var(--text-sub); }
+        .rl-res { padding: 10px 14px; border-radius: 10px; background: var(--accent-emerald-bg); border: 1px solid var(--accent-emerald-border); font-size: 0.92rem; line-height: 1.4; color: #27272a; }
+
+        /* Propuesta de valor */
+        .pv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+        .pv-tiempos { gap: 4px; padding: 12px 16px; }
+        .pv-fila { display: grid; grid-template-columns: 46px 1fr auto; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid #f4f4f5; }
+        .pv-fila:last-child { border-bottom: none; }
+        .pv-c { padding: 2px 6px; border-radius: 6px; background: var(--wine-soft); font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800; text-align: center; color: var(--wine-base); }
+        .pv-tt { font-size: 0.95rem; color: #27272a; }
+        .pv-fila b { font-family: var(--font-mono); font-size: 1rem; color: #237A37; }
+        .pv-pitch { display: flex; flex-direction: column; gap: 7px; }
+
+        /* Extra · Vercel */
+        .agenda.seis { grid-template-columns: repeat(6, 1fr); }
+        .vc-grid { display: grid; grid-template-columns: 1fr 460px; gap: 20px; align-items: start; }
+        .vc-lado { display: flex; flex-direction: column; gap: 10px; }
+        .vc-cmd { gap: 6px; padding: 12px 14px; background: #1f1e1d; border-color: #3a3836; }
+        .vc-cmd .pv-t { color: #a8a29e; }
+        .vc-cmd code { font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.4; color: #5eead4; word-break: break-all; }
+        .vc-datos { display: flex; flex-direction: column; gap: 7px; }
+        .vc-datos div { display: flex; flex-direction: column; gap: 2px; padding: 9px 12px; border-radius: 10px; background: #ffffff; border: 1px solid var(--card-border); }
+        .vc-datos strong { font-size: 0.95rem; color: #27272a; }
+        .vc-datos span { font-size: 0.85rem; line-height: 1.3; color: var(--text-sub); }
+        .vc-flujo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+        .vc-flujo span { padding: 8px 12px; border-radius: 10px; background: #ffffff; border: 1px solid var(--card-border); font-size: 0.9rem; font-weight: 700; color: #27272a; }
+        .vc-flujo span:nth-child(5) { background: #000000; border-color: #000000; color: #ffffff; }
+        .vc-flujo span:last-child { background: var(--accent-emerald-bg); border-color: var(--accent-emerald-border); color: #237A37; }
+        .vc-flujo i { font-style: normal; font-weight: 800; color: #a1a1aa; }
+        .vc-ojo, .vc-nota { padding: 10px 14px; border-radius: 10px; font-size: 0.9rem; line-height: 1.4; color: #3f3f46; }
+        .vc-ojo { background: #FCE8E8; } .vc-ojo b { color: #C0262D; }
+        .vc-nota { background: #fff7f2; border: 1.5px dashed #f3c4a8; }
+        .vc-ideas { display: flex; flex-direction: column; gap: 7px; }
+        .vc-dash { grid-template-columns: 1fr 520px; }
+        .vc-shot { width: 100%; border-radius: 10px; border: 1px solid var(--card-border); box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
+        .vc-tres { flex-direction: row; }
+        .vc-tres div { flex: 1; padding: 7px 10px; }
+
+        /* Tu recorrido */
+        .rc-linea { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+        .rc-p { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 12px 8px; border-radius: 12px; background: #ffffff; border: 1px solid var(--card-border); border-top: 4px solid #D97757; }
+        .rc-p span { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 800; color: #c2410c; }
+        .rc-p strong { font-size: 0.86rem; line-height: 1.2; color: #27272a; }
+        .rc-p small { font-size: 0.74rem; line-height: 1.25; color: var(--text-sub); }
+        .rc-p.fin { border-top-color: var(--wine-base); background: var(--wine-soft); }
+        .rc-p.fin span { color: var(--wine-base); }
+        .rc-pie { display: grid; grid-template-columns: 1fr 300px; gap: 16px; align-items: center; }
+        .rc-zip { display: flex; flex-direction: column; gap: 2px; padding: 14px 18px; border-radius: 14px; background: var(--wine-base); font-size: 1.05rem; font-weight: 800; text-decoration: none; color: #ffffff; }
+        .rc-zip small { font-size: 0.8rem; font-weight: 600; opacity: 0.85; }
+        .rc-zip:hover { background: #6b0f2c; }
+    </style>
+</head>
+
+<body>
+
+
+    <!-- Top Progress Bar -->
+    <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Cursor Spotlight -->
+    <div class="cursor-spotlight" id="spotlight"></div>
+
+    <main class="deck" id="deck">
+
+        <!-- ===================================================================
+             DECK CONTAINER (14 DIAPOSITIVAS • PUBLICACIÓN Y PROYECTO FINAL)
+             =================================================================== -->
+
+        <!-- ===================================================================
+             SLIDE 01: [PORTADA] PUBLICACIÓN Y PROYECTO FINAL
+             =================================================================== -->
+        <section class="slide active" data-slide="1" data-type="Portada">
+            <header class="slide-header">
+                <div class="header-brand">
+                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
+                    <span class="header-brand-title">Programa Oficial Datdata • 2026</span>
+                </div>
+                <div class="badge-group">
+                    <span class="badge">Clase 10 de 10</span>
+                </div>
+            </header>
+
+            <div class="slide-content">
+                <div class="cover-grid">
+                    <div>
+                        <span class="badge purple" style="margin-bottom: 0.9rem;">Fase 4 • Publicación ejecutiva</span>
+                        <h1>De tu computadora a la <span class="wine-gradient">nube</span></h1>
+                        <p class="slide-subtitle">Tu reporte está certificado. Hoy lo guardamos con historial, lo hacemos viajar y lo ponemos en manos de quien lo va a usar.</p>
+                        <div class="tag-group" style="margin-top: 1.4rem;">
+                            <div class="tag-card"><span class="tag-indicator" style="background: var(--wine-base); box-shadow: 0 0 8px var(--wine-base);"></span><span>Tu proyecto en Git</span></div>
+                            <div class="tag-card"><span class="tag-indicator" style="background: var(--accent-cyan); box-shadow: 0 0 8px var(--accent-cyan);"></span><span>Publica y comparte</span></div>
+                            <div class="tag-card"><span class="tag-indicator" style="background: var(--accent-emerald); box-shadow: 0 0 8px var(--accent-emerald);"></span><span>Un caso nuevo</span></div>
+                        </div>
+                    </div>
+                    <figure class="cover-art">
+                        <svg viewBox="0 0 470 412" fill="none" aria-hidden="true">
+                            <circle cx="236" cy="206" r="190" fill="rgba(136, 19, 55, 0.045)" />
+                            <rect x="48" y="196" width="190" height="130" rx="14" fill="#15100D" stroke="#4A3B32" stroke-width="2" />
+                            <rect x="48" y="196" width="190" height="24" rx="12" fill="#321C11" /><rect x="48" y="208" width="190" height="12" fill="#321C11" />
+                            <rect x="62" y="232" width="74" height="40" rx="6" fill="#211915" stroke="#4A3B32" /><rect x="72" y="248" width="40" height="10" rx="2" fill="#E8590C" />
+                            <rect x="146" y="232" width="78" height="40" rx="6" fill="#211915" stroke="#4A3B32" />
+                            <path d="M62 310 C 100 290, 140 300, 222 282" stroke="#E8590C" stroke-width="3.5" fill="none" stroke-linecap="round" />
+                            <rect x="118" y="326" width="50" height="12" rx="3" fill="#a1a1aa" /><rect x="96" y="338" width="94" height="8" rx="4" fill="#d4d4d8" />
+                            <path d="M300 168 a46 46 0 0 1 88 -12 a34 34 0 0 1 10 66 h-104 a30 30 0 0 1 6 -54 z" fill="#ffffff" stroke="#881337" stroke-width="4" stroke-linejoin="round" />
+                            <path d="M346 196 v-34 M332 176 l14 -14 l14 14" stroke="#881337" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M244 244 C 290 236, 300 222, 318 216" stroke="#D97757" stroke-width="3" stroke-dasharray="6 6" fill="none" />
+                            <circle cx="300" cy="300" r="20" fill="#881337" /><circle cx="300" cy="294" r="7" fill="#ffffff" /><path d="M288 312 a12 10 0 0 1 24 0" fill="#ffffff" /><circle cx="346" cy="300" r="20" fill="#D97757" /><circle cx="346" cy="294" r="7" fill="#ffffff" /><path d="M334 312 a12 10 0 0 1 24 0" fill="#ffffff" /><circle cx="392" cy="300" r="20" fill="#0f766e" /><circle cx="392" cy="294" r="7" fill="#ffffff" /><path d="M380 312 a12 10 0 0 1 24 0" fill="#ffffff" />
+                            <path d="M346 236 v40" stroke="#D97757" stroke-width="3" stroke-dasharray="5 5" />
+                            <path d="M432 40 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 Z" fill="#fda4af" />
+                        </svg>
+                        <figcaption>Un reporte vale cuando <strong>alguien lo usa</strong>.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 02: [AGENDA] LA ÚLTIMA MILLA
+             =================================================================== -->
+        <section class="slide" data-slide="2" data-type="Agenda">
+            <header class="slide-header">
+                <div class="header-brand">
+                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
+                    <span class="header-brand-title">Agenda • Clase 10</span>
+                </div>
+                <div class="badge-group">
+                    <span class="badge ">Agenda</span>
+                    <span class="slide-number">02 / 14</span>
+                </div>
+            </header>
+
+            <div class="slide-content">
+                <div>
+                    <h2>La última <span class="wine-gradient">milla</span></h2>
+                    <p class="slide-subtitle">Ya sabes construir, cuidar la marca y certificar. Lo que falta es que tu reporte salga de tu computadora.</p>
+                </div>
+
+                <ol class="agenda seis">
+                    <li><span class="agenda-num">1</span><strong>Tu proyecto en Git</strong><span class="agenda-gain">Un respaldo con historial</span></li>
+                    <li><span class="agenda-num">2</span><strong>Que se actualice solo</strong><span class="agenda-gain">Tres caminos para tus datos</span></li>
+                    <li><span class="agenda-num">3</span><strong>Publica y comparte</strong><span class="agenda-gain">Power BI Service</span></li>
+                    <li><span class="agenda-num">4</span><strong>Un caso nuevo</strong><span class="agenda-gain">El reloj checador</span></li>
+                    <li><span class="agenda-num">5</span><strong>Tu propuesta de valor</strong><span class="agenda-gain">Cómo presentarlo</span></li>
+                    <li><span class="agenda-num">6</span><strong>Extra: Vercel</strong><span class="agenda-gain">Tu dashboard en la web</span></li>
+                </ol>
+                
+                <div class="rule-callout">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="2.4" style="flex-shrink:0;"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>
+                    <span><strong>Varias de estas cosas las pidieron ustedes en el formulario:</strong> compartir tus reportes en Power BI Service, un caso con fechas y horas, y herramientas más allá de Power BI.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 03: [DEMO] EN VIVO: TU PROYECTO EN GIT
+             El profesor lo hace en su proyecto; los alumnos pueden repetirlo con el mismo prompt.
+             =================================================================== -->
+        <section class="slide" data-slide="3" data-type="Demo: Tu proyecto en Git">
+            <header class="slide-header">
+                <div class="header-brand">
+                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
+                    <span class="header-brand-title">Demostración • Control de versiones</span>
+                </div>
+                <div class="badge-group">
+                    <span class="badge purple">En vivo</span>
+                    <span class="slide-number">03 / 14</span>
+                </div>
+            </header>
+
+            <div class="slide-content">
+                <div>
+                    <h2>En vivo: tu proyecto en <span class="wine-gradient">Git</span></h2>
+                    <p class="slide-subtitle">Lo ideal es hacerlo el primer día de un proyecto. Llevas nueve clases copiando la carpeta: eso era Git a mano.</p>
+                </div>
+
+                <div class="taller-grid t2-grid">
+                    <div class="taller-main">
+                        <ol class="step-list">
+                            <li><span class="step-n">1</span><div><strong>Guardo con Ctrl+S y abro un chat nuevo</strong><span>En la carpeta de mi proyecto de la Clase 09.</span></div></li>
+                        </ol>
+                        <div class="prompt-copy">
+                            <div class="prompt-copy-head">
+                                <span>En mi agente · puedes repetirlo en el tuyo</span>
+                                <button class="copy-prompt-btn" type="button">Copiar</button>
+                            </div>
+                            <p class="prompt-copy-text">Convierte la carpeta de mi proyecto en un repositorio de Git: revisa que el .gitignore deje fuera la caché de datos, haz el primer commit con un mensaje claro y dime qué guardó, cuánto pesa y qué dejó fuera. Si no tengo Git, instálalo.</p>
+                        </div>
+                        <ol class="step-list">
+                            <li><span class="step-n">2</span><div><strong>Si no tienes Git, tu agente lo instala</strong><span>Es un programa gratuito; se instala una sola vez.</span></div></li>
+                        </ol>
+                    </div>
+
+                    <div class="check-card">
+                        <span class="check-title">Lo que vas a ver</span>
+                        <div class="gt-cifras"><div><b>95</b><small>archivos guardados</small></div><div><b>655 KB</b><small>guardado en Git</small></div><div><b>2.4 MB</b><small>caché que deja fuera</small></div></div>
+                        <div class="gt-commit"><span class="gt-hash">e1fb656</span><span>Versión inicial del reporte Ferretería Tornillo Flojo (PBIP)</span></div>
+                        <div class="gt-ignore"><span class="pv-t">.gitignore</span><code>**/.pbi/cache.abf</code><code>**/.pbi/localSettings.json</code></div>
+                        <p class="check-note">Prueba real, 18 segundos. No había .gitignore: lo creó. Si no tienes Git, primero lo instala y tarda un poco más.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 04: [TEORÍA] QUÉ GUARDA GIT
+             Clic en cada parte del proyecto: aparece qué es y si viaja a Git. Tamaños reales de la prueba.
+             =================================================================== -->
+        <section class="slide" data-slide="4" data-type="Teoría: Qué guarda Git">
+            <header class="slide-header">
+                <div class="header-brand">
+                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
+                    <span class="header-brand-title">Teoría • Control de versiones</span>
+                </div>
+                <div class="badge-group">
+                    <span class="badge purple">Teoría</span>
+                    <span class="slide-number">04 / 14</span>
+                </div>
+            </header>
+
+            <div class="slide-content">
+                <div>
+                    <h2>Qué guarda <span class="wine-gradient">Git</span></h2>
+                    <p class="slide-subtitle">Un .pbip es una carpeta de archivos de texto. Por eso Git puede ver qué cambió, línea por línea. Haz clic en cada parte.</p>
+                </div>
+
+                <div class="ar-grid">
+                    <div class="card ar-arbol">
+                        <button type="button" class="ar-it si" data-i="0"><span class="ar-n">📄 c10 real.pbip</span><span class="ar-t">0.3 KB</span><i>✓ Git</i></button><button type="button" class="ar-it si activo" data-i="1"><span class="ar-n">📁 SemanticModel / definition</span><span class="ar-t">44 KB</span><i>✓ Git</i></button><button type="button" class="ar-it si" data-i="2"><span class="ar-n">📁 Report / pages</span><span class="ar-t">363 KB</span><i>✓ Git</i></button><button type="button" class="ar-it si" data-i="3"><span class="ar-n">📁 Report / recursos</span><span class="ar-t">195 KB</span><i>✓ Git</i></button><button type="button" class="ar-it si" data-i="4"><span class="ar-n">📄 CLAUDE.md y 📁 marcas</span><span class="ar-t">49 KB</span><i>✓ Git</i></button><button type="button" class="ar-it no" data-i="5"><span class="ar-n">📄 .pbi / cache.abf</span><span class="ar-t">2.4 MB</span><i>✗ fuera</i></button><button type="button" class="ar-it no" data-i="6"><span class="ar-n">📄 .pbi / localSettings.json</span><span class="ar-t">4 KB</span><i>✗ fuera</i></button>
+                    </div>
+                    <div class="ar-lado">
+                        <div class="card ar-det" id="arDet">
+                            <div class="ar-ficha" hidden><span class="pv-t">📄 c10 real.pbip</span><p>El archivo que abres en Power BI</p><span class="ar-ver si">Se guarda en Git</span></div><div class="ar-ficha"><span class="pv-t">📁 SemanticModel / definition</span><p>12 archivos .tmdl: todas tus tablas, medidas y relaciones, en texto</p><span class="ar-ver si">Se guarda en Git</span></div><div class="ar-ficha" hidden><span class="pv-t">📁 Report / pages</span><p>5 páginas y 54 visual.json</p><span class="ar-ver si">Se guarda en Git</span></div><div class="ar-ficha" hidden><span class="pv-t">📁 Report / recursos</span><p>Tu tema oscuro, tus 3 visuales personalizados y los ajustes del reporte</p><span class="ar-ver si">Se guarda en Git</span></div><div class="ar-ficha" hidden><span class="pv-t">📄 CLAUDE.md y 📁 marcas</span><p>Tus reglas y tu manual de marca</p><span class="ar-ver si">Se guarda en Git</span></div><div class="ar-ficha" hidden><span class="pv-t">📄 .pbi / cache.abf</span><p>La caché de datos: Power BI la vuelve a crear al actualizar</p><span class="ar-ver no">Se queda en tu computadora</span></div><div class="ar-ficha" hidden><span class="pv-t">📄 .pbi / localSettings.json</span><p>Ajustes de tu computadora</p><span class="ar-ver no">Se queda en tu computadora</span></div>
+                        </div>
+                        <div class="ar-barra"><div class="si" style="flex:655"><b>655 KB</b><small>en Git</small></div><div class="no" style="flex:2427"><b>2.4 MB</b><small>caché que no viaja</small></div></div>
+                    </div>
+                </div>
+                
+                <div class="rule-callout">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="2.4" style="flex-shrink:0;"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>
+                    <span><strong>En tu próximo proyecto, Git va primero:</strong> guardas como .pbip y haces tu primer commit antes de pedirle nada a la IA. Los datos no viajan; viaja tu trabajo.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 05: [DEMO] EN VIVO: LA MÁQUINA DEL TIEMPO
+             El profesor cambia un color en su reporte y le pide a su agente que lo regrese.
+             =================================================================== -->
+        <section class="slide" data-slide="5" data-type="Demo: La máquina del tiempo">
+            <header class="slide-header">
+                <div class="header-brand">
+                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
+                    <span class="header-brand-title">Demostración • Control de versiones</span>
+                </div>
+                <div class="badge-group">
+                    <span class="badge purple">En vivo</span>
+                    <span class="slide-number">05 / 14</span>
+                </div>
+            </header>
+
+            <div class="slide-content">
+                <div>
+                    <h2>En vivo: la máquina del <span class="wine-gradient">tiempo</span></h2>
+                    <p class="slide-subtitle">Cambio un color en mi reporte, como si fuera un error. Mi agente encuentra qué cambió y lo regresa.</p>
+                </div>
+
+                <div class="taller-grid t2-grid">
+                    <div class="taller-main">
+                        <div class="prompt-copy">
+                            <div class="prompt-copy-head">
+                                <span>En mi agente</span>
+                                <button class="copy-prompt-btn" type="button">Copiar</button>
+                            </div>
+                            <p class="prompt-copy-text">Algo cambió en mi reporte y no me gusta. Dime qué archivos cambiaron desde mi último commit, qué cambió en cada uno, y regrésalo como estaba.</p>
+                        </div>
+                        <div class="card mq-diff">
+                            <span class="mq-arch">pages / Nativo vs personalizado / visuals / … / visual.json</span>
+                            <code class="menos">- "Value": "'#E8590C'"</code>
+                            <code class="mas">+ "Value": "'#1C7ED6'"</code>
+                            <small>2 líneas cambiadas (78 y 93) · en la prueba lo regresó en 24 segundos</small>
+                        </div>
+                    </div>
+                    <div class="mq-verbos">
+                        <span class="pv-t">Cuatro palabras de Git</span>
+                        <div class="mq-v"><b>Commit</b><span>Una foto de tu proyecto, con un mensaje de qué cambió.</span><em>Tu computadora</em></div><div class="mq-v"><b>Regresar</b><span>Volver un archivo, o todo, a una foto anterior.</span><em>Tu computadora</em></div><div class="mq-v"><b>Push</b><span>Subir tus fotos a GitHub: tu respaldo en la nube.</span><em>GitHub</em></div><div class="mq-v"><b>Pull</b><span>Bajar lo que subió otra persona del equipo.</span><em>GitHub</em></div>
+                        <div class="mq-nota">En GitHub, crea el repositorio <b>privado</b>: tu reporte trae los nombres de tus clientes.</div>
+                        <div class="mq-nota mq-regla">Agrega a tu CLAUDE.md: <b>«Haz un commit antes de cada cambio grande.»</b> Así tu agente guarda por ti, como antes pedía Ctrl+S.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 06: [TEORÍA] QUE SE ACTUALICE SOLO
+             Clic en cada camino: aparece si necesita puerta de enlace y en qué fijarse. Datos de learn.microsoft.com.
+             =================================================================== -->
+        <section class="slide" data-slide="6" data-type="Teoría: Que se actualice solo">
+            <header class="slide-header">
+                <div class="header-brand">
+                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
+                    <span class="header-brand-title">Teoría • Actualización</span>
+                </div>
+                <div class="badge-group">
+                    <span class="badge purple">Teoría</span>
+                    <span class="slide-number">06 / 14</span>
+                </div>
+            </header>
+
+            <div class="slide-content">
+                <div>
+                    <h2>Que se actualice <span class="wine-gradient">solo</span></h2>
+                    <p class="slide-subtitle">En la nube, tu reporte necesita llegar a sus datos sin ti. Depende de dónde vivan. Haz clic en cada camino.</p>
+                </div>
+
+                <div class="cm-grid">
+                    <div class="cm-lista">
+                        <button type="button" class="cm-it activo" data-i="0"><span class="cm-ic">💻</span><div><strong>En una carpeta de tu computadora</strong><span>Puerta de enlace: <b class="si">Sí</b></span></div></button><button type="button" class="cm-it" data-i="1"><span class="cm-ic">☁️</span><div><strong>En OneDrive para el trabajo o SharePoint</strong><span>Puerta de enlace: <b class="no">No</b></span></div></button><button type="button" class="cm-it" data-i="2"><span class="cm-ic">🗄️</span><div><strong>En una base de datos en la nube</strong><span>Puerta de enlace: <b class="no">No</b></span></div></button>
+                    </div>
+                    <div class="card cm-det" id="cmDet">
+                        <div class="cm-ficha">
+                            <div class="cm-flujo"><span>💻 Tu PC</span><i>→</i><span class="gw">🚪 Puerta de enlace</span><i>→</i><span class="sv">Power BI Service</span></div>
+                            <p>El servicio no llega a tu PC: instalas una puerta de enlace y ella le pasa los datos. En modo personal no necesitas ser administrador.</p>
+                            <div class="me-sin"><b>Ojo</b><span>Tu computadora tiene que estar encendida y con sesión iniciada a la hora de la actualización.</span></div>
+                        </div><div class="cm-ficha" hidden>
+                            <div class="cm-flujo"><span>☁️ OneDrive</span><i>→</i><span class="sv">Power BI Service</span></div>
+                            <p>Conectas el archivo por su dirección web y el servicio lo lee directo. Es el camino más simple para archivos.</p>
+                            <div class="me-sin"><b>Ojo</b><span>OneDrive personal no sirve. Y si una consulta mezcla un archivo local con uno en la nube, vuelves a necesitar la puerta de enlace.</span></div>
+                        </div><div class="cm-ficha" hidden>
+                            <div class="cm-flujo"><span>🗄️ Base de datos</span><i>→</i><span class="sv">Power BI Service</span></div>
+                            <p>Si el servicio llega a ella por internet, se conecta directo con sus credenciales.</p>
+                            <div class="me-sin"><b>Ojo</b><span>Si la base de datos está en un servidor de tu empresa, sin acceso desde internet, necesitas la puerta de enlace.</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="rule-callout">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="2.4" style="flex-shrink:0;"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>
+                    <span><strong>¿Te acuerdas de las rutas fijas que marcó tu auditoría?</strong> Son el camino 1. Si mueves tus CSV a OneDrive para el trabajo, el reporte se actualiza sin depender de tu computadora.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 07: [DEMO] EN VIVO: PUBLICA Y COMPARTE
+             El profesor publica con una cuenta gratuita. La tabla de licencias sale de learn.microsoft.com.
+             =================================================================== -->
+        <section class="slide" data-slide="7" data-type="Demo: Publica y comparte">
+            <header class="slide-header">
+                <div class="header-brand">
+                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
+                    <span class="header-brand-title">Demostración • Power BI Service</span>
+                </div>
+                <div class="badge-group">
+                    <span class="badge purple">En vivo</span>
+                    <span class="slide-number">07 / 14</span>
+                </div>
+            </header>
+
+            <div class="slide-content">
+                <div>
+                    <h2>En vivo: publica y <span class="wine-gradient">comparte</span></h2>
+                    <p class="slide-subtitle">Con una cuenta gratuita llegas hasta el paso 3. El 4, compartir, es lo único que pide licencia Pro.</p>
+                </div>
+
+                <div class="pb-grid">
+                    <div class="pb-pasos">
+                        <ol class="step-list">
+                            <li><span class="step-n">1</span><div><strong>Inicia sesión</strong><span>Arriba a la derecha de Power BI Desktop, con tu cuenta de trabajo o escuela.</span></div></li>
+                            <li><span class="step-n">2</span><div><strong>Inicio → Publicar → Mi área de trabajo</strong><span>Funciona con tu .pbip. Las páginas ocultas no se ven.</span></div></li>
+                            <li><span class="step-n">3</span><div><strong>Ábrelo en el navegador</strong><span>En app.powerbi.com: navegador, filtros, Deneb y tu marca, igual que en Desktop.</span></div></li>
+                            <li><span class="step-n">4</span><div><strong>Compartir</strong><span>Con Pro, lo compartes. Sin Pro, te pide una licencia de pago.</span></div></li>
+                        </ol>
+                    </div>
+                    <div class="pb-lic">
+                        <div class="pb-fotos">
+                            <figure><img class="shot" src="publicado.png" alt="Reporte publicado en Power BI Service" /><figcaption><b>Pasos 2 y 3</b> · publicado y abierto en el navegador</figcaption></figure>
+                            <figure><img class="shot" src="licencia-pago.png" alt="Aviso de licencia de pago al compartir" /><figcaption><b>Paso 4 sin Pro</b> · «Probar gratis» activa 60 días</figcaption></figure>
+                        </div>
+                        <table class="ck-tabla lic-tabla">
+                            <thead><tr><th>Licencia</th><th>Publica</th><th>Comparte</th><th>Act./día</th></tr></thead>
+                            <tbody><tr><td>Gratuita</td><td>Solo en Mi área de trabajo</td><td>No: es para uso personal</td><td>8</td></tr><tr><td>Pro</td><td>En áreas de trabajo</td><td>Sí, con otros usuarios Pro</td><td>8</td></tr><tr><td>Premium por usuario</td><td>En áreas de trabajo</td><td>Sí, solo con otros usuarios PPU</td><td>48</td></tr><tr><td>Capacidad Fabric F64 o más</td><td>En áreas de trabajo de la capacidad</td><td>Sí, también con usuarios gratuitos</td><td>48</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 08: [JUEGO] ¿CÓMO LO COMPARTO?
+             El chat vota la mejor forma de compartir en cada caso; el profesor pulsa la más votada.
+             =================================================================== -->
+        <section class="slide" data-slide="8" data-type="Juego: ¿Cómo lo comparto?">
+            <header class="slide-header">
+                <div class="header-brand">
+                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
+                    <span class="header-brand-title">Juego • Compartir</span>
+                </div>
+                <div class="badge-group">
+                    <span class="badge gold">Juego</span>
+                    <span class="slide-number">08 / 14</span>
+                </div>
+            </header>
+
+            <div class="slide-content">
+                <div>
+                    <h2>¿Cómo lo <span class="wine-gradient">comparto</span>?</h2>
+                    <p class="slide-subtitle">Seis casos reales. Vota en el chat la mejor forma de compartir cada uno… o si mejor así no.</p>
+                </div>
+
+                <div class="ia-juego">
+                    <div class="ia-ronda" id="cpRonda">
+                        <div class="ia-tarea" id="cpTarea">
+                            <span class="at-cuenta" id="cpCuenta">1 de 6</span>
+                            <strong id="cpNom"></strong>
+                            <span id="cpQue"></span>
+                            <div class="ia-res" id="cpRes" hidden><b id="cpVer"></b><span id="cpPor"></span></div>
+                        </div>
+                        <div class="ia-lado">
+                            <button type="button" class="ia-btn cp-btn ia" data-q="0"><span class="ia-ic">👤</span><b>Compartir</b><small>Con personas concretas</small></button><button type="button" class="ia-btn cp-btn ia" data-q="1"><span class="ia-ic">📦</span><b>App</b><small>Para muchos, ordenado</small></button><button type="button" class="ia-btn cp-btn ia" data-q="2"><span class="ia-ic">🌐</span><b>Publicar en la web</b><small>Público en internet</small></button><button type="button" class="ia-btn cp-btn tu" data-q="3"><span class="ia-ic">⚠</span><b>Así no</b><small>Hay un riesgo</small></button>
+                            <button type="button" class="ia-sig" id="cpSig" hidden>Siguiente →</button>
+                            <div class="at-puntos" id="cpPuntos"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        </div>
+                    </div>
+                    <div class="ia-final" id="cpFinal" hidden>
+                        <div class="at-nota"><span class="at-cal" id="cpCal">0</span><div><strong id="cpFrase"></strong><span id="cpDet"></span></div><button type="button" class="at-otra" id="cpOtra">Jugar otra vez</button></div>
+                        <div class="cp-reglas">
+                            <div><strong>👤 Compartir</strong><span>Pocas personas, rápido. Todos con Pro o en una capacidad F64.</span></div><div><strong>📦 App</strong><span>Muchas personas, contenido ordenado y de solo lectura.</span></div><div><strong>🌐 Publicar en la web</strong><span>Solo datos que ya son públicos. Lo ve todo internet.</span></div><div><strong>⚠ Ocultar no es proteger</strong><span>Quien recibe el reporte puede leer todo el modelo.</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 09: [DEMO] EN VIVO: UN CASO NUEVO
+             El profesor carga el dataset del reloj checador y le pide a su agente el modelo y las medidas.
+             =================================================================== -->
+        <section class="slide" data-slide="9" data-type="Demo: El reloj checador">
+            <header class="slide-header">
+                <div class="header-brand">
+                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
+                    <span class="header-brand-title">Demostración • Caso nuevo</span>
+                </div>
+                <div class="badge-group">
+                    <span class="badge purple">En vivo</span>
+                    <span class="slide-number">09 / 14</span>
+                </div>
+            </header>
+
+            <div class="slide-content">
+                <div>
+                    <h2>En vivo: el reloj <span class="wine-gradient">checador</span></h2>
+                    <p class="slide-subtitle">Un caso que pidieron ustedes: fechas, horas, tiempo extra y festivos. Mismo método, otro negocio.</p>
+                </div>
+
+                <div class="rl-grid">
+                    <div class="rl-lado">
+                        <div class="rl-datos"><div><b>24</b><small>empleados</small></div><div><b>1,150</b><small>checadas</small></div><div><b>207</b><small>cruzan la medianoche</small></div><div><b>10</b><small>sin checar salida</small></div></div>
+                        <div class="card rl-fila">
+                            <span class="pv-t">Una checada del velador</span>
+                            <div class="rl-tl"><span>Entrada<b>1 oct · 21:52</b></span><i></i><span>Salida<b>2 oct · 07:53</b></span></div>
+                            <div class="rl-calc">
+                                <div class="me-sin"><b>Si restas solo las horas</b><span>07:53 − 21:52 = <strong>−14 h</strong></span></div>
+                                <div class="me-por"><b>Con fecha y hora juntas</b><span>10 h 1 min: 8 normales y <strong>2 h 1 min de tiempo extra</strong></span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rl-trampas">
+                        <span class="pv-t">Las cuatro trampas del tiempo</span>
+                        <div class="rl-t"><span class="co-n">1</span><div><strong>Turnos que cruzan la medianoche</strong><span>Une fecha y hora antes de restar.</span></div></div><div class="rl-t"><span class="co-n">2</span><div><strong>Checadas sin salida</strong><span>No las cuentes como cero: márcalas para revisarlas.</span></div></div><div class="rl-t"><span class="co-n">3</span><div><strong>Días festivos</strong><span>Una tabla de festivos, como la de tu calendario.</span></div></div><div class="rl-t"><span class="co-n">4</span><div><strong>Segundos y minutos</strong><span>Calcula en minutos y muestra en horas.</span></div></div>
+                        <div class="rl-res">En los datos: <b>9,616.64 horas</b> trabajadas y <b>528.57 de tiempo extra</b>. La que más hizo: Olga Salinas · 35.29 h.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 10: [TEORÍA] TU PROPUESTA DE VALOR
+             Lo que tardó la IA en las pruebas reales del curso.
+             =================================================================== -->
+        <section class="slide" data-slide="10" data-type="Teoría: Tu propuesta de valor">
+            <header class="slide-header">
+                <div class="header-brand">
+                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
+                    <span class="header-brand-title">Teoría • Propuesta de valor</span>
+                </div>
+                <div class="badge-group">
+                    <span class="badge purple">Teoría</span>
+                    <span class="slide-number">10 / 14</span>
+                </div>
+            </header>
+
+            <div class="slide-content">
+                <div>
+                    <h2>Tu propuesta de <span class="wine-gradient">valor</span></h2>
+                    <p class="slide-subtitle">Lo que tardó la IA en las pruebas de este curso. Antes, cada línea era días de trabajo.</p>
+                </div>
+
+                <div class="pv-grid">
+                    <div class="card pv-tiempos">
+                        <div class="pv-fila"><span class="pv-c">C04</span><span class="pv-tt">Dashboard completo con un prompt</span><b>10 min</b></div><div class="pv-fila"><span class="pv-c">C07</span><span class="pv-tt">Tu marca aplicada a todo el reporte</span><b>13 min</b></div><div class="pv-fila"><span class="pv-c">C08</span><span class="pv-tt">Sistema de tres páginas con navegador</span><b>7 min</b></div><div class="pv-fila"><span class="pv-c">C09</span><span class="pv-tt">Auditoría de salud</span><b>4 min</b></div><div class="pv-fila"><span class="pv-c">C09</span><span class="pv-tt">Correcciones: modelo a la mitad de peso</span><b>7 min</b></div><div class="pv-fila"><span class="pv-c">C09</span><span class="pv-tt">Tu propia skill</span><b>1 min</b></div><div class="pv-fila"><span class="pv-c">C10</span><span class="pv-tt">Tu proyecto en Git</span><b>18 s</b></div>
+                    </div>
+                    <div class="pv-pitch">
+                        <span class="pv-t">Cómo presentarlo</span>
+                        <div class="rl-t"><span class="co-n">1</span><div><strong>El problema</strong><span>«Hoy tu reporte tarda una semana y nadie confía en las cifras.»</span></div></div><div class="rl-t"><span class="co-n">2</span><div><strong>Una demostración en vivo</strong><span>Un cambio pedido en voz alta, hecho en minutos frente a ellos.</span></div></div><div class="rl-t"><span class="co-n">3</span><div><strong>El antes y el después</strong><span>Tu reporte certificado: 7 → 9 y el top 10 corregido.</span></div></div><div class="rl-t"><span class="co-n">4</span><div><strong>Cobra por el resultado</strong><span>No por las horas: la IA las redujo, el valor sigue igual.</span></div></div>
+                    </div>
+                </div>
+                
+                <div class="rule-callout">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="2.4" style="flex-shrink:0;"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>
+                    <span><strong>Tu ventaja no es la IA: cualquiera la puede abrir.</strong> Es tu metodología: las skills, las reglas y el criterio para revisar lo que la IA hace.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 11: [EXTRA] VERCEL: TU PÁGINA EN LA WEB
+             El profesor conecta el MCP de Vercel en vivo. Datos de vercel.com/docs.
+             =================================================================== -->
+        <section class="slide" data-slide="11" data-type="Extra: Vercel">
+            <header class="slide-header">
+                <div class="header-brand">
+                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
+                    <span class="header-brand-title">Extra • Vercel</span>
+                </div>
+                <div class="badge-group">
+                    <span class="badge purple">En vivo</span>
+                    <span class="slide-number">11 / 14</span>
+                </div>
+            </header>
+
+            <div class="slide-content">
+                <div>
+                    <h2>Extra: tu página en la web con <span class="wine-gradient">Vercel</span></h2>
+                    <p class="slide-subtitle">Power BI publica reportes; Vercel publica páginas web. Lo conectas a tu agente igual que el MCP de Power BI.</p>
+                </div>
+
+                <div class="vc-grid">
+                    <div class="vc-pasos">
+                        <ol class="step-list">
+                            <li><span class="step-n">1</span><div><strong>Crea tu cuenta en vercel.com</strong><span>Gratis con el plan Hobby. Con tu correo o con tu cuenta de GitHub.</span></div></li>
+                            <li><span class="step-n">2</span><div><strong>Pídele a tu agente que conecte el MCP</strong><span>La dirección es https://mcp.vercel.com.</span></div></li>
+                            <li><span class="step-n">3</span><div><strong>Autoriza en el navegador</strong><span>En Claude Code, escribe /mcp y elige vercel. Inicias sesión y das permiso.</span></div></li>
+                            <li><span class="step-n">4</span><div><strong>Pruébalo</strong><span>«¿Qué proyectos tengo en Vercel?»</span></div></li>
+                        </ol>
+                    </div>
+                    <div class="vc-lado">
+                        <div class="card vc-cmd"><span class="pv-t">O con un comando, en Claude Code</span><code>claude mcp add --transport http vercel https://mcp.vercel.com</code></div>
+                        <div class="vc-datos">
+                            <div><strong>Plan Hobby</strong><span>Gratis, para proyectos personales o no comerciales.</span></div><div><strong>Cada despliegue, su liga</strong><span>Tu página vive en una dirección que termina en .vercel.app.</span></div><div><strong>Puedes volver atrás</strong><span>En Hobby, a la versión anterior. Como Git, pero de tu página publicada.</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="rule-callout">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="2.4" style="flex-shrink:0;"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>
+                    <span><strong>Es el mismo patrón de todo el curso:</strong> un MCP le da manos a tu agente en otra herramienta. Primero fue Power BI; ahora, la web.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 12: [EXTRA] EN VIVO: TU DASHBOARD COMO PÁGINA WEB
+             El profesor convierte su dashboard en una página web y la despliega en vivo. Probado: 8 min 14 s, cifras idénticas al modelo.
+             =================================================================== -->
+        <section class="slide" data-slide="12" data-type="Extra: Tu dashboard en la web">
+            <header class="slide-header">
+                <div class="header-brand">
+                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
+                    <span class="header-brand-title">Extra • Vercel</span>
+                </div>
+                <div class="badge-group">
+                    <span class="badge purple">En vivo</span>
+                    <span class="slide-number">12 / 14</span>
+                </div>
+            </header>
+
+            <div class="slide-content">
+                <div>
+                    <h2>En vivo: tu dashboard como <span class="wine-gradient">página web</span></h2>
+                    <p class="slide-subtitle">Sin licencia Pro: tu agente lee tu proyecto, rehace la página principal con las mismas cifras y la publica.</p>
+                </div>
+
+                <div class="vc-grid vc-dash">
+                    <div class="taller-main">
+                        <div class="prompt-copy">
+                            <div class="prompt-copy-head">
+                                <span>En mi agente</span>
+                                <button class="copy-prompt-btn" type="button">Copiar</button>
+                            </div>
+                            <p class="prompt-copy-text">Convierte la página principal de mi dashboard de Power BI en una página web de una sola pantalla. Lee mi proyecto .pbip (marca, medidas y visuales de esa página) y calcula las cifras con los mismos datos, replicando la lógica de las medidas. Arma un solo HTML en modo claro con los KPI, 3 gráficas con tooltip y un filtro de año. Antes de publicar, muéstrame las cifras principales para compararlas con Power BI. Pon en el pie que es una copia estática con la fecha de corte. Despliégala en Vercel y dame la liga.</p>
+                        </div>
+                        <div class="vc-flujo"><span>📊 Tu .pbip</span><i>→</i><span>📄 Página HTML</span><i>→</i><span>▲ Vercel</span><i>→</i><span>🔗 tu-dashboard.vercel.app</span></div>
+                        <div class="vc-ojo"><b>Ojo:</b> es una copia, no el reporte vivo. No se actualiza sola y la liga es pública: con datos de clientes, usa Power BI Service.</div>
+                    </div>
+                    <div class="vc-lado">
+                        <img class="vc-shot" src="dashboard-web.png" alt="Dashboard de la ferretería convertido en página web y publicado en Vercel" />
+                        <div class="vc-datos vc-tres">
+                            <div><strong>8 min</strong><span>en la prueba, de punta a punta</span></div><div><strong>Mismas cifras</strong><span>que el modelo, KPI por KPI</span></div><div><strong>Interactiva</strong><span>tooltips y filtros de año y sucursal</span></div>
+                        </div>
+                        <div class="vc-nota">Lo mismo sirve para tu portafolio, una presentación o una herramienta para tu equipo.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 13: [ENTREGABLE] TU RECORRIDO
+             =================================================================== -->
+        <section class="slide" data-slide="13" data-type="Entregable: Tu recorrido">
+            <header class="slide-header">
+                <div class="header-brand">
+                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
+                    <span class="header-brand-title">Entregable • Portafolio</span>
+                </div>
+                <div class="badge-group">
+                    <span class="badge gold">Entregable</span>
+                    <span class="slide-number">13 / 14</span>
+                </div>
+            </header>
+
+            <div class="slide-content">
+                <div>
+                    <h2>Tu <span class="wine-gradient">recorrido</span></h2>
+                    <p class="slide-subtitle">Diez clases, un mismo reporte que creció contigo. Cada parada es una pieza de tu portafolio.</p>
+                </div>
+
+                <div class="rc-linea">
+                    <div class="rc-p"><span>01</span><strong>IA conectada a tus datos</strong><small>MCP y primer análisis</small></div><div class="rc-p"><span>02</span><strong>Modelado y DAX</strong><small>Estrella y medidas</small></div><div class="rc-p"><span>03</span><strong>Nativos contra personalizados</strong><small>Tarjetas y Deneb</small></div><div class="rc-p"><span>04</span><strong>Dashboard en un prompt</strong><small>Cómo vamos</small></div><div class="rc-p"><span>05</span><strong>Visuales avanzados</strong><small>Bullet chart y tooltip</small></div><div class="rc-p"><span>06</span><strong>UX y filtros</strong><small>Barra única</small></div><div class="rc-p"><span>07</span><strong>Identidad corporativa</strong><small>Marca y modo oscuro</small></div><div class="rc-p"><span>08</span><strong>Sistema multipágina</strong><small>Tres niveles</small></div><div class="rc-p"><span>09</span><strong>Auditoría y calidad</strong><small>Reporte certificado</small></div><div class="rc-p fin"><span>10</span><strong>Publicación</strong><small>Git y la nube</small></div>
+                </div>
+                <div class="en-pie rc-pie">
+                        <ol class="step-list">
+                            <li><span class="step-n">1</span><div><strong>Sube tu proyecto a GitHub, en privado</strong><span>Es tu portafolio con historial: cada clase, una versión.</span></div></li>
+                            <li><span class="step-n">2</span><div><strong>Reto: el reloj checador desde cero</strong><span>Paso 1: repositorio de Git y primer commit. Después, todo lo que aprendiste.</span></div></li>
+                        </ol>
+                    <a class="rc-zip" href="reloj-checador.zip" download>⬇ Datos del reloj checador<small>3 archivos CSV · 24 empleados · 1,150 checadas</small></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 14: [CIERRE] GRACIAS
+             =================================================================== -->
+        <section class="slide" data-slide="14" data-type="Cierre: Preguntas">
+            <header class="slide-header">
+                <div class="header-brand">
+                    <img src="logo.png" alt="Datdata Logo" onerror="this.src='../../03_Assets/logo.png'" />
+                    <span class="header-brand-title">Cierre • Clase 10</span>
+                </div>
+                <div class="badge-group">
+                    <span class="badge purple">Cierre</span>
+                    <span class="slide-number">14 / 14</span>
+                </div>
+            </header>
+            <div class="slide-content">
+                <div class="closing-grid">
+                    <div class="closing-main">
+                        <svg class="closing-art" viewBox="0 0 300 150" fill="none" aria-hidden="true">
+                            <rect x="20" y="16" width="160" height="96" rx="26" fill="#881337" />
+                            <path d="M60 112 L48 140 L88 112 Z" fill="#881337" />
+                            <text x="100" y="86" text-anchor="middle" font-family="var(--font-sans)" font-size="62" font-weight="800" fill="#ffffff">?</text>
+                            <rect x="150" y="46" width="130" height="80" rx="24" fill="#ffffff" stroke="#D97757" stroke-width="4" />
+                            <path d="M244 126 L258 146 L222 126 Z" fill="#ffffff" stroke="#D97757" stroke-width="4" stroke-linejoin="round" />
+                            <line x1="223" y1="126" x2="243" y2="126" stroke="#ffffff" stroke-width="6" />
+                            <circle cx="190" cy="86" r="7" fill="#D97757" />
+                            <circle cx="215" cy="86" r="7" fill="#D97757" />
+                            <circle cx="240" cy="86" r="7" fill="#D97757" />
+                        </svg>
+                        <h1 class="closing-title"><span class="wine-gradient">¡Gracias!</span></h1>
+                        <p class="slide-subtitle">Diez clases, un sistema completo y tu propia metodología. Las últimas preguntas son tuyas.</p>
+                        <button class="liga-btn" type="button" data-liga="https://docs.google.com/forms/d/e/1FAIpQLSc_g59kR8A76GaMcJUZL2p8mbzAT8ReXh_i3o2etDS9BuXWJw/viewform?usp=publish-editor" aria-label="Copiar liga">?</button>
+                    </div>
+
+                    <div class="card linkedin-card">
+                        <div class="linkedin-head">
+                            <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#0A66C2" /><text x="20" y="29" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff">in</text></svg>
+                            <div>
+                                <strong>Conecta conmigo</strong>
+                                <span>en LinkedIn</span>
+                            </div>
+                        </div>
+                        <svg class="qr" viewBox="-2 -2 41 41" aria-label="Código QR del perfil de LinkedIn" role="img">
+                            <rect x="-2" y="-2" width="41" height="41" fill="#ffffff" />
+                            <path fill="#1e1115" d="M0 0h7v1h-7zM8 0h1v1h-1zM12 0h2v1h-2zM16 0h1v1h-1zM18 0h2v1h-2zM24 0h1v1h-1zM30 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h6v1h-6zM19 1h1v1h-1zM21 1h2v1h-2zM25 1h1v1h-1zM28 1h1v1h-1zM30 1h1v1h-1zM36 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h2v1h-2zM11 2h3v1h-3zM16 2h2v1h-2zM21 2h1v1h-1zM23 2h3v1h-3zM28 2h1v1h-1zM30 2h1v1h-1zM32 2h3v1h-3zM36 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM17 3h3v1h-3zM21 3h2v1h-2zM25 3h2v1h-2zM30 3h1v1h-1zM32 3h3v1h-3zM36 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h2v1h-2zM15 4h3v1h-3zM22 4h1v1h-1zM24 4h3v1h-3zM30 4h1v1h-1zM32 4h3v1h-3zM36 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h3v1h-3zM20 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h7v1h-7zM10 7h2v1h-2zM18 7h2v1h-2zM22 7h1v1h-1zM24 7h1v1h-1zM27 7h2v1h-2zM0 8h1v1h-1zM2 8h1v1h-1zM6 8h2v1h-2zM11 8h1v1h-1zM16 8h4v1h-4zM31 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM0 9h3v1h-3zM4 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM27 9h2v1h-2zM30 9h2v1h-2zM33 9h4v1h-4zM1 10h2v1h-2zM5 10h3v1h-3zM9 10h2v1h-2zM12 10h3v1h-3zM16 10h1v1h-1zM18 10h2v1h-2zM21 10h3v1h-3zM25 10h1v1h-1zM27 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM36 10h1v1h-1zM0 11h1v1h-1zM3 11h2v1h-2zM7 11h2v1h-2zM11 11h1v1h-1zM13 11h4v1h-4zM18 11h1v1h-1zM22 11h3v1h-3zM26 11h1v1h-1zM29 11h2v1h-2zM0 12h1v1h-1zM3 12h1v1h-1zM5 12h2v1h-2zM9 12h6v1h-6zM16 12h1v1h-1zM19 12h2v1h-2zM23 12h2v1h-2zM27 12h2v1h-2zM30 12h1v1h-1zM33 12h1v1h-1zM36 12h1v1h-1zM2 13h2v1h-2zM5 13h1v1h-1zM9 13h1v1h-1zM12 13h6v1h-6zM19 13h2v1h-2zM23 13h3v1h-3zM27 13h5v1h-5zM33 13h1v1h-1zM36 13h1v1h-1zM0 14h4v1h-4zM6 14h1v1h-1zM8 14h2v1h-2zM12 14h1v1h-1zM14 14h2v1h-2zM19 14h2v1h-2zM22 14h2v1h-2zM27 14h1v1h-1zM33 14h2v1h-2zM36 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM19 15h2v1h-2zM23 15h2v1h-2zM26 15h1v1h-1zM30 15h4v1h-4zM2 16h1v1h-1zM4 16h6v1h-6zM11 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM28 16h1v1h-1zM30 16h2v1h-2zM36 16h1v1h-1zM1 17h2v1h-2zM7 17h3v1h-3zM14 17h1v1h-1zM20 17h4v1h-4zM26 17h3v1h-3zM30 17h2v1h-2zM33 17h4v1h-4zM0 18h1v1h-1zM2 18h5v1h-5zM9 18h3v1h-3zM15 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM23 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM30 18h2v1h-2zM34 18h1v1h-1zM36 18h1v1h-1zM0 19h4v1h-4zM5 19h1v1h-1zM8 19h3v1h-3zM12 19h3v1h-3zM18 19h3v1h-3zM23 19h2v1h-2zM28 19h6v1h-6zM0 20h9v1h-9zM12 20h1v1h-1zM14 20h3v1h-3zM20 20h1v1h-1zM22 20h3v1h-3zM28 20h1v1h-1zM30 20h2v1h-2zM33 20h1v1h-1zM35 20h1v1h-1zM0 21h1v1h-1zM3 21h3v1h-3zM8 21h1v1h-1zM10 21h1v1h-1zM14 21h3v1h-3zM19 21h2v1h-2zM23 21h2v1h-2zM27 21h4v1h-4zM36 21h1v1h-1zM0 22h1v1h-1zM3 22h1v1h-1zM5 22h3v1h-3zM10 22h3v1h-3zM15 22h1v1h-1zM17 22h3v1h-3zM21 22h1v1h-1zM23 22h1v1h-1zM26 22h3v1h-3zM30 22h1v1h-1zM33 22h2v1h-2zM36 22h1v1h-1zM2 23h1v1h-1zM5 23h1v1h-1zM18 23h1v1h-1zM22 23h2v1h-2zM28 23h1v1h-1zM31 23h3v1h-3zM36 23h1v1h-1zM0 24h1v1h-1zM3 24h1v1h-1zM6 24h2v1h-2zM10 24h3v1h-3zM16 24h5v1h-5zM22 24h2v1h-2zM28 24h1v1h-1zM30 24h2v1h-2zM35 24h2v1h-2zM5 25h1v1h-1zM8 25h3v1h-3zM13 25h2v1h-2zM16 25h3v1h-3zM21 25h3v1h-3zM25 25h1v1h-1zM27 25h1v1h-1zM30 25h2v1h-2zM34 25h1v1h-1zM36 25h1v1h-1zM0 26h2v1h-2zM4 26h1v1h-1zM6 26h6v1h-6zM14 26h1v1h-1zM16 26h1v1h-1zM19 26h2v1h-2zM23 26h1v1h-1zM25 26h4v1h-4zM30 26h2v1h-2zM33 26h2v1h-2zM36 26h1v1h-1zM2 27h1v1h-1zM4 27h2v1h-2zM7 27h3v1h-3zM12 27h2v1h-2zM15 27h2v1h-2zM18 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM26 27h2v1h-2zM29 27h2v1h-2zM33 27h1v1h-1zM35 27h1v1h-1zM0 28h2v1h-2zM3 28h1v1h-1zM6 28h1v1h-1zM8 28h4v1h-4zM13 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM24 28h1v1h-1zM28 28h6v1h-6zM35 28h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM14 29h4v1h-4zM19 29h2v1h-2zM23 29h2v1h-2zM28 29h1v1h-1zM32 29h1v1h-1zM35 29h2v1h-2zM0 30h7v1h-7zM8 30h1v1h-1zM10 30h3v1h-3zM14 30h3v1h-3zM19 30h2v1h-2zM22 30h3v1h-3zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM36 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h4v1h-4zM15 31h1v1h-1zM17 31h1v1h-1zM19 31h1v1h-1zM22 31h3v1h-3zM26 31h3v1h-3zM32 31h1v1h-1zM35 31h1v1h-1zM0 32h1v1h-1zM2 32h3v1h-3zM6 32h1v1h-1zM9 32h4v1h-4zM15 32h1v1h-1zM17 32h1v1h-1zM19 32h1v1h-1zM24 32h1v1h-1zM27 32h6v1h-6zM35 32h2v1h-2zM0 33h1v1h-1zM2 33h3v1h-3zM6 33h1v1h-1zM9 33h3v1h-3zM14 33h1v1h-1zM17 33h1v1h-1zM19 33h1v1h-1zM23 33h1v1h-1zM25 33h1v1h-1zM28 33h1v1h-1zM32 33h2v1h-2zM0 34h1v1h-1zM2 34h3v1h-3zM6 34h1v1h-1zM8 34h1v1h-1zM12 34h1v1h-1zM15 34h1v1h-1zM17 34h1v1h-1zM19 34h2v1h-2zM23 34h1v1h-1zM29 34h1v1h-1zM31 34h2v1h-2zM34 34h1v1h-1zM36 34h1v1h-1zM0 35h1v1h-1zM6 35h1v1h-1zM10 35h1v1h-1zM13 35h2v1h-2zM18 35h2v1h-2zM27 35h3v1h-3zM32 35h2v1h-2zM0 36h7v1h-7zM8 36h2v1h-2zM12 36h1v1h-1zM14 36h2v1h-2zM19 36h1v1h-1zM23 36h2v1h-2zM26 36h1v1h-1zM28 36h1v1h-1zM30 36h2v1h-2zM36 36h1v1h-1z" />
+                        </svg>
+                        <span class="linkedin-url">linkedin.com/in/<br>francisco-ricardo-hernandez-astorga-7709b53b8</span>
+                    </div>
+                </div>
+
+                <div class="next-class">
+                    <span class="badge purple">Clase 10 de 10</span>
+                    <span><strong>Fin del curso</strong> · Lo que construiste es tuyo: el reporte, tus skills y tu forma de trabajar con IA.</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================
+         BOTTOM NAVIGATION DOCK
+         =================================================================== -->
+    <nav class="nav-dock" id="navDock">
+        <button class="nav-btn" id="prevBtn" title="Diapositiva Anterior (Flecha Izquierda)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+
+        <span class="nav-counter" id="navCounter">01 / 14</span>
+
+        <button class="nav-btn" id="nextBtn" title="Siguiente Diapositiva (Flecha Derecha / Espacio)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+
+        <div class="nav-divider"></div>
+
+        <button class="nav-btn" id="overviewBtn" title="Ver Todas las Diapositivas (Tecla 'O')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </button>
+
+        <button class="nav-btn" id="fullscreenBtn" title="Pantalla Completa (Tecla 'F')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+    </nav>
+
+    <!-- ===================================================================
+         OVERVIEW MODAL ('O' KEY)
+         =================================================================== -->
+    <div class="overview-modal" id="overviewModal">
+        <div class="overview-header">
+            <div>
+                <h2 style="font-size:1.6rem; color:#fff;">Índice General de Diapositivas</h2>
+                <p style="color:#94a3b8; font-size:0.9rem;">Haz clic en cualquier tarjeta para navegar directamente.</p>
+            </div>
+            <button class="nav-btn" id="closeOverviewBtn" style="color:#fff; background:rgba(255,255,255,0.1);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+
+    <!-- ===================================================================
+         SCRIPTS & CONTROLES INTERACTIVOS
+         =================================================================== -->
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const progressBar = document.getElementById('progressBar');
+        const navCounter = document.getElementById('navCounter');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const deck = document.getElementById('deck');
+        const navDock = document.getElementById('navDock');
+        const fullscreenBtn = document.getElementById('fullscreenBtn');
+        const overviewBtn = document.getElementById('overviewBtn');
+        const overviewModal = document.getElementById('overviewModal');
+        const closeOverviewBtn = document.getElementById('closeOverviewBtn');
+        const overviewGrid = document.getElementById('overviewGrid');
+        const spotlight = document.getElementById('spotlight');
+
+        let currentSlideIndex = 0;
+        const totalSlides = slides.length;
+
+        // Actualizar Diapositiva
+        function updateSlide(newIndex) {
+            if (newIndex < 0) newIndex = 0;
+            if (newIndex >= totalSlides) newIndex = totalSlides - 1;
+
+            slides[currentSlideIndex].classList.remove('active');
+            currentSlideIndex = newIndex;
+            slides[currentSlideIndex].classList.add('active');
+
+            const progressPct = ((currentSlideIndex + 1) / totalSlides) * 100;
+            progressBar.style.width = `${progressPct}%`;
+
+            const currentFormatted = String(currentSlideIndex + 1).padStart(2, '0');
+            const totalFormatted = String(totalSlides).padStart(2, '0');
+            navCounter.textContent = `${currentFormatted} / ${totalFormatted}`;
+
+            prevBtn.style.opacity = currentSlideIndex === 0 ? '0.35' : '1';
+            nextBtn.style.opacity = currentSlideIndex === totalSlides - 1 ? '0.35' : '1';
+
+            // Guardar la diapositiva en la URL (#4) para que recargar no regrese a la portada
+            try {
+                history.replaceState(null, '', `#${currentSlideIndex + 1}`);
+            } catch (err) { /* algunos navegadores lo bloquean en file:// */ }
+        }
+
+        function nextSlide() {
+            if (currentSlideIndex < totalSlides - 1) {
+                updateSlide(currentSlideIndex + 1);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlideIndex > 0) {
+                updateSlide(currentSlideIndex - 1);
+            }
+        }
+
+        // Lienzo fijo 1280×720 escalado para llenar la ventana (ver .deck en el CSS).
+        // `zoom` mantiene el texto nítido; con transform: scale se vería borroso.
+        function fitStage() {
+            const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+            deck.style.zoom = scale;
+        }
+        window.addEventListener('resize', fitStage);
+        fitStage();
+
+        // Pantalla Completa
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            } else {
+                document.exitFullscreen().catch(() => {});
+            }
+        }
+        fullscreenBtn.addEventListener('click', toggleFullscreen);
+
+        // Overview Modal
+        function buildOverviewGrid() {
+            overviewGrid.innerHTML = '';
+            slides.forEach((slide, index) => {
+                const title = slide.querySelector('h1, h2')?.innerText || `Diapositiva ${index + 1}`;
+                const type = slide.getAttribute('data-type') || 'Contenido';
+                const card = document.createElement('div');
+                card.className = 'overview-card';
+                card.innerHTML = `
+                    <span class="num">${String(index + 1).padStart(2, '0')}</span>
+                    <span class="type">${type}</span>
+                    <span class="name">${title}</span>
+                `;
+                card.addEventListener('click', () => {
+                    updateSlide(index);
+                    overviewModal.classList.remove('open');
+                });
+                overviewGrid.appendChild(card);
+            });
+        }
+
+        overviewBtn.addEventListener('click', () => {
+            buildOverviewGrid();
+            overviewModal.classList.add('open');
+        });
+
+        closeOverviewBtn.addEventListener('click', () => overviewModal.classList.remove('open'));
+        overviewModal.addEventListener('click', (e) => {
+            if (e.target === overviewModal) overviewModal.classList.remove('open');
+        });
+
+        // Controles de Teclado
+        window.addEventListener('keydown', (e) => {
+            if (overviewModal.classList.contains('open')) {
+                if (e.key === 'Escape' || e.key === 'o' || e.key === 'O') {
+                    overviewModal.classList.remove('open');
+                }
+                return;
+            }
+
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                e.preventDefault();
+                prevSlide();
+            } else if (e.key === 'f' || e.key === 'F') {
+                toggleFullscreen();
+            } else if (e.key === 'o' || e.key === 'O') {
+                buildOverviewGrid();
+                overviewModal.classList.add('open');
+            } else if (e.key === 'Home') {
+                updateSlide(0);
+            } else if (e.key === 'End') {
+                updateSlide(totalSlides - 1);
+            }
+        });
+
+        prevBtn.addEventListener('click', prevSlide);
+        nextBtn.addEventListener('click', nextSlide);
+
+        // Barra de navegación: solo aparece con el ratón cerca del borde inferior
+        window.addEventListener('mousemove', (e) => {
+            const nearBottom = e.clientY > window.innerHeight - 110;
+            document.body.classList.toggle('dock-visible', nearBottom || navDock.matches(':hover'));
+        });
+        document.addEventListener('mouseleave', () => document.body.classList.remove('dock-visible'));
+
+        // Spotlight Cursor
+        window.addEventListener('mousemove', (e) => {
+            if (spotlight) {
+                spotlight.style.opacity = '1';
+                spotlight.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+            }
+        });
+        document.addEventListener('mouseleave', () => {
+            if (spotlight) spotlight.style.opacity = '0';
+        });
+
+        // ===================================================================
+        // TALLERES: COPIAR PROMPTS
+        // ===================================================================
+        document.querySelectorAll('.copy-prompt-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const texto = btn.closest('.prompt-copy').querySelector('.prompt-copy-text').textContent.trim();
+                const avisar = (ok) => {
+                    btn.textContent = ok ? 'Copiado ✓' : 'Selecciona y Ctrl+C';
+                    btn.classList.toggle('copiado', ok);
+                    setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('copiado'); }, 2000);
+                };
+                // Respaldo para file:// o navegadores sin permiso de portapapeles
+                const respaldo = () => {
+                    const area = document.createElement('textarea');
+                    area.value = texto;
+                    document.body.appendChild(area);
+                    area.select();
+                    let ok = false;
+                    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+                    area.remove();
+                    avisar(ok);
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(texto).then(() => avisar(true), respaldo);
+                } else {
+                    respaldo();
+                }
+                btn.blur();
+            });
+        });
+
+        // ===================================================================
+        // REVELAR RESPUESTAS (talleres)
+        // ===================================================================
+        document.querySelectorAll('.reveal-btn[data-target]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.getElementById(btn.dataset.target).classList.add('revealed');
+                btn.blur();
+            });
+        });
+
+
+
+
+        // ===================================================================
+        // CLASE 10 · DEMOSTRACIONES
+        // ===================================================================
+        (function () {
+            // Fichas que se cambian con un botón: qué guarda Git y los tres caminos
+            const fichas = (btn, cont) => document.querySelectorAll(btn).forEach((b) => b.addEventListener('click', () => {
+                document.querySelectorAll(btn).forEach((x) => x.classList.toggle('activo', x === b));
+                document.querySelectorAll(cont + ' > div').forEach((f, i) => { f.hidden = String(i) !== b.dataset.i; });
+                b.blur();
+            }));
+            fichas('.ar-it', '#arDet');
+            fichas('.cm-it', '#cmDet');
+
+            // Juego: ¿cómo lo comparto?
+            const CA = [{"n":"Tu jefa quiere ver el reporte hoy","q":"Las dos tienen licencia Pro.","w":0,"p":"Una persona, un reporte: compartir es lo más rápido."},{"n":"Los 40 gerentes de sucursal, cada mes","q":"Tres páginas que deben ver igual y en orden.","w":1,"p":"Una app empaqueta el contenido y lo distribuye de solo lectura a muchos."},{"n":"Un tablero con datos públicos del INEGI para tu blog","q":"Cualquiera debe poder verlo, sin iniciar sesión.","w":2,"p":"Solo con datos que ya son públicos: cualquiera en internet lo ve."},{"n":"Las ventas de tu empresa en su página web","q":"Para que los clientes vean «qué tan grandes somos».","w":3,"p":"Publicar en la web lo abre a todo internet, e incluso se pueden sacar datos que el reporte no muestra."},{"n":"Un gerente con licencia gratuita","q":"Tu empresa tiene una capacidad Fabric F64.","w":1,"p":"En una capacidad F64 o mayor, los usuarios gratuitos sí pueden ver la app."},{"n":"El reporte de RR. HH. para toda la empresa, con la columna de sueldos oculta","q":"Ocultaste la columna para que nadie la vea.","w":3,"p":"Ocultar no protege: quien recibe el reporte puede leer todo el modelo. Se necesita seguridad por filas o por objetos."}];
+            const OP = ["Compartir","App","Publicar en la web","Así no"];
+            let cpN = 0, cpPts = 0;
+            const cpBtns = document.querySelectorAll('.cp-btn');
+            const cpMostrar = () => {
+                const c = CA[cpN], caja = document.getElementById('cpTarea');
+                document.getElementById('cpCuenta').textContent = (cpN + 1) + ' de ' + CA.length;
+                document.getElementById('cpNom').textContent = c.n;
+                document.getElementById('cpQue').textContent = c.q;
+                document.getElementById('cpRes').hidden = true;
+                document.getElementById('cpSig').hidden = true;
+                cpBtns.forEach((b) => { b.disabled = false; b.classList.remove('elegido'); });
+                caja.classList.remove('entra'); void caja.offsetWidth; caja.classList.add('entra');
+            };
+            cpBtns.forEach((b) => b.addEventListener('click', () => {
+                const c = CA[cpN], bien = Number(b.dataset.q) === c.w;
+                if (bien) cpPts++;
+                cpBtns.forEach((x) => { x.disabled = true; x.classList.toggle('elegido', x === b); });
+                const res = document.getElementById('cpRes');
+                res.className = 'ia-res ' + (bien ? 'si' : 'no'); res.hidden = false;
+                document.getElementById('cpVer').textContent = (bien ? '✓ Correcto: ' : '✗ No. Era: ') + OP[c.w] + '.';
+                document.getElementById('cpPor').textContent = c.p;
+                document.querySelectorAll('#cpPuntos i')[cpN].className = bien ? 'si' : 'no';
+                const sig = document.getElementById('cpSig');
+                sig.textContent = cpN === CA.length - 1 ? 'Ver resultado →' : 'Siguiente →';
+                sig.hidden = false; b.blur();
+            }));
+            document.getElementById('cpSig').addEventListener('click', (e) => {
+                cpN++;
+                if (cpN < CA.length) cpMostrar();
+                else {
+                    const cal = Math.max(1, Math.round(cpPts / CA.length * 10));
+                    const el = document.getElementById('cpCal');
+                    el.textContent = cal; el.className = 'at-cal ' + (cal >= 8 ? 'alto' : cal >= 5 ? 'medio' : 'bajo');
+                    document.getElementById('cpFrase').textContent = cal >= 9 ? 'Tus datos están en buenas manos.' : cal >= 6 ? 'Bien, pero repasa cuándo no publicar.' : 'Cuidado: alguien podría ver lo que no debe.';
+                    document.getElementById('cpDet').textContent = cpPts + ' de ' + CA.length + ' aciertos.';
+                    document.getElementById('cpRonda').hidden = true;
+                    document.getElementById('cpFinal').hidden = false;
+                }
+                e.currentTarget.blur();
+            });
+            document.getElementById('cpOtra').addEventListener('click', (e) => {
+                cpN = 0; cpPts = 0;
+                document.querySelectorAll('#cpPuntos i').forEach((i) => { i.className = ''; });
+                document.getElementById('cpRonda').hidden = false;
+                document.getElementById('cpFinal').hidden = true;
+                cpMostrar(); e.currentTarget.blur();
+            });
+            cpMostrar();
+
+            // Botón «?» del cierre: copia la liga del formulario
+            document.querySelectorAll('.liga-btn').forEach((b) => b.addEventListener('click', () => {
+                const liga = b.dataset.liga;
+                const listo = () => { b.textContent = '✓'; b.classList.add('copiado'); setTimeout(() => { b.textContent = '?'; b.classList.remove('copiado'); }, 1500); };
+                const respaldo = () => { const a = document.createElement('textarea'); a.value = liga; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} a.remove(); listo(); };
+                if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(liga).then(listo, respaldo); else respaldo();
+                b.blur();
+            }));
+        })();
+
+        // Inicializar en la diapositiva de la URL (#4) o en la portada
+        function slideFromHash() {
+            const n = parseInt(location.hash.slice(1), 10);
+            return Number.isInteger(n) ? n - 1 : 0;
+        }
+        window.addEventListener('hashchange', () => updateSlide(slideFromHash()));
+        updateSlide(slideFromHash());
+    </script>
+</body>
+
+</html>
