@@ -2710,6 +2710,7 @@
         .vc-nota { background: #fff7f2; border: 1.5px dashed #f3c4a8; }
         .vc-ideas { display: flex; flex-direction: column; gap: 7px; }
         .vc-dash { grid-template-columns: 1fr 520px; }
+        .vc-mcp { grid-template-columns: 1fr 440px; }
         .vc-shot { width: 100%; border-radius: 10px; border: 1px solid var(--card-border); box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
         .vc-tres { flex-direction: row; }
         .vc-tres div { flex: 1; padding: 7px 10px; }
@@ -3125,20 +3126,26 @@
                     <p class="slide-subtitle">Power BI publica reportes; Vercel publica páginas web. Lo conectas a tu agente igual que el MCP de Power BI.</p>
                 </div>
 
-                <div class="vc-grid">
+                <div class="vc-grid vc-mcp">
+                    <div class="taller-main">
+                        <div class="prompt-copy">
+                            <div class="prompt-copy-head">
+                                <span>En tu agente</span>
+                                <button class="copy-prompt-btn" type="button">Copiar</button>
+                            </div>
+                            <p class="prompt-copy-text">Conecta el MCP de Vercel a este agente: su dirección es https://mcp.vercel.com. Configúralo como corresponda a la herramienta que estás usando, dime si tengo que reiniciar y cómo autorizarlo en el navegador. Cuando esté conectado, dime qué proyectos tengo en Vercel.</p>
+                        </div>
+                        <div class="vc-datos vc-tres">
+                            <div><strong>Plan Hobby</strong><span>Gratis, para proyectos personales o no comerciales.</span></div><div><strong>Su propia liga</strong><span>Tu página vive en una dirección .vercel.app.</span></div><div><strong>Puedes volver atrás</strong><span>A la versión anterior, como Git.</span></div>
+                        </div>
+                    </div>
                     <div class="vc-pasos">
                         <ol class="step-list">
                             <li><span class="step-n">1</span><div><strong>Crea tu cuenta en vercel.com</strong><span>Gratis con el plan Hobby. Con tu correo o con tu cuenta de GitHub.</span></div></li>
-                            <li><span class="step-n">2</span><div><strong>Pídele a tu agente que conecte el MCP</strong><span>La dirección es https://mcp.vercel.com.</span></div></li>
-                            <li><span class="step-n">3</span><div><strong>Autoriza en el navegador</strong><span>En Claude Code, escribe /mcp y elige vercel. Inicias sesión y das permiso.</span></div></li>
+                            <li><span class="step-n">2</span><div><strong>Pega el prompt en tu agente</strong><span>Funciona en Claude Code, Codex o Antigravity: cada uno se configura distinto y tu agente lo sabe.</span></div></li>
+                            <li><span class="step-n">3</span><div><strong>Autoriza en el navegador</strong><span>Inicias sesión en Vercel y das permiso. En Claude Code, con /mcp → vercel.</span></div></li>
                             <li><span class="step-n">4</span><div><strong>Pruébalo</strong><span>«¿Qué proyectos tengo en Vercel?»</span></div></li>
                         </ol>
-                    </div>
-                    <div class="vc-lado">
-                        <div class="card vc-cmd"><span class="pv-t">O con un comando, en Claude Code</span><code>claude mcp add --transport http vercel https://mcp.vercel.com</code></div>
-                        <div class="vc-datos">
-                            <div><strong>Plan Hobby</strong><span>Gratis, para proyectos personales o no comerciales.</span></div><div><strong>Cada despliegue, su liga</strong><span>Tu página vive en una dirección que termina en .vercel.app.</span></div><div><strong>Puedes volver atrás</strong><span>En Hobby, a la versión anterior. Como Git, pero de tu página publicada.</span></div>
-                        </div>
                     </div>
                 </div>
                 
